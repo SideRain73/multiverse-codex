@@ -430,6 +430,18 @@ a.ext::after { content: " ↗"; font-size: 0.85em; }
 .avviso-breve.visibile { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .copia-link, .avviso-breve { transition: none; } }
 
+/* ---------- In breve e pagina d'ingresso ---------- */
+.riquadro-breve { background: var(--surf); border: 1px solid var(--linea); border-left: 4px solid var(--accento); }
+.riquadro-breve .riquadro-titolo { font-family: var(--f-ui); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accento); }
+.riquadro-breve p:not(.riquadro-titolo) { margin: 0; font-style: italic; }
+.approfondisci { font-family: var(--f-ui); font-size: 0.88rem; color: var(--testo2); }
+.inizia-qui { margin: 1.2rem 0 0; }
+.pulsante-primario {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2rem; border-radius: 999px;
+  background: var(--accento); color: var(--su-accento); font: 600 0.95rem var(--f-ui); text-decoration: none;
+}
+.pulsante-primario:hover { filter: brightness(1.08); }
+
 /* ---------- Sticker ---------- */
 .sticker { display: inline-block; height: auto; flex: none; user-select: none; -webkit-user-drag: none; }
 .sticker-icona { width: 2.6rem; }

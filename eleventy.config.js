@@ -94,6 +94,12 @@ export default function (eleventyConfig) {
     return `\n<aside class="riquadro riquadro-sviluppo">\n${sticker("wrech-dorme", "sticker-sviluppo")}\n<p class="riquadro-titolo">${titolo || "In sviluppo"}</p>\n\n${contenuto.trim()}\n\n</aside>\n`;
   });
 
+  // Riquadro «In breve»: cos'è, come lo vive il personaggio, perché esiste.
+  // In cima alla pagina o alla sezione, prima delle regole.
+  eleventyConfig.addPairedShortcode("inbreve", (contenuto, titolo) => {
+    return `\n<aside class="riquadro riquadro-breve" aria-label="In breve">\n<p class="riquadro-titolo">${titolo ? `In breve · ${titolo}` : "In breve"}</p>\n\n${contenuto.trim()}\n\n</aside>\n`;
+  });
+
   // Riquadro di regola (es. Regola d'Oro)
   eleventyConfig.addPairedShortcode("riquadro", (contenuto, titolo) => {
     return `\n<aside class="riquadro">\n<p class="riquadro-titolo">${titolo}</p>\n\n${contenuto.trim()}\n\n</aside>\n`;

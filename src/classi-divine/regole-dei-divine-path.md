@@ -7,6 +7,10 @@ sottotitolo: Struttura dei path, risorse, creazione del personaggio divino e Sch
 stampabile: true
 permalink: /classi-divine/regole-dei-divine-path/
 ---
+{% inbreve %}
+Ascendendo prendi una strada, che prosegue la storia del tuo personaggio. Ogni path ha i suoi poteri e una risorsa propria per usarli, separata dalla Quintessenza.
+{% endinbreve %}
+
 ## Struttura a tre path
 
 Ogni personaggio divino può avere **al massimo 3 [[Divine Path]]**:
@@ -199,6 +203,10 @@ Solo per chi manifesta avatar; vedi [Avatar](/sistema/avatar/).
 </div>
 
 ## Servitori
+
+{% inbreve %}
+Le creature che evochi o leghi a te combattono per te, ma restano ciò che sono: la tua divinità non passa a loro, salvo quando un tuo potere gliela presta. Ogni path dichiara quante e quanto forti puoi tenerne.
+{% endinbreve %}
 
 Le creature evocate, rianimate o vincolate da un'abilità di Divine Path (per esempio i non-morti del Negromante) usano il **proprio statblock** e **non ereditano** le formule divine del loro padrone, salvo ciò che l'abilità concede in modo esplicito (per esempio un +Bd), mai sopra il Rango Corrente del padrone. Un [[servitore]] che ha un Rango Divino proprio usa il suo.
 

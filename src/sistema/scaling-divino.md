@@ -9,6 +9,10 @@ stickerSezioni:
   classe-armatura: scudo
   tiro-per-colpire-e-bonus-al-danno: spade
 ---
+{% inbreve %}
+Salendo di rango il tuo corpo regge sempre di più e i tuoi colpi fanno sempre più male, anche quelli della magia che usavi da mortale. Fra due divinità di pari rango lo scontro dura più a lungo che fra mortali; contro un mortale, la differenza è schiacciante.
+{% endinbreve %}
+
 ## Principio di universalità
 
 Le formule di questa pagina si applicano a **qualsiasi essere con livelli divini**: PG, PNG e bestie divine. Non sono limitate ai nemici.
@@ -63,6 +67,10 @@ Esempio: un personaggio 20+3d con DES +7, Bonus Competenza +6, Bd +2 ha TxC in m
 
 ## Tiro per Colpire e Bonus al Danno
 
+{% inbreve %}
+La precisione dice se colpisci, la forza dice quanto fa male. Una creatura enorme non ha bisogno di mirare: il suo colpo copre lo spazio dove ti trovi.
+{% endinbreve %}
+
 Regola canonica. Vale per **tutti**: personaggi giocanti, PNG, mostri e bestie divine.
 
 <div class="tabella-scroll">
@@ -112,6 +120,10 @@ Regola canonica. Un personaggio con **livelli divini** applica il **Bonus Divino
 
 ## Cumulo di Vantaggio e Svantaggio
 
+{% inbreve %}
+Ogni circostanza a tuo favore conta, e ogni circostanza contro di te pure. Si sommano e si annullano una per una: accumularne tante non ti fa solo colpire, ti fa colpire forte.
+{% endinbreve %}
+
 {% riquadro "Deroga alla 5e" %}
 Questa regola **sostituisce quella del manuale base**. In D&D 5e vantaggio e svantaggio **non si sommano**: dieci fonti di vantaggio valgono come una, e una sola fonte di svantaggio le annulla tutte. **Nel sistema m+nd non è così.**
 {% endriquadro %}
@@ -160,6 +172,10 @@ Con GV pari a ±N tiri **(N+1)d20**. Il **tetto è ±3**: oltre quel punto i gra
 
 ## Vantaggio contro la neutralizzazione
 
+{% inbreve %}
+Un essere divino si scrolla di dosso più facilmente la magia che cerca di toglierlo dallo scontro o di controllarlo, a meno che a lanciarla non sia qualcuno di rango più alto.
+{% endinbreve %}
+
 Una creatura con **livelli divini** ha **vantaggio (+1 GV)** ai tiri salvezza contro gli **[[incantesimo neutralizzante|incantesimi neutralizzanti]]**, se chi lancia **non ha un Rango Massimo superiore** al suo (un mortale ha Rango 0). Non vale contro le abilità di Divine Path. Vale anche per i mostri e i PNG divini contro gli incantesimi dei PG.
 
 Un **incantesimo neutralizzante** toglie il bersaglio dallo scontro o ne prende il controllo con un solo TS.
@@ -188,11 +204,19 @@ Il cap progressivo 21→40 (vedi [Caratteristiche Massime](/sistema/ascensione-d
 
 ## Arrotondamento
 
+{% inbreve %}
+Una sola regola per tutti i numeri: si arrotonda all'intero più vicino, anche quando dimezzi. Le poche eccezioni sono scritte e dichiarate.
+{% endinbreve %}
+
 Regola canonica. Ogni formula e ogni calcolo del sistema m+nd si arrotonda all'**intero più vicino**: da ,0 a ,4 per difetto, da ,5 a ,9 per eccesso. Vale per danni moltiplicati, PF, cure, percentuali, metà e terzi di un valore, anche nei testi delle abilità scritti prima di questa regola. Quando **dimezzi** un danno con il TS riuscito o porti i PF alla metà, non arrotondi per difetto come in 5e: 25 danni dimezzati diventano **13**. **Deroga alla 5e**, che arrotonda per difetto.
 
 **Deroghe registrate:** il tetto CR per Grado in Addestrare Animali si arrotonda **per difetto**; il numero di Animali Addestrati in missione (livello / 4) **per eccesso** (vedi [Compagni e Animali Addestrati](/sistemi/gradi-di-maestria/#compagni-e-animali-addestrati)).
 
 ## Origine degli effetti
+
+{% inbreve %}
+Conta chi lancia, non cosa lancia. Lo stesso incantesimo è mortale nelle mani di un mortale e divino nelle mani di un dio.
+{% endinbreve %}
 
 Regola canonica.
 
@@ -208,6 +232,10 @@ Regola canonica.
 Esempio: lo *Scudo* di un Mago a 20d è di origine divina; lo stesso *Scudo* lanciato da un Mago mortale è di origine mortale. Le abilità che parlano di «effetti di origine mortale» si leggono con questa tabella.
 
 ## Conflitto fra leggi locali divine
+
+{% inbreve %}
+Alcuni dèi impongono leggi a un territorio. Quando due leggi si scontrano vince il più alto in rango; fra pari, valgono entrambe e il mondo trova un equilibrio.
+{% endinbreve %}
 
 Regola canonica. Quando due **leggi locali** o due **effetti permanenti di terreno** di origine divina si sovrappongono e si contraddicono:
 

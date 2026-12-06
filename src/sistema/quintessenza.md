@@ -6,6 +6,10 @@ occhiello: Il sistema m+nd · Capitolo 3
 sottotitolo: Cos'è la Quintessenza (QP), da dove viene e come si spende.
 permalink: /sistema/quintessenza/
 ---
+{% inbreve %}
+È la fede dei tuoi fedeli diventata sostanza. Nasce solo da gesti veri, come preghiere, riti e offerte, e si accumula. È la misura di quanto il mondo crede in te, ed è ciò che ti fa salire di rango.
+{% endinbreve %}
+
 ## Cos'è la Quintessenza
 
 La Quintessenza ([[QP]]) è la risorsa cosmica che alimenta l'ascensione. Viene generata dai fedeli e da fonti secondarie, si accumula in modo **permanente** e determina il [[Rango Divino]] raggiungibile.
@@ -159,6 +163,10 @@ Metro di riferimento: circa **1,2 QP al giorno per persona devota**.
 
 ## Overflow Casting
 
+{% inbreve %}
+Quando la tua magia è finita, puoi bruciare la tua stessa essenza per lanciare ancora. Ogni incantesimo lanciato così ti costa Quintessenza, e può farti scendere di rango.
+{% endinbreve %}
+
 {% insviluppo "In sviluppo — regola in vigore, aperta a revisione" %}
 La regola qui sotto è valida al tavolo, ma la sezione può ancora cambiare.
 {% endinsviluppo %}
@@ -273,6 +281,10 @@ Questa sezione sarà completata in una sessione dedicata. Classificato come bonu
 {% endinsviluppo %}
 
 ## Donazione di QP tra Divinità
+
+{% inbreve %}
+Una divinità può cedere parte di sé a un'altra. Dare in dono disperde una parte di ciò che dai; legarlo con un contratto ne disperde meno, ma ti vincola.
+{% endinbreve %}
 
 Una divinità può cedere QP Correnti a un'altra entità. Il tasso di conversione dipende da chi riceve:
 

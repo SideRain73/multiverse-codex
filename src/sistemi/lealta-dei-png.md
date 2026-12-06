@@ -7,6 +7,10 @@ sottotitolo: Versione per i giocatori.
 permalink: /sistemi/lealta-dei-png/
 sticker: orco
 ---
+{% inbreve %}
+Chi viaggia con te ricorda come lo tratti. La lealtà cresce con le promesse mantenute e cala con i torti; chi arriva alla devozione può diventare uno dei tuoi fedeli.
+{% endinbreve %}
+
 Questa è la versione ridotta per i giocatori: le tabelle dettagliate di comportamento per fascia sono a gestione esclusiva del DM.
 
 ## Il punteggio di Lealtà

@@ -7,6 +7,10 @@ sottotitolo: Sottoclasse dello Stregone per D&D 5e pura, fuori dal sistema m+nd.
 stampabile: true
 permalink: /classi/erede-del-vuoto-marino/
 ---
+{% inbreve %}
+La tua magia non è un dono: un tuo antenato l'ha presa dal fondo del mare, e gli abissi se ne stanno accorgendo. Il potere cresce, il corpo cambia, e il debito si allunga.
+{% endinbreve %}
+
 {% riquadro "Fuori dal sistema m+nd" %}
 Questa è una sottoclasse **5e pura**: non usa livelli divini, Quintessenza, settori o pantheon. Si gioca con le sole regole dello Stregone del manuale base.
 {% endriquadro %}

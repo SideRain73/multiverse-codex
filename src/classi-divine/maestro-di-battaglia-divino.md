@@ -7,6 +7,10 @@ sottotitolo: Apoteosi della Lama · Progressione divina 1d–20d
 stampabile: true
 permalink: /classi-divine/maestro-di-battaglia-divino/
 ---
+{% inbreve %}
+Diventi l'incarnazione del duello. Vedi il colpo prima che parta, nessuna difesa mortale ferma la tua lama, e al vertice chi sfidi non può più sfuggirti.
+{% endinbreve %}
+
 <dl class="scheda">
 <div><dt>Base mortale</dt><dd><a href="https://www.dndbeyond.com/classes/fighter">Guerriero</a></dd></div>
 <div><dt>Caratteristica della classe</dt><dd><strong>DES</strong></dd></div>

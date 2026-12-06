@@ -4,7 +4,8 @@
     "titolo": "Iniziare",
     "desc": "Come è fatto il sistema e come usare il wiki.",
     "pagine": [
-      { "titolo": "Introduzione", "url": "/iniziare/introduzione/" }
+      { "titolo": "Il sistema divino in parole semplici", "url": "/iniziare/il-sistema-in-parole-semplici/" },
+      { "titolo": "Come usare il wiki", "url": "/iniziare/introduzione/" }
     ]
   },
   {

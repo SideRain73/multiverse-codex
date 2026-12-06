@@ -7,6 +7,10 @@ sottotitolo: L'Incarnazione della Vita · Progressione divina 1d–20d
 stampabile: true
 permalink: /classi-divine/chierico-della-vita-divino/
 ---
+{% inbreve %}
+La vita non ti attraversa: sgorga da te. Curi, proteggi, annulli le ferite prima che accadano. Al vertice puoi rendere immortale un'intera terra, legando la tua legge a un tempio e a un artefatto.
+{% endinbreve %}
+
 <dl class="scheda">
 <div><dt>Base mortale</dt><dd><a href="https://www.dndbeyond.com/classes/cleric">Chierico (Dominio della Vita)</a></dd></div>
 <div><dt>Caratteristica della classe</dt><dd><strong>SAG</strong></dd></div>

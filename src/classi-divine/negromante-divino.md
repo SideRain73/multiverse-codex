@@ -7,6 +7,10 @@ sottotitolo: Ascensione della Morte · Progressione divina 1d–20d
 stampabile: true
 permalink: /classi-divine/negromante-divino/
 ---
+{% inbreve %}
+Diventi il signore di ciò che muore. Leghi a te i non-morti, raccogli le anime, giudichi chi può tornare e chi no. Al vertice scrivi le leggi della morte su interi territori.
+{% endinbreve %}
+
 <dl class="scheda">
 <div><dt>Base mortale</dt><dd><a href="https://www.dndbeyond.com/classes/wizard">Mago (Necromanzia)</a></dd></div>
 <div><dt>Caratteristica della classe</dt><dd><strong>INT</strong></dd></div>

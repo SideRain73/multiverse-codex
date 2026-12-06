@@ -7,6 +7,10 @@ sottotitolo: Il maestro del legame tra mortale e creatura selvatica.
 stampabile: true
 permalink: /classi/signore-delle-bestie/
 ---
+{% inbreve %}
+Non comandi le bestie con la paura o con la magia: le guidi con un legame di fiducia, fatto di fischi, gesti e sguardi. Più cresci, più creature e più potenti si fidano di te.
+{% endinbreve %}
+
 Il Signore delle Bestie è un maestro del legame tra mortale e creatura selvatica. Attraverso anni di osservazione, pazienza e rispetto per il mondo naturale, impara a stabilire un vincolo quasi mistico con le bestie e, col tempo, con creature sempre più esotiche e potenti.
 
 A differenza di un addestratore o di un ranger, il Signore non comanda per paura o magia: guida attraverso un legame di fiducia reciproca che, all'apice del suo potere, sfida la definizione di semplice «uomo con degli animali». Un ordine, per lui, è spesso un fischio, un gesto, uno sguardo: una lingua che le bestie capiscono e che i suoi nemici non sanno leggere.
@@ -212,6 +216,10 @@ Al 3° livello il Signore sceglie il suo Archetipo, che determina il suo stile d
 
 ### Il Cacciatore
 
+{% inbreve %}
+Viene dalla caccia per sopravvivere. Per lui il Compagno è un partner di lavoro: insieme trovano la preda, la avvelenano, la finiscono.
+{% endinbreve %}
+
 Viene dalla caccia di sussistenza: tribù nomadi, battitori di confine, chi è cresciuto inseguendo prede con i cani al fianco. Per il Cacciatore il Compagno è un partner di lavoro. È lui stesso a diventare letale quando il branco gli sta vicino: trova la preda per primo, la avvelena, la finisce.
 
 <div class="tabella-scroll">
@@ -231,6 +239,10 @@ Viene dalla caccia di sussistenza: tribù nomadi, battitori di confine, chi è c
 
 ### Il Guardiano
 
+{% inbreve %}
+Viene dalla custodia: pastori, guardiacaccia, sentinelle. Non combatte in prima fila: dispone il branco, legge il campo e gioca nei turni degli altri.
+{% endinbreve %}
+
 Viene dalla custodia: pastori di greggi immense, guardiacaccia, sentinelle di valichi, allevatori che crescono e vendono decine di animali. Il Guardiano non combatte, dispone: legge il campo, posiziona le creature, gioca nel turno degli altri.
 
 <div class="tabella-scroll">
@@ -249,6 +261,10 @@ Viene dalla custodia: pastori di greggi immense, guardiacaccia, sentinelle di va
 **Animali Addestrati:** livello + mod SAG + tabella dei Gradi.
 
 ### Lo Specialista
+
+{% inbreve %}
+Qualità sopra quantità. Sceglie un solo animale e gli dà tutto, fino a diventare con lui una cosa sola.
+{% endinbreve %}
 
 Viene dall'allevamento d'élite e dalle linee di sangue: famiglie che da generazioni crescono un unico destriero, falconieri reali, custodi di una bestia sacra. Oppure da un legame d'infanzia, un animale cresciuto insieme, con cui si preferisce approfondire un solo legame piuttosto che averne tanti (a discrezione del DM o della storia del personaggio). Qualità sopra quantità.
 

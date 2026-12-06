@@ -1,11 +1,13 @@
 ---
 layout: pagina.njk
-title: Introduzione
+title: Come usare il wiki
 sezione: Iniziare
 occhiello: Iniziare
-sottotitolo: Il sistema m+nd e come usare questo wiki.
+sottotitolo: Cosa trovi nel wiki, le convenzioni di lettura e gli strumenti.
 permalink: /iniziare/introduzione/
 ---
+Nuovo del sistema? Comincia da [Il sistema divino in parole semplici](/iniziare/il-sistema-in-parole-semplici/).
+
 ## Il sistema m+nd
 
 Il sistema **[[m+nd]]** è un'estensione homebrew di D&D 5e. Tutte le regole del manuale base restano valide salvo dove esplicitamente modificate. La novità centrale è la **doppia progressione**: oltre ai 20 livelli mortali standard, un personaggio che soddisfa determinati requisiti può iniziare una seconda progressione **divina** (1d–20d), trasformandosi progressivamente da eroe mortale a divinità.

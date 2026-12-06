@@ -6,6 +6,10 @@ occhiello: Il sistema m+nd · Capitolo 2
 sottotitolo: Requisiti, Rango Divino, Bonus Divino e Caratteristiche Massime.
 permalink: /sistema/ascensione-divina/
 ---
+{% inbreve %}
+Diventare dio richiede tre cose: essere arrivato in alto come mortale, avere qualcuno che crede in te senza riserve e un luogo consacrato al tuo nome. Poi serve abbastanza fede da varcare la soglia.
+{% endinbreve %}
+
 ## I tre requisiti per il primo livello divino (1d)
 
 Prima di poter acquisire livelli divini, qualsiasi personaggio originariamente mortale deve soddisfare **tutti e tre** i requisiti:
@@ -21,6 +25,10 @@ Soddisfatti i requisiti, il passaggio a 1d avviene al raggiungimento della sogli
 Il [[monumento sacro|monumento]] conta come requisito solo se qualità e condizione lo giustificano — la valutazione è del DM. Scala di qualità di riferimento: **povero · modesto · buono · eccellente · magnifico**. Un'edicola diroccata e dimenticata potrebbe non contare; una statua modesta ma curata sì.
 
 ## Rango Divino e Gradi di Divinità
+
+{% inbreve %}
+Ciò che sei diventato non si perde: è il tuo Rango Massimo. Quanto sei forte adesso, invece, può calare se spendi la tua Quintessenza, e risale con la fede. Un dio indebolito è ancora un dio.
+{% endinbreve %}
 
 <div class="tabella-scroll">
 
@@ -45,6 +53,10 @@ Il [[Flusso Divino]], meccanica separata che agisce **solo sul Rango Corrente**,
 {% endinsviluppo %}
 
 ## Bonus Divino (Bd)
+
+{% inbreve %}
+La tua natura divina ti rende più preciso, più difficile da resistere e più saldo contro ogni minaccia. Il bonus cresce a ogni Grado di Divinità e vale su tutti i tiri salvezza.
+{% endinbreve %}
 
 Il [[Bd]] si somma a **tiri per colpire, CD degli incantesimi/abilità e a tutti i tiri salvezza**, con o senza competenza, in aggiunta al Bonus di Competenza dove presente. È fisso e identico per tutti i Divine Path:
 

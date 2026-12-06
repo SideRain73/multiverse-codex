@@ -6,6 +6,10 @@ occhiello: Il sistema m+nd · Capitolo 1
 sottotitolo: Il livello mortale e il livello divino.
 permalink: /sistema/doppia-progressione/
 ---
+{% inbreve %}
+Hai due misure: quello che sai fare (il livello mortale) e quanto la tua volontà piega la realtà (il livello divino). Quasi tutti restano a 0d. Chi va oltre non smette di essere quello che era: ci aggiunge una seconda natura.
+{% endinbreve %}
+
 ## Le due scale
 
 Ogni personaggio del sistema è descritto da due livelli indipendenti:

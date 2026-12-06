@@ -6,6 +6,10 @@ occhiello: Il sistema m+nd · Capitolo 12
 sottotitolo: Solo meccanica, nessuna informazione di ambientazione.
 permalink: /sistema/settori/
 ---
+{% inbreve %}
+Il Multiverso è fatto di mondi diversi, ognuno con la sua energia. Un potere resta lo stesso ovunque, ma prende la forma del mondo in cui lo usi: mana, ki, miasma.
+{% endinbreve %}
+
 ## I cinque settori e le energie
 
 <div class="tabella-scroll">

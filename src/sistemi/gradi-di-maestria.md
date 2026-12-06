@@ -6,6 +6,10 @@ occhiello: Abilità e sistemi · Capitolo 14
 sottotitolo: Le abilità crescono con l'esperienza sul campo, non con il livello.
 permalink: /sistemi/gradi-di-maestria/
 ---
+{% inbreve %}
+Diventi bravo in qualcosa facendola quando conta davvero, non salendo di livello. Ogni prova rischiosa ti insegna qualcosa, e il talento naturale ti fa imparare prima.
+{% endinbreve %}
+
 Sistema di progressione alternativo che slega l'avanzamento delle **abilità di caratteristica** dal livello del personaggio, legandolo all'esperienza pratica sul campo e alle attitudini naturali.
 
 ## La scala dei Gradi
@@ -209,6 +213,10 @@ La conversione della **Maestria di classe** (Expertise 5e) su uno strumento conv
 {% endinsviluppo %}
 
 ## Compagni e Animali Addestrati
+
+{% inbreve %}
+Chiunque può legare a sé una creatura. Un Compagno combatte al tuo fianco e cresce con te; un Animale Addestrato non combatte, ma porta, cerca, avverte e fa la guardia. Quanti e quanto forti dipende da quanto sai di animali.
+{% endinbreve %}
 
 Ogni PG può avere [[Compagni]] e [[Animali Addestrati]], ma quanti e quanto forti dipende dal suo Grado in **Addestrare Animali**. Un **Compagno** combatte, guadagna XP e cresce di CR; un **Animale Addestrato** non combatte (trasporto, ricerca, messaggi, guardia), ha uno statblock fisso e non cresce. Il [Signore delle Bestie](/classi/signore-delle-bestie/) ha tetto CR e Compagni propri; per gli Animali Addestrati **somma** questa tabella al numero del suo archetipo.
 

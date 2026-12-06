@@ -6,6 +6,10 @@ occhiello: Il sistema m+nd · Capitolo 11
 sottotitolo: La manifestazione di un personaggio divino in un altro settore.
 permalink: /sistema/avatar/
 ---
+{% inbreve %}
+Un dio può essere in un altro mondo senza lasciare il proprio: manda una parte di sé, alimentata dalla sua Quintessenza, che agisce al suo posto.
+{% endinbreve %}
+
 ## Cos'è un Avatar
 
 Un [[Avatar]] è la manifestazione di un personaggio divino in un **altro settore** del multiverso. Il personaggio principale resta nel proprio settore; l'Avatar agisce altrove come sua estensione.
