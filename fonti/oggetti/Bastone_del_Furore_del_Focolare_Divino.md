@@ -94,7 +94,3 @@ Il bastone incarna tre aspetti di Boldrei:
 - **Focolare incrollabile:** un miracolo collettivo protegge la comunità nel momento del bisogno.
 
 > La forza di una casa non risiede nelle sue mura, ma in coloro che scelgono di difenderla.
-
----
-
-*Nota per il DM: oggetto leggendario homebrew. Potenza stimata circa 8/10 su una scala informale, con obiettivo progettuale di 7,5/10. La valutazione dipende dal livello del gruppo e dalla frequenza dei combattimenti. Le condizioni anomale rimangono soggette all'arbitraggio del DM.*

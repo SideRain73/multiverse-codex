@@ -1,0 +1,17 @@
+---
+layout: pagina.njk
+title: Novità
+sezione: Riferimento
+occhiello: Appendici · Aggiornamenti
+sottotitolo: Cosa è cambiato nel wiki, dal più recente.
+permalink: /riferimento/novita/
+---
+{% for n in novita %}
+<h2 id="aggiornamento-{{ n.data }}">{{ n.data | dataEstesa }} — {{ n.titolo }}</h2>
+{% for g in n.gruppi %}
+{% if g.titolo %}<h3 id="aggiornamento-{{ n.data }}-{{ loop.index }}">{{ g.titolo }}</h3>{% endif %}
+<ul>
+{% for v in g.voci %}<li>{{ v | renderMd | safe }}</li>
+{% endfor %}</ul>
+{% endfor %}
+{% endfor %}

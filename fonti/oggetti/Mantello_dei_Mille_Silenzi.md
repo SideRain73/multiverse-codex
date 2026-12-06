@@ -1,8 +1,6 @@
 # Mantello dei Mille Silenzi
 
-*Oggetto meraviglioso, molto raro (non richiede sintonia).*  
-**Sistema:** D&D 5e (2014)  
-**Potenza stimata:** 6,5–7,0/10 (valutazione personalizzata, non ufficiale)
+*Oggetto meraviglioso, molto raro (non richiede sintonia).*
 
 > «Il silenzio non è l'assenza del suono. È il luogo in cui ogni rumore attende di essere liberato.»
 
@@ -231,48 +229,3 @@ Come azione, puoi attivare Il Millesimo Silenzio indipendentemente dallo stato a
 **Transizione finale.** Dopo l'attivazione, il Mantello passa automaticamente allo stato di **Silenzio**, indipendentemente dallo stato precedente.
 
 **Recupero.** Una volta utilizzato Il Millesimo Silenzio, non puoi utilizzarlo nuovamente fino al termine di un riposo lungo. Non richiede concentrazione.
-
----
-
-## 8. Precisazioni per il DM
-
-### Distinzione tra silenzio e assordamento
-
-Le capacità del Mantello non producono necessariamente gli stessi effetti della condizione *assordato*. Passo Senza Eco e Velo di Quiete sopprimono soltanto determinati rumori; Voce Sottratta impedisce i suoni vocali senza assordare il bersaglio; Il Millesimo Silenzio può infliggere direttamente la condizione *assordato*.
-
-### Componenti verbali
-
-Voce Sottratta impedisce di fornire componenti verbali agli incantesimi durante la sua durata, ma non interrompe automaticamente la concentrazione su incantesimi già attivi. Passo Senza Eco e Velo di Quiete non silenziano le componenti verbali. Eco Errante non può sostituirle.
-
-### Utilizzo fuori dal combattimento
-
-Le capacità possono essere utilizzate anche fuori dall'iniziativa. Durate e condizioni rimangono invariate; azioni e azioni bonus possono essere gestite normalmente dal DM durante l'esplorazione.
-
-### Transizioni
-
-I cambiamenti di stato sono immediati. Una transizione volontaria richiede un'azione bonus e può avvenire al massimo una volta per turno. Le transizioni automatiche non richiedono azioni e possono verificarsi anche dopo un cambio volontario nello stesso turno. Dopo una transizione automatica, non è possibile compiere ulteriori cambi volontari fino all'inizio del turno successivo.
-
-### Velo di Quiete
-
-I bersagli possono essere **sostituiti liberamente**, senza azioni, durante l'effetto. Il numero massimo di creature protette rimane pari al bonus di competenza del portatore e devono trovarsi entro 3 metri. L'effetto termina immediatamente quando il Mantello entra in Risonanza.
-
-### Eco Errante
-
-Il suono riprodotto è un effetto magico uditivo: non crea immagini, oggetti o creature. Riconoscere un suono come artificiale non rende automaticamente immuni a futuri inganni, ma può fornire motivo di sospettare di rumori simili.
-
-### Assenza di sintonia
-
-Il Mantello può essere utilizzato da qualsiasi creatura che lo indossi, non richiede di essere un incantatore e non occupa uno dei normali tre spazi di sintonia.
-
----
-
-## 9. Valutazione finale
-
-**Rarità:** Molto raro  
-**Potenza stimata:** **6,5–7,0/10** (scala personalizzata, non ufficiale; D&D 5e 2014)
-
-Il Mantello dei Mille Silenzi è specializzato nella manipolazione del suono: facilita l'infiltrazione del gruppo, crea diversivi credibili, ostacola temporaneamente gli incantatori e controlla le reazioni dei nemici.
-
-L'assenza di sintonia è compensata da danni moderati, gittate relativamente brevi, una CD fissa di 15 e dalla necessità di alternare gli stati per utilizzare determinate capacità.
-
-La meccanica di **Silenzio e Risonanza** ne costituisce il cuore: il portatore deve scegliere se assorbire i rumori per nascondersi o liberarli per influenzare il campo di battaglia.

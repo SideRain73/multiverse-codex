@@ -1,9 +1,6 @@
 # Astrolabio delle Possibilità Spezzate
 
-**Oggetto meraviglioso, leggendario (richiede sintonia da parte di una creatura di livello 15 o superiore)**  
-**Sistema:** D&D 5e (2014)  
-**Potenza stimata:** 10/10 (valutazione personalizzata e non ufficiale)  
-**Versione:** v1.1 · 2026-12-06
+*Oggetto meraviglioso, leggendario (richiede sintonia da parte di una creatura di livello 15 o superiore)*
 
 > «Ogni fallimento è la prova che un altro futuro avrebbe potuto esistere. Io ho soltanto imparato a scegliere quello che preferisco.»
 
@@ -385,7 +382,7 @@ L'evento continua a verificarsi normalmente per le altre creature coinvolte.
 
 #### II. Persistenza del Destino
 
-Se l'evento ti avrebbe ridotto a 0 punti ferita oppure avrebbe provocato direttamente la tua morte, rimani invece con un numero di punti ferita pari alla **metà dei tuoi punti ferita massimi**, arrotondata all'intero più vicino (UNIVERSAL_SCHEMA §3.4).
+Se l'evento ti avrebbe ridotto a 0 punti ferita oppure avrebbe provocato direttamente la tua morte, rimani invece con un numero di punti ferita pari alla **metà dei tuoi punti ferita massimi**, arrotondata all'intero più vicino.
 
 Questo beneficio si applica anche agli effetti che provocano morte istantanea senza ridurre preventivamente i punti ferita a 0.
 
@@ -532,33 +529,3 @@ Non concede immunità generale a tutti gli effetti dello stesso tipo.
 | Convergenza Improbabile | Azione bonus | 4 Divergenze | 1 minuto |
 | Destino Negato | Reazione | 5 Divergenze | Istantanea |
 | Il Futuro che Non Doveva Esistere | Reazione | 1/riposo lungo | Istantanea, con protezione fino al prossimo turno |
-
----
-
-## 10. Valutazione finale
-
-**Rarità:** Leggendario  
-**Potenza stimata:** **10/10** (valutazione personalizzata e non ufficiale per D&D 5e 2014)
-
-L'Astrolabio delle Possibilità Spezzate è un oggetto Leggendario di potenza eccezionale, destinato alle fasi più avanzate della campagna.
-
-Il suo ruolo non è infliggere danni diretti o proteggere il gruppo, ma **permettere al portatore di controllare progressivamente il proprio destino**.
-
-Le sue capacità spaziano dall'anticipazione dei pericoli alla modifica dei tiri, dalla deviazione delle conseguenze fino alla riscrittura di eventi che avrebbero dovuto provocare la morte.
-
-**Punti di forza:** difese passive elevate, manipolazione dei risultati, controllo personale delle probabilità, conservazione permanente delle Divergenze e capacità suprema di sopravvivenza.
-
-**Limitazioni:** requisito minimo di livello 15, massimo 10 Divergenze, generazione dipendente dai fallimenti autentici, costi elevati delle capacità maggiori e utilizzo condiviso della reazione per gran parte dei poteri.
-
-La concentrazione del potere su un unico personaggio, insieme ai limiti di generazione e utilizzo delle Divergenze, mantiene un'identità precisa pur consentendo effetti estremamente potenti.
-
-**Valutazione conclusiva: Leggendario, 10/10.**
-
----
-
-## Changelog
-
-| Versione | Data | Modifiche |
-|---|---|---|
-| **v1.1** | **2026-12-06** | Decisioni SideRain 2026-12-06. §7 II, *Persistenza del Destino*: la metà dei PF massimi si arrotonda all'intero più vicino (UNIVERSAL_SCHEMA §3.4; era «per difetto»). §8 rinominata **«Chiarimenti»** (era «Precisazioni per il DM»): sono regole d'uso valide anche per il portatore, senza segreti. Primo nome di file con versione |
-| v1.0 | — | Prima stesura (file senza numero di versione) |

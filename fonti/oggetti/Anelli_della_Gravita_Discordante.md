@@ -1,7 +1,6 @@
 # Anelli della Gravità Discordante
 
-**Oggetto meraviglioso (coppia di anelli), leggendario (richiede sintonia)**  
-**D&D 5e (2014) · Potenza stimata: 9,0/10**
+*Oggetto meraviglioso (coppia di anelli), leggendario (richiede sintonia)*
 
 *«La gravità non è una legge immutabile. È soltanto una direzione che il mondo ha imparato a seguire.»*
 
@@ -27,7 +26,6 @@ Quando entrambi gli anelli vengono indossati, le forze opposte entrano in risona
 | Spazi di sintonia | 1 per l'intera coppia |
 | CD delle capacità | **18** |
 | Cariche | Nessuna |
-| Potenza stimata | **9,0/10** (valutazione non ufficiale) |
 
 ### Sintonia
 
@@ -392,37 +390,7 @@ Dopo aver utilizzato Singolarità Discordante, non puoi utilizzarla nuovamente f
 
 ---
 
-## 9. Precisazioni per il Dungeon Master
-
-**Natura degli anelli.** Nadir e Zenit costituiscono un unico oggetto magico ai fini della sintonia. Il portatore deve indossarli entrambi.
-
-**Movimento volontario e inerziale.** I 9 metri attivi di Caduta Direzionale possono provocare attacchi di opportunità. Lo spostamento inerziale successivo **non** li provoca e non concede ulteriori attacchi di Assalto Gravitazionale.
-
-**Risoluzione dell'inerzia.** Il DM determina la traiettoria residua narrativamente, considerando direzione, velocità acquisita, ostacoli e gravità naturale. L'eventuale ricaduta viene normalmente gestita all'inizio del turno seguente, salvo impatti da risolvere prima. È una regola homebrew dell'oggetto, non una modifica generale alle cadute di D&D 5e.
-
-**Bonus ad Assalto Gravitazionale.** Sono validi i benefici passivi e continuativi già attivi; sono escluse nuove attivazioni specifiche del colpo, nuove spese di risorse ed effetti aggiuntivi occasionali come Attacco Furtivo. Massimo tre attacchi per caduta, contro tre creature differenti.
-
-**Attraversamento delle creature.** Durante Caduta Direzionale puoi attraversare una creatura ostile non più grande di una categoria rispetto a te, se puoi raggiungere uno spazio libero oltre essa. Puoi proseguire anche se manchi l'attacco; non puoi fermarti volontariamente nel suo spazio.
-
-**Collisioni del portatore.** Impatti contro pareti, soffitti o strutture possono infliggere danni **a discrezione del DM**. Dominio della Caduta protegge dai danni da caduta, non da qualsiasi collisione. Impatto Gravitazionale non si applica automaticamente al portatore durante Caduta Direzionale.
-
-**Danni da caduta.** Le cadute provocate da Repulsione, dal termine di Sospensione o dall'inerzia seguono le normali regole applicabili, salvo le protezioni del portatore. Non vi sono limiti artificiali ai danni da precipizio.
-
-**Collisioni dei bersagli.** Impatto Gravitazionale si applica **solo** ad Attrazione e Repulsione, non al Campo, alla Singolarità o a Caduta Direzionale.
-
-**Sospensione continuativa.** Fallimenti consecutivi non accumulano altezza. All'inizio del turno successivo della creatura, la sospensione precedente termina e viene risolto il nuovo tiro salvezza; un fallimento la mantiene alla stessa altezza, un successo la libera e la fa ricadere se non ha sostegno.
-
-**Creature volanti.** Le creature volanti mantengono la propria velocità di volare quando vengono spostate verticalmente di 3 metri da Sospensione.
-
-**Campo statico.** Il centro non può essere mosso. Il cambio di configurazione richiede un'azione bonus e non provoca automaticamente nuovi tiri salvezza. Ogni creatura subisce gli effetti di una data configurazione al massimo una volta per turno.
-
-**Concentrazione.** Solo Campo di Gravità Discordante richiede concentrazione. Gli altri poteri possono essere utilizzati mentre è attivo, nel rispetto dell'economia delle azioni.
-
-**Tempi di recupero indipendenti.** Attrazione e Repulsione recuperano separatamente: dopo l'uso durante un turno, la stessa capacità non è disponibile durante il turno successivo e torna disponibile **alla fine** di quest'ultimo.
-
----
-
-## 10. Riepilogo delle capacità
+## 9. Riepilogo delle capacità
 
 | Capacità | Attivazione | Recupero o limite |
 |---|---|---|
@@ -434,20 +402,3 @@ Dopo aver utilizzato Singolarità Discordante, non puoi utilizzarla nuovamente f
 | Impatto Gravitazionale | Automatico quando applicabile | Nessuno; massimo 3d6 per attivazione |
 | Campo di Gravità Discordante | Azione; concentrazione fino a 1 minuto | Riposo breve o lungo |
 | Singolarità Discordante | Azione | Riposo lungo |
-
----
-
-## 11. Valutazione finale
-
-**Rarità:** Leggendario  
-**Potenza stimata:** **9,0/10** *(valutazione personalizzata e non ufficiale per D&D 5e 2014)*
-
-Gli Anelli della Gravità Discordante sono un oggetto leggendario di fascia alta, progettato per personaggi che sfruttano posizionamento, terreno e movimento tridimensionale.
-
-**Punti di forza:** mobilità gravitazionale offensiva, attacchi aggiuntivi, manipolazione delle creature, controllo ad area e combinazioni tattiche.
-
-**Limitazioni:** traiettorie rettilinee, massimo tre attacchi di Assalto per caduta, rischi di collisione e attacchi di opportunità, tiri salvezza, recuperi indipendenti e concentrazione per il Campo.
-
-Il valore dell'oggetto dipende dalla creatività del portatore e dalla possibilità di sfruttare l'ambiente. In un ambiente complesso, con dislivelli, ostacoli e precipizi, gli Anelli possono cambiare radicalmente l'andamento del combattimento.
-
-**Valutazione conclusiva: Leggendario, 9,0/10.**

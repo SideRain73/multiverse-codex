@@ -11,9 +11,6 @@ on:
     # more than 5 days apart, inside the 7-day pause window.
     - cron: "0 6 */5 * *"
   workflow_dispatch:
-  push:
-    paths:
-      - ".github/workflows/supabase-keepalive.yml"
 
 jobs:
   ping:
@@ -26,12 +23,13 @@ jobs:
         run: |
           # Supabase counts database activity, not Auth health checks: a ping to
           # /auth/v1/health alone did not stop the project pausing in Nov 2026.
-          # Read one row of the kv table through PostgREST so Postgres is touched.
+          # Read the single row of the keepalive table through PostgREST so Postgres
+          # is touched (table and policy: scripts/supabase-sicurezza.sql).
           # Only the apikey header is sent: publishable keys are not JWTs.
           # Accept the base URL with or without a trailing slash or /rest/v1.
           base="${SUPABASE_URL%/}"; base="${base%/rest/v1}"; base="${base%/}"
           code=$(curl -s -o body.json -w '%{http_code}' --retry 3 --retry-delay 20 \
-            "$base/rest/v1/kv?select=key&limit=1" \
+            "$base/rest/v1/keepalive?select=id&limit=1" \
             -H "apikey: $SUPABASE_ANON_KEY")
           echo "Supabase responded HTTP $code"
           if [ "${code:0:1}" != "2" ]; then

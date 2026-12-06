@@ -325,7 +325,7 @@ a.ext::after { content: " ↗"; font-size: 0.85em; }
 .filtro { display: flex; flex-direction: column; gap: 0.3rem; margin: 0; padding: 0; border: 0; min-width: 0; }
 .filtro label, .filtro legend { font-weight: 600; color: var(--testo2); font-size: 0.78rem; letter-spacing: 0.04em; padding: 0; }
 .filtro-largo { grid-column: 1 / -1; }
-.filtri input[type="search"], .filtri select {
+.filtri input[type="search"], .filtri input[type="number"], .filtri select {
   min-height: 44px; padding: 0 0.6rem; border: 1px solid var(--testo2); border-radius: var(--raggio);
   background: var(--bg); color: var(--testo); font: inherit; font-size: 0.9rem; width: 100%;
 }
@@ -394,10 +394,46 @@ a.ext::after { content: " ↗"; font-size: 0.85em; }
 /* ---------- Piede ---------- */
 .piede { border-top: 1px solid var(--linea); padding: 1.4rem 1rem; text-align: center; font-family: var(--f-ui); font-size: 0.78rem; color: var(--testo2); }
 
+/* ---------- Calcolatore di scaling ---------- */
+.calcolatore { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+.calcolatore .nota { margin: 0 !important; color: var(--accento); font-weight: 600; }
+.risultati-calcolo th[scope="row"] { text-align: left; font-weight: 600; }
+.risultati-calcolo td:nth-child(2) { font-weight: 700; white-space: nowrap; }
+.risultati-calcolo td:nth-child(3) { color: var(--testo2); font-size: 0.92em; }
+
+/* ---------- Novità in home ---------- */
+.novita-home { margin: 1.1rem 0 0; font-family: var(--f-ui); font-size: 0.9rem; }
+.novita-etichetta { display: inline-block; margin-right: 0.4rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--accento); color: var(--su-accento); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ---------- Copia link, torna su, avviso breve ---------- */
+.copia-link {
+  margin-left: 0.4rem; padding: 0 0.3rem; min-width: 1.8rem; min-height: 1.8rem; vertical-align: middle;
+  border: 0; border-radius: var(--raggio); background: transparent; color: var(--testo2);
+  font: 600 0.8em var(--f-ui); cursor: pointer; opacity: 0; transition: opacity 0.15s;
+}
+:is(h2, h3):hover > .copia-link, .copia-link:focus-visible { opacity: 1; }
+.copia-link:hover { color: var(--accento); background: var(--surf2); }
+/* Sui touch screen il # andrebbe a capo sotto i titoli lunghi: lì si usa la condivisione del browser */
+@media (hover: none) { .copia-link { display: none; } }
+.torna-su {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 40; width: 44px; height: 44px;
+  display: grid; place-items: center; border: 1px solid var(--linea); border-radius: 50%;
+  background: var(--surf); color: var(--testo); box-shadow: var(--ombra); cursor: pointer;
+}
+.torna-su[hidden] { display: none; }
+.torna-su:hover { border-color: var(--accento); color: var(--accento); }
+.avviso-breve {
+  position: fixed; left: 50%; bottom: 1.5rem; z-index: 60; transform: translate(-50%, 1rem);
+  padding: 0.5rem 1rem; border-radius: var(--raggio); background: var(--testo); color: var(--bg);
+  font: 500 0.85rem var(--f-ui); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+}
+.avviso-breve.visibile { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .copia-link, .avviso-breve { transition: none; } }
+
 /* ---------- Stampa ---------- */
 @media print {
   :root { --bg: #fff; --surf: #fff; --surf2: #f2f2f2; --testo: #000; --testo2: #333; --linea: #bbb; --accento: #000; }
-  .testata, .menu, .menu-sfondo, .indice-pagina, .piede, .vai-al-rango, .percorso, [data-stampa], .ricerca { display: none !important; }
+  .testata, .menu, .menu-sfondo, .indice-pagina, .piede, .vai-al-rango, .percorso, [data-stampa], .ricerca, .copia-link, .torna-su, .avviso-breve { display: none !important; }
   .pagina { display: block; padding: 0; }
   body { font-size: 11pt; }
   .tabella-scroll { overflow: visible; }

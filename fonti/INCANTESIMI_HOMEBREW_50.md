@@ -1,7 +1,6 @@
 # 50 INCANTESIMI INEDITI — D&D 5e Homebrew
 
 **Workshop Homebrew Multiverso** · Tag **HB\*** · Livello file **[SHARED]**
-**Versione:** v1.2 · **Data:** 14 novembre 2026
 
 ---
 
@@ -11,7 +10,7 @@ Tutti gli incantesimi di questo documento sono **homebrew (HB\*)**: nessuno comp
 
 **CD Tiro Salvezza e bonus di attacco degli incantesimi:** si usano quelli standard della classe che lancia.
 
-**Arrotondamento:** ogni divisione o frazione si arrotonda all'intero più vicino (da ,0 a ,4 per difetto, da ,5 a ,9 per eccesso), come per ogni formula del sistema (UNIVERSAL_SCHEMA §3.4). Le regole di ripartizione scritte nel singolo incantesimo restano valide (es. *Cucitura delle Ferite*).
+**Arrotondamento:** ogni divisione o frazione si arrotonda all'intero più vicino (da ,0 a ,4 per difetto, da ,5 a ,9 per eccesso), come per ogni formula del sistema. Le regole di ripartizione scritte nel singolo incantesimo restano valide (es. *Cucitura delle Ferite*).
 
 **Nota per il Paladino dei Sogni:** il Paladino non ha accesso ai trucchetti in 5e. **Sabbia del Torpore** gli viene concesso come **capacità di classe** (sempre preparato, lanciabile a volontà, non occupa uno slot né conta come incantesimo conosciuto). Tutti gli altri incantesimi a tema Sogni sono nella sua lista normale.
 
@@ -1181,37 +1180,3 @@ Il mondo può essere rimesso a posto. Chi lo ha attraversato, no.
 | **Stregone** | 15 | Contrappeso · Filo Teso · Sabbia del Torpore · Braci Pazienti · Scambio d'Iniziativa · Lame Prese in Prestito · Passo Fuori Tempo · Distanza Piegata · Stanza dei Nomi Perduti · Il Nodo delle Sorti · Editto dell'Unico Male · Cerchio dei Debiti · Confisca dei Sensi · Il Coro Immobile · Il Fuso delle Sorti |
 | **Paladino** | 8 | *Sabbia del Torpore (capacità di classe)* · Patto del Primo Sangue · Presagio del Sonno Comune · Lame Prese in Prestito · Ferita Rinviata al Sonno · Marchio dell'Equità · Il Duello nel Sonno · Clausola Ardente · Legge del Contrappasso |
 | **Ranger** | 5 | Sentiero Riavvolto · Lame Prese in Prestito · Preda Condivisa · Territorio Marcato · Legge del Predatore |
-
----
-
-## APPENDICE B — INCANTESIMI CON GOVERNOR ESPLICITI
-
-Questi incantesimi contengono limitazioni progettate per impedire loop, abusi o scalate incontrollate. Il Master non dovrebbe rimuoverle senza valutarne l'impatto.
-
-| Incantesimo | Governor |
-|---|---|
-| **Riserva di Dolore** | Ritorsione del 150% all'11° round se non scaricata; ignora ogni riduzione |
-| **Marchio dell'Equità** | Bersaglio ammesso solo entro ±4 GS/livello dall'incantatore |
-| **Confisca Arcana** | Lo slot rubato va speso entro la fine del turno successivo, poi svanisce |
-| **Stanza dei Nomi Perduti** | Slot minimo 5°; rimozione con slot pari o superiore; al 9° irreversibile |
-| **Furto di Concentrazione** | Ruba solo incantesimi fino a un livello sopra lo slot usato |
-| **Il Giudice Silente** | Obbligo di spiegazione preventiva; esclusi i non comprendenti; reazioni impunite |
-| **Il Nome Inciso nel Mondo** | Il vero nome si consuma; nome errato = 6d10 psichici e slot perso; il nome può mutare da solo dopo un evento significativo (scelta del DM) |
-| **Confine Invalicabile** | La specie divina non è bandibile come categoria; il bando di nome consuma e riscrive il vero nome; immune a ogni manipolazione temporale |
-| **Il Peso delle Voci** | Sotto 10 creature convinte non ha alcun effetto; si dissolve se smentito davanti a un decimo dei convinti; un solo Consenso per creatura o luogo |
-| **Il Prezzo dei Chilometri** | Rinnovo entro 9 m dall'àncora; àncora distruttibile; una sola àncora ogni 5 km |
-| **Il Fuso delle Sorti** | CD di concentrazione raddoppiata; non ricastabile fino al riposo lungo |
-| **L'Ora Restituita** | Non tocca le creature; una volta ogni 24 ore per area |
-
----
-
-## CHANGELOG
-
-| Versione | Data | Modifiche |
-|---|---|---|
-| **v1.2** | **2026-11-14** | Arrotondamento all'intero più vicino (regola di sistema S-09, UNIVERSAL_SCHEMA v1.10 §3.4, decisione SideRain 2026-11-14). *Patto del Primo Sangue*: «metà… (arrotondata per difetto)» → «(arrotondata all'intero più vicino)». *Cerchio dei Debiti*: «arrotondando per difetto» → «arrotondando ogni quota all'intero più vicino». Nuova riga «Arrotondamento» nelle Note di utilizzo. *Cucitura delle Ferite* invariato: è una regola di ripartizione (il punto in più va al bersaglio originale), non un arrotondamento. Nessun'altra modifica |
-| v1.1 | 2026-08-05 | Versione precedente (storico non registrato nel file) |
-
----
-
-*Workshop Homebrew Multiverso · 50 Incantesimi Inediti v1.2 · 14 novembre 2026 · Tag HB\* · [SHARED]*

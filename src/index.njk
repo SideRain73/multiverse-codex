@@ -18,6 +18,8 @@ ricercaInPagina: true
       </div>
       <div class="ricerca-risultati" hidden data-risultati></div>
     </div>
+    {% set ultima = novita[0] %}
+    <p class="novita-home"><span class="novita-etichetta">Novità</span> <a href="/riferimento/novita/">{{ ultima.data | dataEstesa }} — {{ ultima.titolo }}</a></p>
     <p class="esempi">Prova: <a href="/riferimento/glossario/#qp">QP</a> · <a href="/riferimento/glossario/#rango-divino">Rango Divino</a> · <a href="/riferimento/glossario/#apc">APC</a> · <a href="/riferimento/glossario/#frammenti-di-morte">Frammenti di Morte</a></p>
   </section>
 

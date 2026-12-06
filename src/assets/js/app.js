@@ -217,6 +217,62 @@
     }
   });
 
+  /* ---------- Avviso breve (es. «Link copiato») ---------- */
+  let avvisoBreve = null, timerAvviso = null;
+  const mostraAvviso = (testo) => {
+    if (!avvisoBreve) {
+      avvisoBreve = document.createElement("div");
+      avvisoBreve.className = "avviso-breve";
+      avvisoBreve.setAttribute("role", "status");
+      document.body.appendChild(avvisoBreve);
+    }
+    avvisoBreve.textContent = testo;
+    avvisoBreve.classList.add("visibile");
+    clearTimeout(timerAvviso);
+    timerAvviso = setTimeout(() => avvisoBreve.classList.remove("visibile"), 2000);
+  };
+
+  /* ---------- Copia il link di una sezione ---------- */
+  if (prosa) {
+    prosa.querySelectorAll("h2[id], h3[id]").forEach((h) => {
+      if (h.closest(".vai-al-rango")) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "copia-link";
+      b.setAttribute("aria-label", "Copia il link a questa sezione: " + h.textContent.trim());
+      b.setAttribute("data-pagefind-ignore", "");
+      b.textContent = "#";
+      b.addEventListener("click", async () => {
+        const url = location.origin + location.pathname + "#" + h.id;
+        history.replaceState(null, "", "#" + h.id);
+        try { await navigator.clipboard.writeText(url); mostraAvviso("Link copiato"); }
+        catch (e) { mostraAvviso("Link nella barra degli indirizzi"); }
+      });
+      h.appendChild(b);
+    });
+  }
+
+  /* ---------- Torna su ---------- */
+  const su = document.createElement("button");
+  su.type = "button";
+  su.className = "torna-su";
+  su.setAttribute("aria-label", "Torna all'inizio della pagina");
+  su.hidden = true;
+  su.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>';
+  su.addEventListener("click", () => {
+    const fermo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: fermo ? "auto" : "smooth" });
+    const inizio = document.getElementById("contenuto");
+    if (inizio) { inizio.setAttribute("tabindex", "-1"); inizio.focus({ preventScroll: true }); }
+  });
+  document.body.appendChild(su);
+  let inAttesa = false;
+  window.addEventListener("scroll", () => {
+    if (inAttesa) return;
+    inAttesa = true;
+    requestAnimationFrame(() => { su.hidden = window.scrollY < window.innerHeight * 1.2; inAttesa = false; });
+  }, { passive: true });
+
   /* ---------- Versione stampabile ---------- */
   document.querySelectorAll("[data-stampa]").forEach((b) => b.addEventListener("click", () => window.print()));
 })();

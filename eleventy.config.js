@@ -101,6 +101,13 @@ export default function (eleventyConfig) {
     return out;
   });
 
+  // "2026-12-06" → "6 dicembre 2026"
+  const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  eleventyConfig.addFilter("dataEstesa", (iso) => {
+    const [a, m, g] = String(iso).split("-").map(Number);
+    return `${g} ${MESI[m - 1]} ${a}`;
+  });
+
   eleventyConfig.addFilter("haPagina", (url, tutte) => tutte.some((p) => p.url === url));
   eleventyConfig.addFilter("testoSemplice", (s) => String(s).replace(/\*\*|__|\*/g, ""));
 

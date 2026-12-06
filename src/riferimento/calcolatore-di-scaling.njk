@@ -1,0 +1,64 @@
+---
+layout: pagina.njk
+title: Calcolatore di scaling
+sezione: Riferimento
+occhiello: Appendici · Strumenti
+sottotitolo: Inserisci i valori del personaggio e ottieni subito PF, danno, CA, tiri e CD al suo rango divino.
+scriptExtra: /assets/js/calcolatore.js
+permalink: /riferimento/calcolatore-di-scaling/
+---
+<p>Il calcolatore applica le formule di <a href="/sistema/scaling-divino/">Scaling divino</a> e la regola di <a href="/sistema/scaling-divino/#arrotondamento">arrotondamento</a> all'intero più vicino. Vale per gli esseri divini da 1d a 20d. I valori di base sono quelli della tua scheda 5e, senza livelli divini.</p>
+
+<h2 id="dati-del-personaggio">Dati del personaggio</h2>
+
+<form class="filtri calcolatore" data-calcolatore aria-label="Dati del personaggio" data-pagefind-ignore>
+  <div class="filtro">
+    <label for="c-livello">Livello mortale</label>
+    <input id="c-livello" type="number" inputmode="numeric" min="1" max="20" value="20" data-c="livello">
+  </div>
+  <div class="filtro">
+    <label for="c-nd">Rango divino (nd)</label>
+    <input id="c-nd" type="number" inputmode="numeric" min="1" max="20" value="3" data-c="nd">
+  </div>
+  <div class="filtro">
+    <label for="c-pf">PF base</label>
+    <input id="c-pf" type="number" inputmode="numeric" min="1" value="180" data-c="pf">
+  </div>
+  <div class="filtro">
+    <label for="c-ca">CA base</label>
+    <input id="c-ca" type="number" inputmode="numeric" min="0" value="18" data-c="ca">
+  </div>
+  <div class="filtro">
+    <label for="c-for">Forza</label>
+    <input id="c-for" type="number" inputmode="numeric" min="1" max="40" value="14" data-c="for">
+  </div>
+  <div class="filtro">
+    <label for="c-des">Destrezza</label>
+    <input id="c-des" type="number" inputmode="numeric" min="1" max="40" value="20" data-c="des">
+  </div>
+  <div class="filtro">
+    <label for="c-car">Caratteristica di classe</label>
+    <input id="c-car" type="number" inputmode="numeric" min="1" max="40" value="16" data-c="car">
+  </div>
+  <div class="filtro">
+    <label for="c-danno">Danno base (facoltativo)</label>
+    <input id="c-danno" type="number" inputmode="numeric" min="0" placeholder="Es. 70" data-c="danno">
+  </div>
+  <div class="filtri-fondo">
+    <p class="nota" data-c-avviso role="status"></p>
+    <button class="pulsante-secondario" type="reset">Valori di esempio</button>
+  </div>
+</form>
+
+<h2 id="risultati">Risultati</h2>
+
+<div class="tabella-scroll" aria-live="polite">
+<table class="risultati-calcolo">
+<thead><tr><th scope="col">Valore</th><th scope="col">Risultato</th><th scope="col">Come si calcola</th></tr></thead>
+<tbody data-c-risultati>
+<tr><td colspan="3">Il calcolatore richiede JavaScript attivo.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="nota-tabella">La <strong>caratteristica di classe</strong> è quella che usi per CD e incantesimi (es. SAG per un Chierico). I valori calcolati non tengono conto di oggetti, privilegi o abilità specifiche: per quelli fa fede la pagina della classe.</p>

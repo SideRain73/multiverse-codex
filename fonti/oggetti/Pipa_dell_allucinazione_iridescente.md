@@ -1,7 +1,6 @@
 # Pipa dell’Allucinazione Iridescente
 
-*Oggetto meraviglioso, molto raro (richiede sintonia con un bardo)*  
-**Valutazione indicativa** 7/10 · **Edizione** D&D 5e (2014)
+*Oggetto meraviglioso, molto raro (richiede sintonia con un bardo)*
 
 Questa pipa è intagliata in legno chiaro e profumato e ha un bocchino di madreperla. Quando viene accesa, sprigiona volute di fumo iridescente che cambiano colore mentre si avvolgono l’una nell’altra.
 

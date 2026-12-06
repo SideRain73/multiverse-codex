@@ -71,10 +71,12 @@
   {
     "num": "Appendici",
     "titolo": "Riferimento",
-    "desc": "Glossario, tabelle riassuntive, sezioni in sviluppo.",
+    "desc": "Glossario, tabelle, calcolatore, novità e sezioni in sviluppo.",
     "pagine": [
       { "titolo": "Glossario", "url": "/riferimento/glossario/" },
       { "titolo": "Tabelle riassuntive", "url": "/riferimento/tabelle-riassuntive/" },
+      { "titolo": "Calcolatore di scaling", "url": "/riferimento/calcolatore-di-scaling/" },
+      { "titolo": "Novità", "url": "/riferimento/novita/" },
       { "titolo": "In sviluppo", "url": "/riferimento/in-sviluppo/" }
     ]
   }

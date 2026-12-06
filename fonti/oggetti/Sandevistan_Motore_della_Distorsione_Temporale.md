@@ -1,6 +1,7 @@
 # Sandevistan – Motore della Distorsione Temporale
 
-*Oggetto meraviglioso, molto raro (richiede sintonia)*  
+*Oggetto meraviglioso, molto raro (richiede sintonia)*
+
 *Impianto arcano-meccanico per armatura leggera o media*
 
 ## Descrizione
@@ -81,16 +82,3 @@ Le modalità hanno recuperi **indipendenti**:
 - **Sovraccarico – Apogeo:** può essere attivato **una volta per riposo lungo**.
 - **Accelerazione Temporale e Apogeo non possono essere attivati contemporaneamente**. Attivare una modalità non ripristina né consuma l'utilizzo dell'altra.
 - **Schivata Perfetta** resta utilizzabile indipendentemente dal raffreddamento delle due modalità, nei limiti dei suoi utilizzi e delle reazioni disponibili.
-
-## Note per il Dungeon Master
-
-- La durata di Accelerazione Temporale comprende il turno in cui viene attivata e i due turni successivi del portatore.
-- I bonus temporanei alla velocità moltiplicano la velocità comprensiva del +3 m passivo.
-- I bonus alla CA di Riflessi Sovrumani (+1) e Apogeo (+2) sono cumulabili: **+3 CA complessivi** mentre Apogeo è attivo.
-- La reazione supplementare di Apogeo non concede utilizzi aggiuntivi di Schivata Perfetta; consente soltanto di usarne un secondo nello stesso round, spendendo normalmente gli utilizzi.
-- Il costo fisiologico si paga all'attivazione di ciascuna modalità, non a ogni turno della durata.
-
-## Valutazione di bilanciamento
-
-**Rarità desiderata:** molto raro.  
-**Obiettivo di potenza:** 7,0/10 secondo la scala indicativa adottata per la campagna. La potenza effettiva resta dipendente dalla classe e dal livello del portatore, specialmente per l'azione aggiuntiva completa di Apogeo. La scala non è una classificazione ufficiale di D&D 5e.

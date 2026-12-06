@@ -1,7 +1,6 @@
 # Viola delle Emozioni Recise
 
-*Oggetto meraviglioso, molto raro (richiede sintonia da parte di un bardo)*  
-*D&D 5e (2014) — Valutazione indicativa della potenza: 7,0/10 (scala personalizzata, non ufficiale)*
+*Oggetto meraviglioso, molto raro (richiede sintonia da parte di un bardo)*
 
 ## Descrizione
 
@@ -107,18 +106,3 @@ Consumi **da 2 a 5 frammenti**. Per ciascun frammento consumato, scegli **te ste
 ### Concentrazione Emotiva
 
 Gli effetti prolungati di **Dolore** e **Coraggio** attivati dalla medesima Catarsi sono mantenuti mediante un'unica concentrazione. Se il bardo perde concentrazione, tutti questi effetti terminano immediatamente, anche se la loro durata non è ancora scaduta. Gli effetti già risolti, come la guarigione di Gioia, non vengono annullati.
-
-## Precisazioni per il DM
-
-- **Utilizzo fuori dal combattimento:** *Furto dell'Emozione*, *Melodia dell'Essenza* e *Catarsi Potenziata* possono essere usati anche fuori dall'iniziativa. Le durate rimangono quelle stabilite; quando necessario, un turno corrisponde alla consueta scansione di circa 6 secondi.
-- **Immunità al furto:** l'immunità alla condizione di affascinato impedisce di subire *Furto dell'Emozione*, ma non impedisce automaticamente di ricevere un beneficio di Melodia o Catarsi.
-- **Furto libero:** puoi scegliere qualsiasi emozione prevista, indipendentemente dallo stato emotivo effettivo del bersaglio.
-- **Capacità massima:** non più di cinque frammenti contemporaneamente; un frammento nuovo può sostituirne uno esistente.
-- **Effetti cumulabili:** Rabbia normale e potenziata possono contribuire allo stesso attacco; punti ferita temporanei, resistenze e vantaggi rispettano comunque le rispettive regole generali.
-- **Riposo lungo:** al suo termine svaniscono tutti i frammenti conservati e si recuperano gli utilizzi di *Furto dell'Emozione* e *Catarsi Potenziata*.
-
----
-
-## Nota di bilanciamento
-
-**Rarità: Molto raro. Potenza di riferimento: 7,0/10**, secondo una scala personalizzata e non ufficiale. L'oggetto premia gestione dei frammenti, preparazione e cooperazione; i principali aspetti da osservare in gioco sono l'accumulo offensivo di Rabbia e le resistenze conferite da Catarsi.

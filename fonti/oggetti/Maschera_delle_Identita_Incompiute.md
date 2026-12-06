@@ -1,8 +1,6 @@
 # Maschera delle Identità Incompiute
 
-**Oggetto meraviglioso, molto raro** *(richiede sintonia da parte di un Ladro, Bardo o Warlock capace di lanciare almeno un incantesimo)*  
-**Sistema:** D&D 5e (2014)  
-**Valutazione indicativa:** 7,0/10 (scala personalizzata, non ufficiale)
+*Oggetto meraviglioso, molto raro (richiede sintonia da parte di un Ladro, Bardo o Warlock capace di lanciare almeno un incantesimo)*
 
 > *«Un volto è soltanto una possibilità. Una vita, soltanto una delle infinite persone che avresti potuto essere.»*
 
@@ -219,24 +217,3 @@ Quando Il Volto che Non Esiste termina:
 - I punti ferita temporanei già ottenuti tramite Robustezza rimangono secondo le normali regole.
 - I cambi di forma gratuiti non consumano gli utilizzi ordinari di Archivio delle Identità.
 - Se avevi una trasformazione ordinaria in corso prima dell'attivazione, essa riprende per la **durata residua**.
-
----
-
-## Precisazioni per il DM
-
-1. **Trasformazioni fisiche, non illusioni.** Il portatore può essere toccato senza rivelare automaticamente l'inganno. Ciò non gli conferisce conoscenze, competenze o poteri della creatura imitata.
-2. **Voce.** Viene registrata soltanto se il portatore ha sentito la creatura parlare.
-3. **Tratti assegnati.** Ogni identità ha un tratto fisso, stabilito dal DM in base alle qualità osservate. Non si copiano direttamente schede, privilegi di classe o capacità speciali.
-4. **Limiti dei tratti.** Un solo tratto prolungato attivo normalmente; due durante Il Volto che Non Esiste. Attivare un nuovo tratto a limite raggiunto termina uno dei precedenti.
-5. **Robustezza.** I punti ferita temporanei sono un effetto immediato; non occupano spazi per tratti prolungati e non si sommano ad altri punti ferita temporanei.
-6. **Identità sostituite.** Eliminare un'identità impedisce ulteriori attivazioni del suo tratto; eventuali effetti già attivi conservano la durata prevista, salvo altre limitazioni.
-7. **Cambio d'identità.** Cambiare forma non termina automaticamente un tratto già attivo, ma per attivare un nuovo tratto devi assumere la relativa identità.
-8. **Difesa reattiva.** Identità Intercambiabile conferisce CA soltanto contro un attacco già riuscito, prima dei danni, e non garantisce di evitarlo.
-9. **Capacità suprema.** Non consente di memorizzare nuove identità né di conservare, oltre il termine, i tratti attivati durante essa; restano solo gli eventuali PF temporanei già ottenuti.
-
-## Valutazione conclusiva
-
-**Rarità:** Molto raro  
-**Potenza stimata:** **7,0/10** su scala personalizzata, non ufficiale, per D&D 5e (2014).
-
-La Maschera è pensata per alternare combattimento, infiltrazione e interazione sociale. Il suo punto di forza è l'adattabilità: il portatore sceglie le identità da registrare, sfrutta i loro tratti e decide come impiegare cinque cariche e due trasformazioni ordinarie per riposo lungo. Offre potenziamenti moderati ma duraturi e una difesa reattiva, senza copiare direttamente abilità, ricordi o privilegi degli individui impersonati.

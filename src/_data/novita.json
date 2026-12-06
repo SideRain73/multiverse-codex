@@ -1,0 +1,48 @@
+[
+  {
+    "data": "2026-12-06",
+    "titolo": "Nuova classe divina e regole chiarite dal DM",
+    "gruppi": [
+      {
+        "titolo": "Nuovi contenuti",
+        "voci": [
+          "Nuovo Divine Path: [Chierico della Vita Divino](/classi-divine/chierico-della-vita-divino/), dal 1d al 20d.",
+          "[Signore delle Bestie](/classi/signore-delle-bestie/) riscritto: Punti Dominio, regole sui Compagni, archetipi e abilità.",
+          "[Compagni e Animali Addestrati](/sistemi/gradi-di-maestria/#compagni-e-animali-addestrati) per **ogni PG**, in base al Grado in Addestrare Animali, e regole per [addomesticare](/sistemi/gradi-di-maestria/#addomesticare).",
+          "Nuovo oggetto leggendario: [Astrolabio delle Possibilità Spezzate](/oggetti/astrolabio-delle-possibilita-spezzate/), con la sezione **Chiarimenti**.",
+          "Scaling divino: il Bd si aggiunge anche alle [CD delle classi mortali](/sistema/scaling-divino/#magia-degli-incantatori-divini); nuova regola sul [conflitto fra leggi locali divine](/sistema/scaling-divino/#conflitto-fra-leggi-locali-divine)."
+        ]
+      },
+      {
+        "titolo": "Regole chiarite",
+        "voci": [
+          "[Arrotondamento](/sistema/scaling-divino/#arrotondamento): all'intero più vicino anche per **metà e terzi** (25 danni dimezzati = 13). Due deroghe: tetto CR per difetto, Animali Addestrati in missione per eccesso.",
+          "[Lealtà dei PNG](/sistemi/lealta-dei-png/#il-traguardo-della-quintessenza): a Lealtà massima il PNG è candidato Vero Credente; il DM può riconoscerlo **Fanatico Speciale** (+5 QP).",
+          "[Incantesimi neutralizzanti](/sistema/scaling-divino/#vantaggio-contro-la-neutralizzazione): regola e definizione pubblicate; la lista la stabilisce il DM.",
+          "[Overflow Casting](/sistema/quintessenza/#overflow-casting): nessun minimo di 100 QP; il costo minimo degli slot bassi è in revisione.",
+          "Erede del Vuoto Marino: il recupero dei punti stregoneria si arrotonda all'intero più vicino."
+        ]
+      },
+      {
+        "titolo": "Strumenti",
+        "voci": [
+          "Nuovo [Calcolatore di scaling](/riferimento/calcolatore-di-scaling/): PF, danno, CA, tiri e CD al tuo rango.",
+          "Questa pagina di Novità, il pulsante «Torna su» e, da computer, il simbolo # accanto ai titoli per copiare il link di una sezione.",
+          "Corretta la barra **Vai al rango** delle classi divine, che portava a punti inesistenti della pagina."
+        ]
+      }
+    ]
+  },
+  {
+    "data": "2026-11-19",
+    "titolo": "Il nuovo wiki",
+    "gruppi": [
+      {
+        "titolo": "",
+        "voci": [
+          "Il wiki passa a un sito nuovo: ricerca in tutte le pagine, anteprime dei termini del glossario, tema chiaro e scuro, testo ingrandibile e versioni stampabili."
+        ]
+      }
+    ]
+  }
+]
