@@ -28,11 +28,15 @@ jobs:
           # /auth/v1/health alone did not stop the project pausing in Nov 2026.
           # Read one row of the kv table through PostgREST so Postgres is touched.
           # Only the apikey header is sent: publishable keys are not JWTs.
-          code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 20 \
-            "$SUPABASE_URL/rest/v1/kv?select=*&limit=1" \
+          # Accept the base URL with or without a trailing slash or /rest/v1.
+          base="${SUPABASE_URL%/}"; base="${base%/rest/v1}"; base="${base%/}"
+          code=$(curl -s -o body.json -w '%{http_code}' --retry 3 --retry-delay 20 \
+            "$base/rest/v1/kv?select=key&limit=1" \
             -H "apikey: $SUPABASE_ANON_KEY")
           echo "Supabase responded HTTP $code"
           if [ "${code:0:1}" != "2" ]; then
+            # Error bodies hold only PostgREST's message, never row data.
+            echo "Response: $(head -c 300 body.json)"
             echo "::error::Keep-alive ping failed with HTTP $code -- check SUPABASE_URL / SUPABASE_ANON_KEY, or whether the project is paused."
             exit 1
           fi
