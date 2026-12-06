@@ -5,6 +5,9 @@ sezione: Il sistema m+nd
 occhiello: Il sistema m+nd · Capitolo 4
 sottotitolo: PF, danno, CA, tiri e le regole canoniche di sistema.
 permalink: /sistema/scaling-divino/
+stickerSezioni:
+  classe-armatura: scudo
+  tiro-per-colpire-e-bonus-al-danno: spade
 ---
 ## Principio di universalità
 

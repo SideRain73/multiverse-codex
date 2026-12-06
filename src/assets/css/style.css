@@ -430,10 +430,43 @@ a.ext::after { content: " ↗"; font-size: 0.85em; }
 .avviso-breve.visibile { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .copia-link, .avviso-breve { transition: none; } }
 
+/* ---------- Sticker ---------- */
+.sticker { display: inline-block; height: auto; flex: none; user-select: none; -webkit-user-drag: none; }
+.sticker-icona { width: 2.6rem; }
+.sticker-mascotte { width: 5.5rem; }
+/* Accanto al titolo della pagina */
+.titolo-riga .sticker-pagina { margin-right: auto; align-self: center; }
+.titolo-riga .sticker-pagina.sticker-mascotte { width: 5.5rem; margin-left: -0.3rem; }
+/* Accanto a un titolo di sezione */
+.sticker-sezione { width: 2rem; margin-left: 0.35rem; vertical-align: -0.35em; }
+/* Riquadri «In sviluppo»: dorme in un angolo */
+.riquadro-sviluppo { position: relative; padding-right: 5.6rem; min-height: 5.4rem; }
+.sticker-sviluppo { position: absolute; right: 0.4rem; bottom: 0.2rem; width: 4.8rem; }
+/* Solo il primo riquadro della pagina: ripetuto stancherebbe */
+.riquadro-sviluppo ~ .riquadro-sviluppo { padding-right: 1.2rem; min-height: 0; }
+.riquadro-sviluppo ~ .riquadro-sviluppo .sticker-sviluppo { display: none; }
+/* Home: sbircia dal bordo della ricerca */
+.ricerca-eroe { position: relative; }
+.sticker-home { position: absolute; right: -5.4rem; top: 50%; transform: translateY(-58%) rotate(6deg); width: 5.8rem; pointer-events: none; }
+@media (max-width: 960px) { .sticker-home { display: none; } }
+/* Ricerca senza risultati */
+.ricerca-vuota-sticker { display: flex; align-items: center; gap: 0.75rem; }
+.ricerca-vuota-sticker .sticker { width: 3.6rem; }
+.ricerca-vuota-sticker p { margin: 0; }
+/* Firma in fondo all'indice laterale */
+.menu-firma { padding: 1rem 0 0.5rem; border-top: 1px solid var(--linea); text-align: center; }
+.menu-firma .sticker { width: 4.5rem; opacity: 0.9; }
+@media (max-width: 600px) {
+  .riquadro-sviluppo { padding-right: 4.4rem; }
+  .sticker-sviluppo { width: 3.8rem; }
+  .titolo-riga .sticker-pagina.sticker-mascotte { width: 4.2rem; }
+}
+
 /* ---------- Stampa ---------- */
 @media print {
   :root { --bg: #fff; --surf: #fff; --surf2: #f2f2f2; --testo: #000; --testo2: #333; --linea: #bbb; --accento: #000; }
-  .testata, .menu, .menu-sfondo, .indice-pagina, .piede, .vai-al-rango, .percorso, [data-stampa], .ricerca, .copia-link, .torna-su, .avviso-breve { display: none !important; }
+  .testata, .menu, .menu-sfondo, .indice-pagina, .piede, .vai-al-rango, .percorso, [data-stampa], .ricerca, .copia-link, .torna-su, .avviso-breve, .sticker { display: none !important; }
+  .riquadro-sviluppo { padding-right: 1.2rem; min-height: 0; }
   .pagina { display: block; padding: 0; }
   body { font-size: 11pt; }
   .tabella-scroll { overflow: visible; }

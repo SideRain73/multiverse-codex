@@ -19,6 +19,13 @@ const slug = (s) => String(s)
   .toLowerCase().replace(/<[^>]+>/g, "")
   .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
+// Sticker decorativi (alt vuoto: non aggiungono informazioni). Le mascotte
+// "wrech-*" sono più grandi delle icone generiche (scudo, spade, orco).
+const sticker = (nome, classe = "") => {
+  const lato = nome.startsWith("wrech-") ? 240 : 112;
+  return `<img class="sticker ${nome.startsWith("wrech-") ? "sticker-mascotte" : "sticker-icona"}${classe ? " " + classe : ""}" src="/assets/sticker/${nome}.png" alt="" width="${lato}" height="${lato}" loading="lazy" decoding="async">`;
+};
+
 const escapeHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export default function (eleventyConfig) {
@@ -67,9 +74,24 @@ export default function (eleventyConfig) {
     return `\n<article class="abilita">\n<header class="abilita-testa"><span class="abilita-rango">${rango}</span><h3${attrId}>${nome}</h3></header>\n<p class="abilita-meta">${meta}</p>\n\n${contenuto.trim()}\n\n</article>\n`;
   });
 
+  eleventyConfig.addShortcode("sticker", (nome, classe) => sticker(nome, classe));
+  eleventyConfig.addFilter("sticker", (nome, classe) => sticker(nome, classe));
+
+  // Sticker accanto ai titoli di sezione: front matter `stickerSezioni: { id-titolo: nome }`
+  eleventyConfig.addFilter("stickerSezioni", (html, mappa) => {
+    if (!mappa) return html;
+    let out = String(html);
+    for (const [id, nome] of Object.entries(mappa)) {
+      const re = new RegExp(`(<h([23]) id="${id}"[^>]*>)([\\s\\S]*?)(</h\\2>)`);
+      if (!re.test(out)) console.warn(`[sticker] titolo non trovato: #${id}`);
+      out = out.replace(re, (m, apre, liv, testo, chiude) => `${apre}${testo} ${sticker(nome, "sticker-sezione")}${chiude}`);
+    }
+    return out;
+  });
+
   // Riquadro "In sviluppo"
   eleventyConfig.addPairedShortcode("insviluppo", (contenuto, titolo) => {
-    return `\n<aside class="riquadro riquadro-sviluppo">\n<p class="riquadro-titolo">${titolo || "In sviluppo"}</p>\n\n${contenuto.trim()}\n\n</aside>\n`;
+    return `\n<aside class="riquadro riquadro-sviluppo">\n${sticker("wrech-dorme", "sticker-sviluppo")}\n<p class="riquadro-titolo">${titolo || "In sviluppo"}</p>\n\n${contenuto.trim()}\n\n</aside>\n`;
   });
 
   // Riquadro di regola (es. Regola d'Oro)

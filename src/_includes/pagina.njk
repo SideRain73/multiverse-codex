@@ -15,18 +15,19 @@ layout: base.njk
     </div>
   </aside>
 
-  <main id="contenuto" class="contenuto" data-pagefind-body>
+  <main id="contenuto" class="contenuto"{% if not noIndex %} data-pagefind-body{% endif %}>
     <nav class="percorso" aria-label="Percorso" data-pagefind-ignore>
       <a href="/">Home</a>{% if sezione %} › <span>{{ sezione }}</span>{% endif %}
     </nav>
     {% if occhiello %}<p class="occhiello">{{ occhiello }}</p>{% endif %}
     <div class="titolo-riga">
       <h1 data-pagefind-meta="title">{{ title }}</h1>
+      {% if sticker %}{{ sticker | sticker("sticker-pagina") | safe }}{% endif %}
       {% if stampabile %}<button class="pulsante-secondario" type="button" data-stampa data-pagefind-ignore>Versione stampabile</button>{% endif %}
     </div>
     {% if sottotitolo %}<p class="sottotitolo">{{ sottotitolo }}</p>{% endif %}
     <div class="prosa">
-{{ content | safe }}
+{{ content | stickerSezioni(stickerSezioni) | safe }}
     </div>
   </main>
 </div>

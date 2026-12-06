@@ -171,7 +171,7 @@
       const dati = await Promise.all(r.results.slice(0, 6).map((x) => x.data()));
       if (mio !== giro) return;
       if (!dati.length) {
-        pannello.innerHTML = `<p class="ricerca-vuota">Nessun risultato per «${sicuro(q)}».</p>`;
+        pannello.innerHTML = `<div class="ricerca-vuota ricerca-vuota-sticker"><img class="sticker" src="${BASE}assets/sticker/wrech-deluso.png" alt="" width="240" height="240"><p>Nessun risultato per «${sicuro(q)}». Prova con un'altra parola o con un termine del <a href="${BASE}riferimento/glossario/">Glossario</a>.</p></div>`;
         pannello.hidden = false;
         return;
       }

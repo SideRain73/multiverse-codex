@@ -8,6 +8,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="/assets/js/tema.js"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/sticker/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/sticker/favicon-96.png">
+<link rel="apple-touch-icon" href="/assets/sticker/favicon-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Crimson+Pro:ital,wght@0,400;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
@@ -79,6 +82,7 @@
     </ul>
   </div>
   {% endfor %}
+  <div class="menu-firma" aria-hidden="true">{{ "wrech-sornione" | sticker | safe }}</div>
 </nav>
 
 {{ content | safe }}

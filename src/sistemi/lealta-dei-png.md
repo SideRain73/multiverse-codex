@@ -5,6 +5,7 @@ sezione: Abilità e sistemi
 occhiello: Abilità e sistemi · Capitolo 13
 sottotitolo: Versione per i giocatori.
 permalink: /sistemi/lealta-dei-png/
+sticker: orco
 ---
 Questa è la versione ridotta per i giocatori: le tabelle dettagliate di comportamento per fascia sono a gestione esclusiva del DM.
 
