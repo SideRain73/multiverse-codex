@@ -241,7 +241,7 @@ Dal 6° livello entrambi gli effetti si estendono a tutti i tuoi incantesimi (ve
 L'acqua non ti dà solo sollievo. Ti restituisce quello che hai speso.
 {.narrativa}
 
-Una volta per riposo lungo, al termine di un riposo breve passato **interamente in Marea**, recuperi punti stregoneria pari a metà del tuo livello da stregone (arrotondato per difetto, minimo 1), fino al tuo massimo.
+Una volta per riposo lungo, al termine di un riposo breve passato **interamente in Marea**, recuperi punti stregoneria pari a metà del tuo livello da stregone (arrotondato all'intero più vicino, minimo 1), fino al tuo massimo.
 
 Il Richiamo della Marea dura 10 minuti e non basta a coprire un riposo breve: per tutta l'ora devi essere immerso almeno fino alla vita, oppure esposto a pioggia battente, onde o spruzzi.
 {% endabilita %}

@@ -24,12 +24,15 @@ jobs:
     steps:
       - name: Ping Supabase
         run: |
-          # /rest/v1/ rejects anon/publishable keys with 401; the Auth health
-          # endpoint accepts any valid project key.
-          code=$(curl -s -o /dev/null -w '%{http_code}' "$SUPABASE_URL/auth/v1/health" \
+          # Supabase counts database activity, not Auth health checks: a ping to
+          # /auth/v1/health alone did not stop the project pausing in Nov 2026.
+          # Read one row of the kv table through PostgREST so Postgres is touched.
+          # Only the apikey header is sent: publishable keys are not JWTs.
+          code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 20 \
+            "$SUPABASE_URL/rest/v1/kv?select=*&limit=1" \
             -H "apikey: $SUPABASE_ANON_KEY")
           echo "Supabase responded HTTP $code"
           if [ "${code:0:1}" != "2" ]; then
-            echo "::error::Keep-alive ping failed with HTTP $code -- check SUPABASE_URL / SUPABASE_ANON_KEY, or whether the project is already paused."
+            echo "::error::Keep-alive ping failed with HTTP $code -- check SUPABASE_URL / SUPABASE_ANON_KEY, or whether the project is paused."
             exit 1
           fi

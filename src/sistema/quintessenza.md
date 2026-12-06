@@ -79,7 +79,7 @@ Il flusso QP avviene **solo tramite azione attiva** — preghiera, rito, offerta
 
 ### Fanatico Speciale
 
-Individuo la cui devozione supera la categoria di appartenenza per **natura psicologica**, non per merito o rango. Genera **+5 QP/giorno in aggiunta** al valore della propria categoria.
+Individuo la cui devozione supera la categoria di appartenenza per **natura psicologica**, non per merito o rango. Genera **+5 QP in aggiunta** al valore della propria categoria.
 
 <div class="tabella-scroll">
 
