@@ -179,7 +179,7 @@ Con slot incantesimo disponibili, il casting **non costa QP**. A **slot esauriti
 
 </div>
 
-**Incantatori divini.** Un personaggio con Rango ≥ 1d attinge ai **propri** QP Correnti. Lo slot di 9° costa il **5% della soglia del suo Rango Corrente**; ogni livello di slot inferiore costa un terzo del precedente. I costi si arrotondano alla centinaia (mai sotto 100 QP). A ogni rango questo vale circa **5 slot di 9°** prima di scendere al rango inferiore. Costi ai nodi nelle [Tabelle riassuntive](/riferimento/tabelle-riassuntive/#costi-qp-dell-overflow-casting).
+**Incantatori divini.** Un personaggio con Rango ≥ 1d attinge ai **propri** QP Correnti. Lo slot di 9° costa il **5% della soglia del suo Rango Corrente**; ogni livello di slot inferiore costa un terzo del precedente. I costi si arrotondano alla centinaia. Il costo minimo degli slot bassi, che ai ranghi bassi arrotonderebbero a zero, è in revisione insieme all'Overflow. A ogni rango questo vale circa **5 slot di 9°** prima di scendere al rango inferiore. Costi ai nodi nelle [Tabelle riassuntive](/riferimento/tabelle-riassuntive/#costi-qp-dell-overflow-casting).
 
 Spendere così abbassa i QP Correnti — e quindi, eventualmente, il Rango Corrente (mai il Massimo).
 
@@ -197,6 +197,16 @@ Spendere così abbassa i QP Correnti — e quindi, eventualmente, il Rango Corre
 </div>
 
 Un incantesimo di slot 9 di un Chierico mortale costa quasi quanto una Profezia Maggiore: il massimo intervento magico disponibile a un mortale vale quasi quanto far apparire fisicamente il dio nel mondo.
+
+## Creazione di artefatti divini
+
+Una divinità può creare un **artefatto**, una reliquia divina con proprietà proprie, e la creazione **può costare QP Correnti**. È un uso attivo dei QP, come le Profezie e le Manifestazioni: non è una spesa di [[risorsa di path]] e non tocca la [[Regola d'Oro]].
+
+Il fulcro della *Legge della Vita* del [Chierico della Vita Divino](/classi-divine/chierico-della-vita-divino/#il-respiro-trattenuto) è un artefatto. Il fulcro in sé, una volta legato, non costa QP.
+
+{% insviluppo %}
+Costo in QP per tipo e potenza dell'artefatto, tempi e requisiti di Rango.
+{% endinsviluppo %}
 
 ## Fonti secondarie di QP
 

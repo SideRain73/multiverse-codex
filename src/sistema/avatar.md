@@ -2,7 +2,7 @@
 layout: pagina.njk
 title: Avatar
 sezione: Il sistema m+nd
-occhiello: Il sistema m+nd · Capitolo 10
+occhiello: Il sistema m+nd · Capitolo 11
 sottotitolo: La manifestazione di un personaggio divino in un altro settore.
 permalink: /sistema/avatar/
 ---

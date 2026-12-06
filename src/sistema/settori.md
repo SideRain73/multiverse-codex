@@ -2,7 +2,7 @@
 layout: pagina.njk
 title: "I Settori: profili meccanici"
 sezione: Il sistema m+nd
-occhiello: Il sistema m+nd · Capitolo 11
+occhiello: Il sistema m+nd · Capitolo 12
 sottotitolo: Solo meccanica, nessuna informazione di ambientazione.
 permalink: /sistema/settori/
 ---

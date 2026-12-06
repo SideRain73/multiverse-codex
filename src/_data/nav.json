@@ -28,9 +28,9 @@
       { "titolo": "Regole dei Divine Path", "url": "/classi-divine/regole-dei-divine-path/" },
       { "titolo": "Negromante Divino", "url": "/classi-divine/negromante-divino/" },
       { "titolo": "Maestro di Battaglia Divino", "url": "/classi-divine/maestro-di-battaglia-divino/" },
+      { "titolo": "Chierico della Vita Divino", "url": "/classi-divine/chierico-della-vita-divino/" },
       { "titolo": "Berserker Divino", "dev": true },
-      { "titolo": "Evocatore Divino", "dev": true },
-      { "titolo": "Chierico della Vita Divino", "dev": true }
+      { "titolo": "Evocatore Divino", "dev": true }
     ]
   },
   {

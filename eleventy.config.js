@@ -78,7 +78,9 @@ export default function (eleventyConfig) {
   });
 
   // Barra "Vai al rango": 20 ranghi divisi nelle 4 fasce
-  eleventyConfig.addShortcode("vaialrango", (prefisso = "rango-") => {
+  eleventyConfig.addShortcode("vaialrango", (prefissoDato) => {
+    // Senza argomenti Nunjucks passa una stringa vuota: il default va applicato qui
+    const prefisso = typeof prefissoDato === "string" && prefissoDato ? prefissoDato : "rango-";
     const fasce = ["Eroe Asceso", "Divinità Minore", "Divinità Intermedia", "Divinità Maggiore"];
     const blocchi = fasce.map((nome, g) => {
       const link = [1, 2, 3, 4, 5].map((k) => {

@@ -15,7 +15,7 @@ Ogni personaggio divino può avere **al massimo 3 [[Divine Path]]**:
 
 | Slot | Tipo | Stato |
 |---|---|---|
-| 1 | **Sottoclasse** — legato alla classe base (obbligatorio) | Path disponibili: [Negromante Divino](/classi-divine/negromante-divino/), [Maestro di Battaglia Divino](/classi-divine/maestro-di-battaglia-divino/) |
+| 1 | **Sottoclasse** — legato alla classe base (obbligatorio) | Path disponibili: [Negromante Divino](/classi-divine/negromante-divino/), [Maestro di Battaglia Divino](/classi-divine/maestro-di-battaglia-divino/), [Chierico della Vita Divino](/classi-divine/chierico-della-vita-divino/) |
 | 2 | **Razziale** | In sviluppo |
 | 3 | **Categoria** | In sviluppo |
 

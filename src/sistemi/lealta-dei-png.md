@@ -2,7 +2,7 @@
 layout: pagina.njk
 title: Lealtà dei PNG
 sezione: Abilità e sistemi
-occhiello: Abilità e sistemi · Capitolo 12
+occhiello: Abilità e sistemi · Capitolo 13
 sottotitolo: Versione per i giocatori.
 permalink: /sistemi/lealta-dei-png/
 ---
@@ -26,7 +26,7 @@ Ogni PNG legato al gruppo ha un punteggio di Lealtà che oscilla tra **0** e il 
 
 ## Il traguardo della Quintessenza
 
-Un PNG che raggiunge la **fascia immediatamente precedente** alla Lealtà massima inizia a produrre [[QP]] per il personaggio a cui è devoto. Un PNG che raggiunge la **fascia massima** è il candidato perfetto a diventare **[[Vero Credente]] / Fanatico**: un fedele speciale che genera QP doppi per il personaggio che ne ha sbloccato la totale devozione.
+Un PNG che raggiunge la **fascia immediatamente precedente** alla Lealtà massima inizia a produrre [[QP]] per il personaggio a cui è devoto. Un PNG che raggiunge la **fascia massima** è il candidato perfetto a diventare **[[Vero Credente]]**. Se la sua devozione diventa patologica, il DM può riconoscerlo **[[Fanatico Speciale]]**: genera **+5 QP** in aggiunta alla propria categoria, con l'approvazione del DM caso per caso (vedi [Fanatico Speciale](/sistema/quintessenza/#fanatico-speciale)).
 
 ## Cosa resta al DM
 

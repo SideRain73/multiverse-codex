@@ -105,6 +105,8 @@ Regola canonica. Un personaggio con **livelli divini** applica il **Bonus Divino
 
 **Moltiplicatore danno sugli incantesimi.** Il moltiplicatore danno (2 + nd²/16) si applica **anche ai danni degli incantesimi mortali** di un personaggio con livelli divini, trucchetti compresi, sul **totale** di ogni istanza (dadi più modificatori fissi). Esempio: un incantatore 4d (×3) con *Dito della Morte* infligge (7d8 + 30) × 3. Le cure seguono la stessa regola (vedi sopra).
 
+**Classi mortali con livelli divini.** Un personaggio con livelli divini aggiunge il **[[Bd]]** anche alle **CD delle abilità di una classe mortale**, come per gli incantesimi. Esempio: per il [Signore delle Bestie](/classi/signore-delle-bestie/) la CD diventa 8 + Bonus di Competenza + mod SAG + Bd.
+
 ## Cumulo di Vantaggio e Svantaggio
 
 {% riquadro "Deroga alla 5e" %}
@@ -157,9 +159,11 @@ Con GV pari a ±N tiri **(N+1)d20**. Il **tetto è ±3**: oltre quel punto i gra
 
 Una creatura con **livelli divini** ha **vantaggio (+1 GV)** ai tiri salvezza contro gli **[[incantesimo neutralizzante|incantesimi neutralizzanti]]**, se chi lancia **non ha un Rango Massimo superiore** al suo (un mortale ha Rango 0). Non vale contro le abilità di Divine Path. Vale anche per i mostri e i PNG divini contro gli incantesimi dei PG.
 
-**Lista chiusa:** *Esilio* · *Spostamento Planare* (su creatura non consenziente) · *Blocca Persone* · *Blocca Mostri* · *Dominare Bestie* · *Dominare Persone* · *Dominare Mostri* · *Danza Irresistibile di Otto* · *Debilitare la Mente* · *Labirinto* (prova per uscirne) · *Metamorfosi* · *Metamorfosi Pura* · *Carne in Pietra* · *Imprigionamento*.
+Un **incantesimo neutralizzante** toglie il bersaglio dallo scontro o ne prende il controllo con un solo TS.
 
-Il DM può aggiungere alla lista, in un secondo momento, altri incantesimi con lo stesso effetto (neutralizzare o controllare il bersaglio con un solo TS).
+{% insviluppo "La lista degli incantesimi" %}
+Lista chiusa in definizione: la stabilisce il DM.
+{% endinsviluppo %}
 
 ## Caratteristiche: mortali ascesi e divinità nate
 
@@ -181,7 +185,9 @@ Il cap progressivo 21→40 (vedi [Caratteristiche Massime](/sistema/ascensione-d
 
 ## Arrotondamento
 
-Regola canonica. Ogni formula e ogni calcolo del sistema m+nd si arrotonda all'**intero più vicino**: da ,0 a ,4 per difetto, da ,5 a ,9 per eccesso. Vale per danni moltiplicati, PF, cure, percentuali, metà e terzi di un valore, anche nei testi delle abilità scritti prima di questa regola. **Deroga alla 5e**, che arrotonda per difetto.
+Regola canonica. Ogni formula e ogni calcolo del sistema m+nd si arrotonda all'**intero più vicino**: da ,0 a ,4 per difetto, da ,5 a ,9 per eccesso. Vale per danni moltiplicati, PF, cure, percentuali, metà e terzi di un valore, anche nei testi delle abilità scritti prima di questa regola. Quando **dimezzi** un danno con il TS riuscito o porti i PF alla metà, non arrotondi per difetto come in 5e: 25 danni dimezzati diventano **13**. **Deroga alla 5e**, che arrotonda per difetto.
+
+**Deroghe registrate:** il tetto CR per Grado in Addestrare Animali si arrotonda **per difetto**; il numero di Animali Addestrati in missione (livello / 4) **per eccesso** (vedi [Compagni e Animali Addestrati](/sistemi/gradi-di-maestria/#compagni-e-animali-addestrati)).
 
 ## Origine degli effetti
 
@@ -197,6 +203,17 @@ Regola canonica.
 </div>
 
 Esempio: lo *Scudo* di un Mago a 20d è di origine divina; lo stesso *Scudo* lanciato da un Mago mortale è di origine mortale. Le abilità che parlano di «effetti di origine mortale» si leggono con questa tabella.
+
+## Conflitto fra leggi locali divine
+
+Regola canonica. Quando due **leggi locali** o due **effetti permanenti di terreno** di origine divina si sovrappongono e si contraddicono:
+
+- **prevale l'effetto del creatore di [[Rango Massimo]] più alto**;
+- a **pari** Rango Massimo valgono **entrambi**, e i loro effetti si combinano; il DM decide come.
+
+Conta il Rango Massimo del creatore anche se il creatore è morto (il Rango Massimo che aveva). La regola non cambia chi può revocare una legge: la revoca resta una scelta di ciascuna abilità.
+
+Esempi di effetti coperti: la *Legge della Vita* del [Chierico della Vita Divino](/classi-divine/chierico-della-vita-divino/#il-respiro-trattenuto), la *Legge della Morte* del [Negromante Divino](/classi-divine/negromante-divino/#annichilimento-cosmico), la Terra Viva (*Marea Vitale*), la terra morta (*Ondata Funebre*), la *Terra della Piaga*. Vale per ogni effetto con le stesse caratteristiche, anche di classi future.
 
 ## Unità di tempo
 

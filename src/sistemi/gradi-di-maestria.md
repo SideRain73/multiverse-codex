@@ -2,7 +2,7 @@
 layout: pagina.njk
 title: Gradi di Maestria
 sezione: Abilità e sistemi
-occhiello: Abilità e sistemi · Capitolo 13
+occhiello: Abilità e sistemi · Capitolo 14
 sottotitolo: Le abilità crescono con l'esperienza sul campo, non con il livello.
 permalink: /sistemi/gradi-di-maestria/
 ---
@@ -207,3 +207,56 @@ Restano **competenze negli strumenti** della 5e, **fuori dal sistema dei Gradi**
 {% insviluppo "In sviluppo — Maestria di classe" %}
 La conversione della **Maestria di classe** (Expertise 5e) su uno strumento convertito sarà definita in una sessione dedicata.
 {% endinsviluppo %}
+
+## Compagni e Animali Addestrati
+
+Ogni PG può avere [[Compagni]] e [[Animali Addestrati]], ma quanti e quanto forti dipende dal suo Grado in **Addestrare Animali**. Un **Compagno** combatte, guadagna XP e cresce di CR; un **Animale Addestrato** non combatte (trasporto, ricerca, messaggi, guardia), ha uno statblock fisso e non cresce. Il [Signore delle Bestie](/classi/signore-delle-bestie/) ha tetto CR e Compagni propri; per gli Animali Addestrati **somma** questa tabella al numero del suo archetipo.
+
+<div class="tabella-scroll">
+
+| | Compagno | Animale Addestrato |
+|---|---|---|
+| **Agisce in combattimento** | Sì | No: solo azioni non offensive (trasporto, ricerca, messaggi, guardia) |
+| **Guadagna XP e cresce** | Sì | No: statblock fisso |
+| **Soggetto al tetto CR** | Sì | Sì |
+
+</div>
+
+<div class="tabella-scroll">
+
+| Grado in Addestrare Animali | Tetto CR | Compagni | Animali Addestrati |
+|---|---|---|---|
+| 0 — Incompetente | CR 0 | 0 | 1 |
+| 1 — Principiante | livello / 4 | 1 | 2 |
+| 2 — Competente | livello / 3 | 1 | 3 |
+| 3 — Esperto | livello / 2 | 1 | 4 |
+| 4 — Maestro | livello − 7 | 2 | 6 |
+
+</div>
+
+Il tetto CR si arrotonda **per difetto**: un PG di livello 10, grado Principiante, ha tetto CR 2. È una deroga registrata alla regola generale di [arrotondamento](/sistema/scaling-divino/#arrotondamento).
+{.nota-tabella}
+
+**In missione.** Gli Animali Addestrati mandati in missione nello stesso momento (ricognizione, messaggi, ricerca lontano dal PG) sono al massimo **livello / 4, arrotondato per eccesso** (livello / 2 per il Signore delle Bestie).
+
+### Addomesticare
+
+Una creatura disposta o sconfitta diventa Compagno o Animale Addestrato con una prova di più giorni consecutivi. Abilità: **Addestrare Animali** (creature socievoli o intelligenti), **Intimidire** (aggressive o predatrici) o **Atletica** (sottomissione fisica).
+
+- Ogni giorno, nel tempo indicato, si fanno **3 tiri**: il giorno riesce al meglio delle 3.
+- L'addomesticamento riesce se si vince **la maggioranza dei giorni**.
+- Se si salta un giorno, si riparte da capo.
+
+<div class="tabella-scroll">
+
+| Famiglie | Giorni | Tempo al giorno | CD |
+|---|---|---|---|
+| Volatili · Rapaci · Equini · Bestie Comuni · Canidi · Felidi · Artropodi | 3 | 1 ora | 10 + CR |
+| Creature Marine · Rettili | 7 | 8 ore | 10 + CR |
+| Creature Fatate · Draconici Minori · cuccioli di Vero Drago | 15 | 24 ore | 10 + CR; se fallisce, la creatura è ostile per 1d4 giorni |
+
+</div>
+
+Gli altri PG accedono a tutte queste famiglie senza sblocchi di livello: il limite è il tetto CR del loro Grado. Il Signore delle Bestie le sblocca ai livelli della classe.
+
+**Esempio.** Un Mago di livello 20 di grado Maestro ha tetto CR 13: può tenere tre Roc (CR 11) come Animali Addestrati per il trasporto, con altri tre posti liberi.

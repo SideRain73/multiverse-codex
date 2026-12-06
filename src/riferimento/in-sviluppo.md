@@ -2,7 +2,7 @@
 layout: pagina.njk
 title: In sviluppo
 sezione: Riferimento
-occhiello: Riferimento · Capitolo 14
+occhiello: Riferimento · Capitolo 15
 sottotitolo: Le parti del sistema non ancora pronte. Ognuna sarà completata in una sessione dedicata.
 permalink: /riferimento/in-sviluppo/
 ---
@@ -14,11 +14,10 @@ permalink: /riferimento/in-sviluppo/
 |---|---|
 | Berserker Divino | Classi Divine |
 | Evocatore Divino | Classi Divine |
-| Chierico della Vita Divino | Classi Divine |
 | Divine Path aggiuntivi (altre sottoclassi) | [Regole dei Divine Path](/classi-divine/regole-dei-divine-path/) |
 | Path razziali e di categoria | [Regole dei Divine Path](/classi-divine/regole-dei-divine-path/#path-razziali-e-di-categoria) |
 | Razze dei Settori | — |
-| Integrazione del livellamento dei Compagni | [Signore delle Bestie](/classi/signore-delle-bestie/) |
+| Divine Path del Signore delle Bestie (uno per archetipo) | [Signore delle Bestie](/classi/signore-delle-bestie/#divine-path-del-signore-delle-bestie) |
 | Ascensione dei servitori a divinità (*Il Sepolcro degli Dèi*) | [Negromante Divino](/classi-divine/negromante-divino/#rango-10d) |
 
 </div>
@@ -33,6 +32,7 @@ permalink: /riferimento/in-sviluppo/
 | Flusso Divino (perdita e recupero dei livelli divini) | [L'Ascensione Divina](/sistema/ascensione-divina/#rango-divino-e-gradi-di-divinita) |
 | Assorbimento di Divinità sconfitte | [Quintessenza](/sistema/quintessenza/#assorbimento-di-divinita-sconfitte) |
 | Overflow Casting: revisione del costo | [Quintessenza](/sistema/quintessenza/#overflow-casting) |
+| Costo in QP della creazione di artefatti divini (anche per il fulcro della *Legge della Vita*) | [Quintessenza](/sistema/quintessenza/#creazione-di-artefatti-divini) |
 | Capacità di sostenimento delle donazioni | [Quintessenza](/sistema/quintessenza/#donazione-di-qp-tra-divinita) |
 | Morte divina: cloni multipli, risveglio, obbligazioni | [Quintessenza](/sistema/quintessenza/#morte-divina-e-clone) |
 | Regole d'uso dettagliate degli Avatar | [Avatar](/sistema/avatar/#regole-d-uso-in-gioco) |

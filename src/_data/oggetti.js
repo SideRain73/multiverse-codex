@@ -15,10 +15,11 @@ const RARITA = {
   "Viola_delle_Emozioni_Recise.md": "Molto raro",
   "Bastone_del_Furore_del_Focolare_Divino.md": "Leggendario",
   "Anelli_della_Gravita_Discordante.md": "Leggendario",
+  "Astrolabio_delle_Possibilita_Spezzate.md": "Leggendario",
 };
 
-const SEZIONI_DM = /Precisazioni per il|Note per il Dungeon|Valutazione|Nota di bilanciamento|Nota per il DM/i;
-const RIGHE_DM = /Potenza stimata|Valutazione indicativa|^\*?\*?Sistema:|^\*Nota per il DM|Obiettivo di potenza/i;
+const SEZIONI_DM = /Precisazioni per il|Note per il Dungeon|Valutazione|Nota di bilanciamento|Nota per il DM|Changelog/i;
+const RIGHE_DM = /Potenza stimata|Valutazione indicativa|^\*?\*?Sistema:|^\*?\*?Versione:|^\*Nota per il DM|Obiettivo di potenza/i;
 
 function pulisci(testo) {
   const righe = testo.replace(/\r\n/g, "\n").split("\n");
@@ -27,8 +28,9 @@ function pulisci(testo) {
   let tipo = "";
   let salta = 0; // livello del titolo della sezione esclusa (0 = nessuna)
   let primaSezione = true;
+  let numero = 0; // rinumera le sezioni "## N." dopo aver tolto quelle per il DM
 
-  for (const r of righe) {
+  for (let r of righe) {
     if (r.startsWith("# ")) continue;
     const h = r.match(/^(#{2,6}) (.+)$/);
     if (h) {
@@ -36,6 +38,9 @@ function pulisci(testo) {
       if (salta && livello <= salta) salta = 0;
       if (!salta && SEZIONI_DM.test(h[2])) { salta = livello; continue; }
       primaSezione = false;
+      if (!salta && livello === 2 && /^\d+\.\s/.test(h[2])) {
+        r = `## ${++numero}. ${h[2].replace(/^\d+\.\s+/, "")}`;
+      }
     }
     if (salta) continue;
     if (RIGHE_DM.test(r.trim())) continue;
@@ -44,7 +49,8 @@ function pulisci(testo) {
       tipo = r.replace(/[*_]/g, "").trim();
       continue;
     }
-    out.push(r);
+    // Rimandi ai file di progetto (es. «(UNIVERSAL_SCHEMA §3.4)»): per i giocatori non significano nulla
+    out.push(r.replace(/\s*\([A-Z][A-Z_]+(?:\s+v[\d.]+)?\s+§[^)]*\)/g, ""));
   }
 
   let corpo = out.join("\n")

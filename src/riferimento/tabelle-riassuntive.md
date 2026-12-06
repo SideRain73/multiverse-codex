@@ -71,7 +71,7 @@ Vedi [Overflow Casting](/sistema/quintessenza/#overflow-casting).
 
 </div>
 
-**Incantatori divini** (QP Correnti propri; slot di 9° = 5% della soglia del Rango Corrente, ÷3 per livello, alla centinaia, minimo 100):
+**Incantatori divini** (QP Correnti propri; slot di 9° = 5% della soglia del Rango Corrente, ÷3 per livello, alla centinaia):
 
 <div class="tabella-scroll">
 
@@ -81,13 +81,16 @@ Vedi [Overflow Casting](/sistema/quintessenza/#overflow-casting).
 | 8 | 500 | 7.500 | 162.000 | 3.484.700 |
 | 7 | 200 | 2.500 | 54.000 | 1.161.600 |
 | 6 | 100 | 800 | 18.000 | 387.200 |
-| 5 | 100 | 300 | 6.000 | 129.100 |
-| 4 | 100 | 100 | 2.000 | 43.000 |
-| 3 | 100 | 100 | 700 | 14.300 |
-| 2 | 100 | 100 | 200 | 4.800 |
-| 1 | 100 | 100 | 100 | 1.600 |
+| 5 | — | 300 | 6.000 | 129.100 |
+| 4 | — | 100 | 2.000 | 43.000 |
+| 3 | — | — | 700 | 14.300 |
+| 2 | — | — | 200 | 4.800 |
+| 1 | — | — | 100 | 1.600 |
 
 </div>
+
+Costo minimo in revisione. **—** = senza un costo minimo, questi slot arrotonderebbero a zero.
+{.nota-tabella}
 
 ## Formule di scaling
 
@@ -104,7 +107,7 @@ Valgono per gli esseri divini, PG inclusi. Dettagli in [Scaling divino](/sistema
 | Bonus al danno | **mod Forza** |
 | CD | 8 + mod caratteristica + Bonus Competenza + Bd |
 | TS | mod caratteristica + Bonus Competenza (se competenti) + Bd, su **tutti** i TS |
-| Arrotondamento | All'intero più vicino (,5 per eccesso), per ogni formula |
+| Arrotondamento | All'intero più vicino (,5 per eccesso), per ogni formula, metà e terzi compresi; deroghe registrate: tetto CR in Addestrare Animali per difetto, Animali Addestrati in missione per eccesso |
 
 </div>
 
