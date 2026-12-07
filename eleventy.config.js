@@ -117,7 +117,10 @@ export default function (eleventyConfig) {
       }).join("");
       return `<div class="fascia"><p class="fascia-nome">${nome}</p><div class="ranghi">${link}</div></div>`;
     }).join("\n");
-    return `\n\n<section class="vai-al-rango" aria-labelledby="vai-al-rango" data-pagefind-ignore>\n<h2 id="vai-al-rango">Vai al rango</h2>\n<p class="nota">Scegli un livello divino per leggere le abilità che sblocca.</p>\n<div class="fasce">\n${blocchi}\n</div>\n</section>\n\n`;
+    // «Il mio rango»: attenua le abilità oltre il rango scelto (app.js, salvato nel browser)
+    const opzioni = Array.from({ length: 20 }, (_, i) => `<option value="${i + 1}">${i + 1}d</option>`).join("");
+    const mioRango = `<div class="mio-rango" data-mio-rango hidden>\n<label for="mio-rango">Il mio rango</label>\n<select id="mio-rango"><option value="">Mostra tutto</option>${opzioni}</select>\n<p class="mio-rango-stato" role="status" data-mio-rango-stato></p>\n</div>`;
+    return `\n\n<section class="vai-al-rango" aria-labelledby="vai-al-rango" data-pagefind-ignore>\n<h2 id="vai-al-rango">Vai al rango</h2>\n<p class="nota">Scegli un livello divino per leggere le abilità che sblocca, oppure imposta il tuo rango: le abilità che non hai ancora restano visibili ma attenuate.</p>\n${mioRango}\n<div class="fasce">\n${blocchi}\n</div>\n</section>\n\n`;
   });
 
   // Glossario ridotto per le anteprime: id → { t: termine, d: definizione in testo semplice }
@@ -134,6 +137,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("dataEstesa", (iso) => {
     const [a, m, g] = String(iso).split("-").map(Number);
     return `${g} ${MESI[m - 1]} ${a}`;
+  });
+
+  // Pagina precedente e successiva, nell'ordine dell'indice dei capitoli
+  eleventyConfig.addFilter("pagineVicine", (nav, url, tutte) => {
+    const lista = nav.flatMap((c) => c.pagine
+      .filter((p) => p.url && !p.dev && tutte.some((x) => x.url === p.url))
+      .map((p) => ({ titolo: p.titolo, url: p.url, capitolo: c.titolo })));
+    const i = lista.findIndex((p) => p.url === url);
+    return i < 0 ? null : { prec: lista[i - 1] || null, succ: lista[i + 1] || null };
   });
 
   eleventyConfig.addFilter("haPagina", (url, tutte) => tutte.some((p) => p.url === url));

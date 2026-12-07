@@ -1,14 +1,18 @@
 [
   {
     "data": "2026-12-07",
-    "titolo": "Il sistema raccontato",
+    "titolo": "Il sistema raccontato e una lettura più comoda",
     "gruppi": [
       {
         "titolo": "",
         "voci": [
           "Nuova pagina d'ingresso: [Il sistema divino in parole semplici](/iniziare/il-sistema-in-parole-semplici/), da leggere in cinque minuti.",
           "Riquadri **In breve** in cima alle pagine e alle sezioni principali: cos'è, come lo vive il personaggio, perché esiste.",
-          "La vecchia Introduzione ora si chiama [Come usare il wiki](/iniziare/introduzione/)."
+          "La vecchia Introduzione ora si chiama [Come usare il wiki](/iniziare/introduzione/).",
+          "**Il mio rango** nelle pagine dei Divine Path: imposti il rango del tuo personaggio e le abilità che non hai ancora restano visibili ma attenuate. Il sito se lo ricorda.",
+          "In fondo a ogni pagina, i collegamenti alla pagina **precedente** e **successiva** dell'indice.",
+          "Quando apri un link a una sezione, il titolo si illumina per un istante, così vedi subito dove sei arrivato.",
+          "In fondo alle pagine: licenza dei testi (CC BY-NC-SA 4.0) e nota di contenuto non ufficiale."
         ]
       }
     ]

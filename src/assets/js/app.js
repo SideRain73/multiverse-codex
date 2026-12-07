@@ -273,6 +273,34 @@
     requestAnimationFrame(() => { su.hidden = window.scrollY < window.innerHeight * 1.2; inAttesa = false; });
   }, { passive: true });
 
+  /* ---------- Il mio rango (pagine dei Divine Path) ---------- */
+  const boxRango = document.querySelector("[data-mio-rango]");
+  if (boxRango) {
+    const scelta = boxRango.querySelector("select");
+    const stato = boxRango.querySelector("[data-mio-rango-stato]");
+    const numero = (testo) => { const m = String(testo).match(/(\d+)\s*d\b/); return m ? Number(m[1]) : null; };
+    const abilita = [...document.querySelectorAll(".abilita")].map((el) => ({ el, n: numero(el.querySelector(".abilita-rango")?.textContent) })).filter((x) => x.n);
+    // Righe della tabella di progressione e pulsanti della barra: il rango è nel link #rango-Nd
+    const altri = [
+      ...[...document.querySelectorAll('.prosa td:first-child a[href^="#rango-"]')].map((a) => ({ el: a.closest("tr"), n: numero(a.hash) })),
+      ...[...boxRango.closest(".vai-al-rango").querySelectorAll('.ranghi a[href^="#rango-"]')].map((a) => ({ el: a, n: numero(a.hash) })),
+    ].filter((x) => x.el && x.n);
+
+    const applica = () => {
+      const r = Number(scelta.value) || 0;
+      let sbloccate = 0;
+      [...abilita, ...altri].forEach(({ el, n }) => el.classList.toggle("oltre-rango", r > 0 && n > r));
+      abilita.forEach(({ n }) => { if (!r || n <= r) sbloccate++; });
+      stato.textContent = r
+        ? `A ${r}d hai ${sbloccate} abilità su ${abilita.length}. Quelle dei ranghi successivi sono attenuate.`
+        : "";
+    };
+    try { scelta.value = localStorage.getItem("codex-rango") || ""; } catch (e) {}
+    scelta.addEventListener("change", () => { salva("codex-rango", scelta.value || null); applica(); });
+    boxRango.hidden = false;
+    applica();
+  }
+
   /* ---------- Versione stampabile ---------- */
   document.querySelectorAll("[data-stampa]").forEach((b) => b.addEventListener("click", () => window.print()));
 })();

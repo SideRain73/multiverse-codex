@@ -29,5 +29,12 @@ layout: base.njk
     <div class="prosa">
 {{ content | stickerSezioni(stickerSezioni) | safe }}
     </div>
+    {% set vicine = nav | pagineVicine(page.url, collections.all) %}
+    {% if vicine %}
+    <nav class="pagine-vicine" aria-label="Pagina precedente e successiva" data-pagefind-ignore>
+      {% if vicine.prec %}<a class="vicina vicina-prec" href="{{ vicine.prec.url }}" rel="prev"><span class="vicina-dir">← Precedente</span><span class="vicina-titolo">{{ vicine.prec.titolo }}</span><span class="vicina-cap">{{ vicine.prec.capitolo }}</span></a>{% endif %}
+      {% if vicine.succ %}<a class="vicina vicina-succ" href="{{ vicine.succ.url }}" rel="next"><span class="vicina-dir">Successiva →</span><span class="vicina-titolo">{{ vicine.succ.titolo }}</span><span class="vicina-cap">{{ vicine.succ.capitolo }}</span></a>{% endif %}
+    </nav>
+    {% endif %}
   </main>
 </div>
