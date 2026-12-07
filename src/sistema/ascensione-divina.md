@@ -30,16 +30,7 @@ Il [[monumento sacro|monumento]] conta come requisito solo se qualità e condizi
 Ciò che sei diventato non si perde: è il tuo Rango Massimo. Quanto sei forte adesso, invece, può calare se spendi la tua Quintessenza, e risale con la fede. Un dio indebolito è ancora un dio.
 {% endinbreve %}
 
-<div class="tabella-scroll">
-
-| Fascia nd | Grado di Divinità |
-|---|---|
-| 1d – 5d | **Eroe Asceso** (Quasi-Divinità) |
-| 6d – 10d | **Divinità Minore** |
-| 11d – 15d | **Divinità Intermedia** |
-| 16d – 20d | **Divinità Maggiore** |
-
-</div>
+{% tabellaSistema "gradi" %}
 
 Il [[Rango Divino]] si articola in due valori:
 
@@ -49,7 +40,7 @@ Il [[Rango Divino]] si articola in due valori:
 > Esempio: un personaggio con Rango Massimo 10d (tutte le abilità fino a 10d sbloccate per sempre) che scende a 500.000 QP Correnti ha Rango Corrente 8d: usa le formule di scaling da 8d finché non rigenera QP, ma resta in grado di usare le abilità di 9d e 10d, semplicemente con numeri più deboli finché il Corrente non risale.
 
 {% insviluppo "In sviluppo — Flusso Divino" %}
-Il [[Flusso Divino]], meccanica separata che agisce **solo sul Rango Corrente**, sarà completato in una sessione dedicata.
+Il [[Flusso Divino]], meccanica separata che agisce **solo sul Rango Corrente**, è in lavorazione e arriverà con un prossimo aggiornamento.
 {% endinsviluppo %}
 
 ## Bonus Divino (Bd)
@@ -60,20 +51,11 @@ La tua natura divina ti rende più preciso, più difficile da resistere e più s
 
 Il [[Bd]] si somma a **tiri per colpire, CD degli incantesimi/abilità e a tutti i tiri salvezza**, con o senza competenza, in aggiunta al Bonus di Competenza dove presente. È fisso e identico per tutti i Divine Path:
 
-<div class="tabella-scroll">
-
-| Fascia nd | Bd |
-|---|---|
-| 1d – 5d | **+2** |
-| 6d – 10d | **+3** |
-| 11d – 15d | **+4** |
-| 16d – 20d | **+6** |
-
-</div>
+{% tabellaSistema "bd" %}
 
 ## Caratteristiche Massime (stat cap)
 
-Per i mortali ascesi, il limite massimo dei punteggi di caratteristica parte da **21 a 1d** e aumenta di **+1 per livello divino**, fino a **40 a 20d**. Il valore esatto per ogni nd è nella tabella di progressione di ciascun Divine Path (colonna sempre identica) e nelle [Tabelle riassuntive](/riferimento/tabelle-riassuntive/).
+Per i mortali ascesi, il limite massimo dei punteggi di caratteristica parte da **{{ sistema.testo.capMin }} a 1d** e aumenta di **+1 per livello divino**, fino a **{{ sistema.testo.capMax }} a 20d**. Il valore esatto per ogni nd è nella tabella di progressione di ciascun Divine Path (colonna sempre identica) e nelle [Tabelle riassuntive](/riferimento/tabelle-riassuntive/).
 
 **APC e tetto.** Se un [[APC divini|APC divino]] porterebbe un punteggio oltre il tetto del rango, i punti in eccesso **non si perdono**: si accantonano e si applicano in un rango successivo, appena il tetto lo consente. Esempio: con la primaria a 20, l'APC di 1d (tetto 21) dà +1 subito e +1 accantonato, che si applica a 2d (tetto 22).
 
@@ -110,5 +92,5 @@ Un personaggio 15+5d che vuole raggiungere 6d deve prima completare la progressi
 ## Statistica Fedeltà del Credente
 
 {% insviluppo %}
-Questa sezione sarà completata in una sessione dedicata.
+Questa sezione è in lavorazione e arriverà con un prossimo aggiornamento.
 {% endinsviluppo %}

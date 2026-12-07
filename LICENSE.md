@@ -18,3 +18,9 @@ Testo legale completo: https://creativecommons.org/licenses/by-nc-sa/4.0/legalco
 Questo è materiale homebrew non ufficiale, non approvato né sponsorizzato da Wizards of the Coast.
 Alcuni termini e regole a cui fa riferimento sono proprietà di Wizards of the Coast LLC.
 Dungeons & Dragons e D&D sono marchi di Wizards of the Coast LLC.
+
+## Caratteri tipografici
+
+I caratteri in `src/assets/fonts/` (Cinzel, Crimson Pro, Inter) non rientrano nella licenza qui sopra:
+appartengono ai rispettivi autori e sono distribuiti con la SIL Open Font License 1.1.
+Il testo completo è in `src/assets/fonts/LICENZE.txt`.

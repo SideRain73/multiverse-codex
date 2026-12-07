@@ -1,13 +1,6 @@
----
-layout: pagina.njk
-title: Speaker Magico
-sezione: Oggetti homebrew
-occhiello: "Oggetto homebrew · Non comune"
-sottotitolo: "Oggetto tecnologico-arcano, non comune (unità di comunicazione, in vendita libera)"
-stampabile: true
-tags: oggettoManuale
-rarita: Non comune
----
+# Speaker Magico
+
+*Oggetto tecnologico-arcano, non comune (unità di comunicazione, in vendita libera)*
 
 Lo Speaker Magico è un'unità di comunicazione singola e autonoma, pensata sia per l'uso personale (una casa, una bottega, una tenuta, una nave) sia per l'uso pubblico: annunci, proclami, orari, avvisi, e allarme e coordinamento in caso di attacco, incendio o disastro. Molti Speaker messi in rete con i [Ripetitori di Risonanza](/oggetti/ripetitore-di-risonanza/) formano un sistema di comunicazione cittadino.
 

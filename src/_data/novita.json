@@ -15,7 +15,13 @@
           "In fondo alle pagine: licenza dei testi (CC BY-NC-SA 4.0) e nota di contenuto non ufficiale.",
           "**Ricerca con filtri**: dopo aver scritto, scegli tra Regole, Classi, Incantesimi, Oggetti e Glossario; i risultati sono raggruppati per sezione.",
           "Il [Glossario](/riferimento/glossario/) ha una barra delle lettere e un indice alfabetico; sotto ogni termine, **Dove si usa** elenca le pagine che lo citano.",
-          "Ogni pagina mostra la data dell'ultimo aggiornamento. Le pagine e le sezioni cambiate di recente hanno un'etichetta **Nuovo** o **Modificato** che porta a questa pagina."
+          "Ogni pagina mostra la data dell'ultimo aggiornamento. Le pagine e le sezioni cambiate di recente hanno un'etichetta **Nuovo** o **Modificato** che porta a questa pagina.",
+          "**Anteprima dei link**: passando il mouse su un link verso un'altra pagina o sezione del wiki vedi titolo e prime righe, senza lasciare quello che stai leggendo.",
+          "**Cita con link**: selezioni una frase e premi «Copia citazione». Copi il testo con un link che apre la pagina proprio su quella frase, evidenziata.",
+          "I caratteri tipografici ora arrivano dal sito stesso e non più da Google: le pagine si caricano più in fretta e la tua visita non viene comunicata a terzi.",
+          "Se una pagina cambia indirizzo, quello vecchio continua a funzionare e porta alla nuova.",
+          "L'[elenco degli oggetti](/oggetti/) ha i filtri per nome, rarità, categoria e sintonia, e ogni voce dice se l'oggetto richiede sintonia e da parte di chi.",
+          "Le tabelle con i numeri del sistema (Bd, soglie QP, Caratteristiche Massime, moltiplicatori, costi dell'Overflow) e il [Calcolatore di scaling](/riferimento/calcolatore-di-scaling/) ora partono dagli stessi dati: non possono più dare valori diversi da una pagina all'altra."
         ]
       }
     ]

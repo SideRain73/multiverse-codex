@@ -1,13 +1,6 @@
----
-layout: pagina.njk
-title: Lancia della Tempesta
-sezione: Oggetti homebrew
-occhiello: "Oggetto homebrew · Raro"
-sottotitolo: "Arma (lancia da cavalleria), rara (richiede sintonia)"
-stampabile: true
-tags: oggettoManuale
-rarita: Raro
----
+# Lancia della Tempesta
+
+*Arma (lancia da cavalleria), rara (richiede sintonia)*
 
 *«Quest'arma monumentale rappresenta il pinnacolo della forgiatura ibrida. La struttura esterna e la punta sono modellate in Adamantio puro, mentre la catena estesa e i microscopici ingranaggi interni a molla sono realizzati in leggerissimo Mithral. Sulla lama corrono costantemente potenti e fragorose scariche elettriche azzurrine.»*
 

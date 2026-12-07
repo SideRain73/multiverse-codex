@@ -1,7 +1,13 @@
 import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
 import markdownItAttrs from "markdown-it-attrs";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import path from "node:path";
+import { ORDINE_RARITA } from "./scripts/schede-oggetti.mjs";
+import sistema from "./src/_data/sistema.js";
+
+const PREFISSO = "/multiverse-codex";
+const FILE_INDIRIZZI = "indirizzi.json";
 
 const glossario = JSON.parse(readFileSync("src/_data/glossario.json", "utf8"));
 
@@ -124,11 +130,70 @@ export default function (eleventyConfig) {
     return `\n\n<section class="vai-al-rango" aria-labelledby="vai-al-rango" data-pagefind-ignore>\n<h2 id="vai-al-rango">Vai al rango</h2>\n<p class="nota">Scegli un livello divino per leggere le abilità che sblocca, oppure imposta il tuo rango: le abilità che non hai ancora restano visibili ma attenuate.</p>\n${mioRango}\n<div class="fasce">\n${blocchi}\n</div>\n</section>\n\n`;
   });
 
+  // ---------- Numeri del sistema (src/_data/sistema.js) ----------
+  // Nel Glossario (JSON, non passa da Nunjucks) {{ sistema.testo.x }} si risolve con questo filtro
+  const numeri = (s) => String(s).replace(/\{\{\s*sistema\.testo\.(\w+)\s*\}\}/g, (intero, k) => {
+    if (!(k in sistema.testo)) { console.warn(`[sistema] valore sconosciuto: ${k}`); return intero; }
+    return sistema.testo[k];
+  });
+  eleventyConfig.addFilter("numeri", numeri);
+
+  // Tabelle generate dai numeri del sistema: {% tabellaSistema "nome" %}
+  const tabellaMd = (intestazioni, righe) =>
+    `\n\n<div class="tabella-scroll">\n\n| ${intestazioni.join(" | ")} |\n|${intestazioni.map(() => "---").join("|")}|\n` +
+    righe.map((r) => `| ${r.join(" | ")} |`).join("\n") + `\n\n</div>\n\n`;
+  const { calcoli: C, formato: F, parametri: PS } = sistema;
+  const fascia = (f) => `${f.da}d – ${f.a}d`;
+  const grassetto = (s, si) => (si ? `**${s}**` : s);
+  const TABELLE = {
+    "bd-gradi": () => tabellaMd(["Fascia nd", "Bd", "Grado di Divinità"], PS.fasce.map((f) => [fascia(f), F.segno(f.bd), f.grado])),
+    "bd": () => tabellaMd(["Fascia nd", "Bd"], PS.fasce.map((f) => [fascia(f), `**${F.segno(f.bd)}**`])),
+    "gradi": () => tabellaMd(["Fascia nd", "Grado di Divinità"], PS.fasce.map((f) => [fascia(f), `**${f.grado}**${f.nota ? ` (${f.nota})` : ""}`])),
+    "qp": (col1 = "nd", col2 = "QP") => {
+      // Grassetto sulle soglie che aprono una fascia e sul 20d
+      const cella = (nd) => { const si = C.fasciaDi(nd).da === nd || nd === 20; return [grassetto(`${nd}d`, si), grassetto(F.migliaia(C.sogliaQP(nd)), si)]; };
+      return tabellaMd([col1, col2, col1, col2], Array.from({ length: 10 }, (_, i) => [...cella(i + 1), ...cella(i + 11)]));
+    },
+    "caratteristiche": () => tabellaMd(["nd", "Cap", "nd", "Cap", "nd", "Cap", "nd", "Cap"],
+      Array.from({ length: 5 }, (_, i) => [1, 6, 11, 16].flatMap((inizio) => [`${inizio + i}d`, String(C.caratteristicheMassime(inizio + i))]))),
+    "overflow-mortali": (colonne = 3, titolo = "QP") => {
+      const n = Number(colonne), perColonna = Math.ceil(9 / n);
+      return tabellaMd(Array.from({ length: n }, () => ["Slot", titolo]).flat(),
+        Array.from({ length: perColonna }, (_, r) => Array.from({ length: n }, (_, c) => {
+          const s = c * perColonna + r + 1;
+          return s <= 9 ? [String(s), F.migliaia(C.costoMortale(s))] : ["", ""];
+        }).flat()));
+    },
+    "overflow-divini": () => {
+      const ranghi = PS.overflow.divini.ranghiEsempio;
+      return tabellaMd(["Slot", ...ranghi.map((nd) => `${nd}d`)],
+        [9, 8, 7, 6, 5, 4, 3, 2, 1].map((s) => [String(s), ...ranghi.map((nd) => { const c = C.costoDivino(nd, s); return c ? F.migliaia(c) : "—"; })]));
+    },
+    "moltiplicatori": () => {
+      const r = PS.ranghiEsempio, meta = Math.ceil(r.length / 2);
+      const celle = (nd) => [`${nd}d`, `×${F.decimali(C.multPF(nd), 2)}`, `×${F.decimali(C.multDanno(nd), 2)}`];
+      return tabellaMd(["nd", "Mult. PF", "Mult. danno", "nd", "Mult. PF", "Mult. danno"],
+        Array.from({ length: meta }, (_, i) => [...celle(r[i]), ...(r[i + meta] ? celle(r[i + meta]) : ["", "", ""])]));
+    },
+    "moltiplicatori-fascia": () => {
+      const intervallo = (fn, f) => `×${F.decimaliCorti(fn(f.da))} – ×${F.decimaliCorti(fn(f.a))}`;
+      const c = PS.moltiplicatori.costante;
+      return tabellaMd(["Grado di Divinità", "Range nd", "Mult. danno", "Mult. PF"], [
+        ["Mortale", "lv 1–20", `×1 – ×${c}`, `×1 – ×${c}`],
+        ...PS.fasce.map((f) => [f.grado, fascia(f), intervallo(C.multDanno, f), intervallo(C.multPF, f)]),
+      ]);
+    },
+  };
+  eleventyConfig.addShortcode("tabellaSistema", (nome, ...argomenti) => {
+    if (!TABELLE[nome]) throw new Error(`[sistema] tabella sconosciuta: ${nome}`);
+    return TABELLE[nome](...argomenti.filter((a) => a !== undefined && a !== ""));
+  });
+
   // Glossario ridotto per le anteprime: id → { t: termine, d: definizione in testo semplice }
   eleventyConfig.addFilter("glossarioMini", (g) => {
     const out = {};
     for (const s of g.sezioni) for (const v of s.voci) {
-      out[v.id] = { t: v.termine, d: v.def.replace(/\*\*|\*/g, ""), dev: !!v.dev };
+      out[v.id] = { t: v.termine, d: numeri(v.def).replace(/\*\*|\*/g, ""), dev: !!v.dev };
     }
     return out;
   });
@@ -166,6 +231,12 @@ export default function (eleventyConfig) {
     const lettere = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((l) => ({ l, c: presenti.has(l) }));
     return { gruppi, lettere };
   });
+
+  // Elenco oggetti: gruppi per rarità nell'ordine canonico e valori distinti di un campo
+  eleventyConfig.addFilter("perRarita", (oggetti) => ORDINE_RARITA
+    .map((r) => ({ rarita: r, voci: oggetti.filter((o) => o.rarita === r) }))
+    .filter((g) => g.voci.length));
+  eleventyConfig.addFilter("valoriDistinti", (lista, campo) => [...new Set(lista.map((x) => x[campo]))].sort((a, b) => a.localeCompare(b, "it")));
 
   // Area del sito per i filtri della ricerca
   eleventyConfig.addFilter("areaRicerca", (url) => {
@@ -284,9 +355,86 @@ export default function (eleventyConfig) {
         (m, cls, attr, interno) => `<p class="${cls}"${attr}>${avvolgi(interno)}</p>`);
   });
 
+  // ---------- Indirizzi vecchi che continuano a funzionare ----------
+  // indirizzi.json (nella radice del progetto) ricorda ogni indirizzo che ciascuna pagina ha avuto.
+  // Se una pagina cambia indirizzo, il vecchio diventa una paginetta che rimanda al nuovo.
+  // La chiave di una pagina è il suo file sorgente; per incantesimi e oggetti, il numero o il file d'origine.
+  // Pagine eliminate: si indica a mano in "rimandi" dove portare il vecchio indirizzo (null = nessun rimando).
+  const indirizziOra = new Map(); // chiave → indirizzo attuale
+  eleventyConfig.on("eleventy.before", () => indirizziOra.clear());
+  eleventyConfig.addShortcode("registraIndirizzo", function (chiave) {
+    const url = this.page && this.page.url;
+    if (chiave && url && url.endsWith("/")) indirizziOra.set(String(chiave).replace(/^\.\//, ""), url);
+    return "";
+  });
+  const paginaRimando = (verso) => {
+    const dest = PREFISSO + verso;
+    return `<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Pagina spostata · Codex del Multiverso</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${dest}">
+<meta http-equiv="refresh" content="0; url=${dest}">
+<script>location.replace(${JSON.stringify(dest)} + location.hash);</script>
+</head>
+<body><p>Questa pagina si è spostata: <a href="${dest}">vai al nuovo indirizzo</a>.</p></body>
+</html>
+`;
+  };
+  eleventyConfig.on("eleventy.after", ({ dir, results, runMode, outputMode }) => {
+    // Solo con una build completa su disco: in modalità serve i rebuild parziali non vedono tutte le pagine
+    if (runMode !== "build" || (outputMode && outputMode !== "fs")) return;
+    let reg = {};
+    try { reg = JSON.parse(readFileSync(FILE_INDIRIZZI, "utf8")); } catch (e) { /* primo avvio */ }
+    const pagine = reg.pagine || {}, manuali = reg.rimandi || {};
+    const attuali = new Set(results.map((r) => r.url).filter(Boolean));
+    for (const [k, u] of indirizziOra) {
+      const lista = (pagine[k] ||= []);
+      if (!lista.includes(u)) lista.push(u);
+    }
+    const rimandi = new Map(), irrisolti = [];
+    for (const [k, lista] of Object.entries(pagine)) {
+      for (const vecchio of lista) {
+        if (attuali.has(vecchio)) continue;
+        let verso = indirizziOra.get(k);
+        if (vecchio in manuali) verso = manuali[vecchio];
+        if (verso === null) continue; // pagina eliminata di proposito
+        if (!verso) {
+          // Pagina sparita: prova con una pagina attuale che finisce con lo stesso nome
+          const nome = vecchio.split("/").filter(Boolean).pop();
+          const simili = [...attuali].filter((u) => u.endsWith(`/${nome}/`));
+          if (simili.length === 1) verso = simili[0];
+        }
+        if (verso && attuali.has(verso)) rimandi.set(vecchio, verso);
+        else irrisolti.push(vecchio);
+      }
+    }
+    for (const [vecchio, verso] of Object.entries(manuali)) {
+      if (verso && !attuali.has(vecchio) && attuali.has(verso)) rimandi.set(vecchio, verso);
+    }
+    for (const [vecchio, verso] of rimandi) {
+      const cartella = path.join(dir.output, ...vecchio.split("/").filter(Boolean));
+      mkdirSync(cartella, { recursive: true });
+      writeFileSync(path.join(cartella, "index.html"), paginaRimando(verso));
+    }
+    if (rimandi.size) console.log(`[indirizzi] ${rimandi.size} rimandi da indirizzi vecchi`);
+    for (const u of irrisolti) console.warn(`[indirizzi] ${u} non esiste più: indica in indirizzi.json → "rimandi" dove portarlo (o null)`);
+    const ordinato = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
+    const nuovo = JSON.stringify({
+      _nota: "Generato dalla build: ogni pagina con tutti gli indirizzi che ha avuto. In \"rimandi\" puoi indicare a mano dove portare un indirizzo vecchio (null = nessun rimando).",
+      rimandi: ordinato(manuali),
+      pagine: ordinato(pagine),
+    }, null, 2) + "\n";
+    let vecchioTesto = "";
+    try { vecchioTesto = readFileSync(FILE_INDIRIZZI, "utf8"); } catch (e) {}
+    if (nuovo !== vecchioTesto.replace(/\r\n/g, "\n")) writeFileSync(FILE_INDIRIZZI, nuovo);
+  });
+
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
-    pathPrefix: "/multiverse-codex/",
+    pathPrefix: PREFISSO + "/",
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
   };

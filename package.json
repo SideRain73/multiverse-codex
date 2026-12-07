@@ -4,9 +4,10 @@
   "description": "Wiki dei giocatori del sistema homebrew m+nd per D&D 5e",
   "type": "module",
   "scripts": {
-    "build": "node node_modules/@11ty/eleventy/cmd.cjs && node node_modules/pagefind/lib/runner/bin.cjs --site _site",
+    "build": "node scripts/backup-fonti.mjs && node node_modules/@11ty/eleventy/cmd.cjs && node node_modules/pagefind/lib/runner/bin.cjs --site _site",
     "dev": "npm run build && node node_modules/@11ty/eleventy/cmd.cjs --serve --port=8080",
-    "fonti": "node scripts/prepara-fonti.mjs"
+    "fonti": "node scripts/backup-fonti.mjs && node scripts/prepara-fonti.mjs",
+    "backup": "node scripts/backup-fonti.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",

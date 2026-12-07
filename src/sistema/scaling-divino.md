@@ -22,7 +22,7 @@ Esiste una quarta formula di scaling (quella del [[CR]]) che si applica **esclus
 ## Punti Ferita
 
 {% riquadro "Formula" %}
-**PF totali = PF_base × (2 + nd² / 8)** — scaling quadratico.
+**PF totali = {{ sistema.testo.pf }}** — scaling quadratico.
 {% endriquadro %}
 
 Dove PF_base sono i [[PF]] del personaggio senza livelli divini. Moltiplicatori di esempio: 1d → ×2,125 · 2d → ×2,5 · 3d → ×3,125 · 5d → ×5,125 · 10d → ×14,5 · 20d → ×52.
@@ -30,7 +30,7 @@ Dove PF_base sono i [[PF]] del personaggio senza livelli divini. Moltiplicatori 
 ## Moltiplicatore del danno
 
 {% riquadro "Formula" %}
-**[[Moltiplicatore danno]] = 2 + nd² / 16** — scaling quadratico.
+**[[Moltiplicatore danno]] = {{ sistema.testo.multDanno }}** — scaling quadratico.
 {% endriquadro %}
 
 Si applica al **totale di ogni istanza di danno in dadi e valori fissi** di un essere divino: attacchi, incantesimi mortali (trucchetti compresi) e **abilità di Divine Path**. I dadi scritti nelle abilità sono sempre dadi base, da moltiplicare. Esempi: 1d → ×2,06 · 2d → ×2,25 · 3d → ×2,56 · 5d → ×3,56 · 10d → ×8,25 · 20d → ×27.
@@ -50,10 +50,10 @@ A tier divino i danni esplodono: gli scontri tra esseri di tier divino e mortali
 ## Classe Armatura
 
 {% riquadro "Formula" %}
-**[[CA]] = CA_base + (nd × 0,30)** — scaling lineare.
+**[[CA]] = {{ sistema.testo.ca }}** — scaling lineare.
 {% endriquadro %}
 
-Il bonus nd × 0,30 si arrotonda all'**intero più vicino** (0,5 per eccesso): 1d → +0 · 2d → +1 · 3d → +1 · 5d → +2 · 10d → +3 · 15d → +5 · 20d → +6.
+Il bonus {{ sistema.testo.caBonus }} si arrotonda all'**intero più vicino** (0,5 per eccesso): {{ sistema.testo.esempiCA }}.
 
 ## Tiri per Colpire, CD e Tiri Salvezza
 
@@ -114,7 +114,7 @@ Regola canonica. Un personaggio con **livelli divini** applica il **Bonus Divino
 
 **Conseguenza:** per un incantatore divino, CD delle abilità divine e CD degli incantesimi sono **sempre lo stesso numero**.
 
-**Moltiplicatore danno sugli incantesimi.** Il moltiplicatore danno (2 + nd²/16) si applica **anche ai danni degli incantesimi mortali** di un personaggio con livelli divini, trucchetti compresi, sul **totale** di ogni istanza (dadi più modificatori fissi). Esempio: un incantatore 4d (×3) con *Dito della Morte* infligge (7d8 + 30) × 3. Le cure seguono la stessa regola (vedi sopra).
+**Moltiplicatore danno sugli incantesimi.** Il moltiplicatore danno ({{ sistema.testo.multDanno }}) si applica **anche ai danni degli incantesimi mortali** di un personaggio con livelli divini, trucchetti compresi, sul **totale** di ogni istanza (dadi più modificatori fissi). Esempio: un incantatore 4d (×3) con *Dito della Morte* infligge (7d8 + 30) × 3. Le cure seguono la stessa regola (vedi sopra).
 
 **Classi mortali con livelli divini.** Un personaggio con livelli divini aggiunge il **[[Bd]]** anche alle **CD delle abilità di una classe mortale**, come per gli incantesimi. Esempio: per il [Signore delle Bestie](/classi/signore-delle-bestie/) la CD diventa 8 + Bonus di Competenza + mod SAG + Bd.
 
@@ -186,21 +186,11 @@ Lista chiusa in definizione: la stabilisce il DM.
 
 ## Caratteristiche: mortali ascesi e divinità nate
 
-Il cap progressivo 21→40 (vedi [Caratteristiche Massime](/sistema/ascensione-divina/#caratteristiche-massime-stat-cap)) regola solo la **parte divina** dei punteggi di un **mortale asceso**; la parte mortale segue il tetto mortale di 20. Le creature di natura divina nata non vi sono soggette: i loro punteggi biologici di base precedono l'ascensione. I PNG non hanno tetto.
+Il cap progressivo {{ sistema.testo.capMin }}→{{ sistema.testo.capMax }} (vedi [Caratteristiche Massime](/sistema/ascensione-divina/#caratteristiche-massime-stat-cap)) regola solo la **parte divina** dei punteggi di un **mortale asceso**; la parte mortale segue il tetto mortale di 20. Le creature di natura divina nata non vi sono soggette: i loro punteggi biologici di base precedono l'ascensione. I PNG non hanno tetto.
 
 ## Moltiplicatori per fascia
 
-<div class="tabella-scroll">
-
-| Grado di Divinità | Range nd | Mult. danno | Mult. PF |
-|---|---|---|---|
-| Mortale | lv 1–20 | ×1 – ×2 | ×1 – ×2 |
-| Eroe Asceso | 1d – 5d | ×2,06 – ×3,56 | ×2,13 – ×5,13 |
-| Divinità Minore | 6d – 10d | ×4,25 – ×8,25 | ×6,5 – ×14,5 |
-| Divinità Intermedia | 11d – 15d | ×9,56 – ×16,06 | ×17,13 – ×30,13 |
-| Divinità Maggiore | 16d – 20d | ×18 – ×27 | ×34 – ×52 |
-
-</div>
+{% tabellaSistema "moltiplicatori-fascia" %}
 
 ## Arrotondamento
 

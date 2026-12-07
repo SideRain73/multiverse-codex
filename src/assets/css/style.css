@@ -1,3 +1,9 @@
+/* ---------- Caratteri (ospitati sul sito, licenza SIL OFL 1.1: vedi /assets/fonts/LICENZE.txt) ---------- */
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("../fonts/cinzel-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Crimson Pro"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("../fonts/crimson-pro-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Crimson Pro"; font-style: italic; font-weight: 200 900; font-display: swap; src: url("../fonts/crimson-pro-latin-wght-italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+
 /* =====================================================================
    CODEX DEL MULTIVERSO — foglio di stile
    Chiaro: pergamena · Scuro: notte e oro
@@ -548,9 +554,20 @@ a.ext::after { content: " ↗"; font-size: 0.85em; }
 .dove-si-usa-titolo { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.68rem; margin-right: 0.3rem; }
 .dove-si-usa a { color: var(--testo2); }
 
+/* ---------- Anteprima dei link interni · Cita con link ---------- */
+.anteprima-link .anteprima-percorso { display: block; margin-bottom: 0.15rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accento); }
+.cita-link {
+  position: fixed; z-index: 40; padding: 0.35rem 0.75rem; cursor: pointer;
+  font-family: var(--f-ui); font-size: 0.8rem; font-weight: 600;
+  background: var(--testo); color: var(--bg); border: 0; border-radius: 99px; box-shadow: var(--ombra);
+}
+.cita-link[hidden] { display: none; }
+.cita-link:hover, .cita-link:focus-visible { background: var(--accento); color: var(--su-accento); }
+::target-text { background: var(--evidenzia); color: inherit; }
+
 @media print {
   :root { --bg: #fff; --surf: #fff; --surf2: #f2f2f2; --testo: #000; --testo2: #333; --linea: #bbb; --accento: #000; }
-  .testata, .menu, .menu-sfondo, .indice-pagina, .piede, .vai-al-rango, .percorso, [data-stampa], .ricerca, .copia-link, .torna-su, .avviso-breve, .sticker, .pagine-vicine, .mio-rango, .etichetta-novita, .alfabeto, .dove-si-usa { display: none !important; }
+  .testata, .menu, .menu-sfondo, .indice-pagina, .piede, .vai-al-rango, .percorso, [data-stampa], .ricerca, .copia-link, .torna-su, .avviso-breve, .sticker, .pagine-vicine, .mio-rango, .etichetta-novita, .alfabeto, .dove-si-usa, .cita-link, .anteprima-gloss { display: none !important; }
   .oltre-rango { opacity: 1 !important; }
   .riquadro-sviluppo { padding-right: 1.2rem; min-height: 0; }
   .pagina { display: block; padding: 0; }

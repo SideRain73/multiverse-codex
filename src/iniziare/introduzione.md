@@ -20,7 +20,7 @@ Il sistema **[[m+nd]]** è un'estensione homebrew di D&D 5e. Tutte le regole del
 
 - La terminologia riservata ([[CA]], [[TS]], [[PD]], [[DPR]], [[QP]], [[Bd]], [[CR]], [[lv]], [[nd]], [[PF]]) è definita nel [Glossario](/riferimento/glossario/).
 - Per gli attacchi multipli dei PG si usa sempre **[[Attacco Extra]]**, mai «Multiattacco» (terminologia dei mostri).
-- Le sezioni **In sviluppo** sono segnaposto che verranno completati in sessioni dedicate. L'elenco completo è nella pagina [In sviluppo](/riferimento/in-sviluppo/).
+- Le sezioni **In sviluppo** segnano le regole ancora in lavorazione, che arriveranno con i prossimi aggiornamenti. L'elenco completo è nella pagina [In sviluppo](/riferimento/in-sviluppo/).
 
 ## Come usare il wiki
 

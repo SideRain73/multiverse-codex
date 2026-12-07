@@ -321,7 +321,7 @@ Se il tuo Rango Corrente scende di fascia, i servitori divini sopra il nuovo lim
 - **Ascensione.** Un tuo servitore può ascendere a divinità ottenendo fedeli e soddisfacendo le condizioni di ascensione. Un servitore asceso obbedisce come ogni servitore.
 
 {% insviluppo "In sviluppo — La via divina dei mostri" %}
-Le regole con cui un servitore ascende a divinità saranno completate in una sessione dedicata.
+Le regole con cui un servitore ascende a divinità sono in lavorazione e arriveranno con un prossimo aggiornamento.
 {% endinsviluppo %}
 
 **Manifestazione.** Come ogni servitore, con il rituale di un round di *Patto dei Defunti*.

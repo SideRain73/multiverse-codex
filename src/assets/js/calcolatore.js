@@ -18,8 +18,13 @@
   const dec = (x) => x.toLocaleString("it-IT", { minimumFractionDigits: 0, maximumFractionDigits: 4 });
   const segno = (x) => (x >= 0 ? "+" : "−") + Math.abs(x);
   const mod = (p) => Math.floor((p - 10) / 2);
-  const bd = (nd) => (nd <= 5 ? 2 : nd <= 10 ? 3 : nd <= 15 ? 4 : 6);
-  const grado = (nd) => (nd <= 5 ? "Eroe Asceso" : nd <= 10 ? "Divinità Minore" : nd <= 15 ? "Divinità Intermedia" : "Divinità Maggiore");
+  // Numeri del sistema: arrivano da src/_data/sistema.js tramite la pagina, unica fonte
+  let S = null;
+  try { S = JSON.parse(document.getElementById("dati-sistema").textContent); } catch (e) { return; }
+  const fasciaDi = (nd) => S.fasce.find((f) => nd >= f.da && nd <= f.a) || S.fasce[S.fasce.length - 1];
+  const bd = (nd) => fasciaDi(nd).bd;
+  const grado = (nd) => fasciaDi(nd).grado;
+  const virgola = (x) => String(x).replace(".", ",");
   const comp = (lv) => 2 + Math.floor((lv - 1) / 4);
 
   const cella = (testo, tag = "td") => { const c = document.createElement(tag); c.textContent = testo; return c; };
@@ -36,25 +41,27 @@
     const danno = leggi("danno", 0, 1e7, 0);
 
     const b = bd(nd), c = comp(lv);
-    const multPF = 2 + (nd * nd) / 8;
-    const multDanno = 2 + (nd * nd) / 16;
-    const bonusCA = arrotonda((nd * 3) / 10);
+    const multPF = S.costante + (nd * nd) / S.divisorePF;
+    const multDanno = S.costante + (nd * nd) / S.divisoreDanno;
+    const bonusCA = arrotonda(Math.round(nd * S.caPerNd * 1e6) / 1e6);
+    const formulaPF = `${S.costante} + nd²/${S.divisorePF}`;
+    const formulaDanno = `${S.costante} + nd²/${S.divisoreDanno}`;
     const mFor = mod(fr), mDes = mod(de), mCar = mod(car);
     const massiccia = fr >= 26;
     const modTxC = massiccia ? Math.max(mFor, mDes) : mDes;
-    const tetto = 20 + nd;
+    const tetto = S.tettoMortale + nd;
 
     const righe = [
       ["Grado di Divinità", grado(nd), `${nd}d`],
       ["Bonus Divino (Bd)", segno(b), "fisso per fascia di rango"],
       ["Bonus di Competenza", segno(c), `livello mortale ${lv}`],
-      ["Caratteristiche Massime", String(tetto), "21 a 1d, +1 per livello divino"],
-      ["PF totali", num(arrotonda(pf * multPF)), `${num(pf)} × (2 + nd²/8) = ${num(pf)} × ${dec(multPF)}`],
-      ["Moltiplicatore danno", `×${dec(multDanno)}`, "2 + nd²/16"],
+      ["Caratteristiche Massime", String(tetto), `${S.tettoMortale + 1} a 1d, +1 per livello divino`],
+      ["PF totali", num(arrotonda(pf * multPF)), `${num(pf)} × (${formulaPF}) = ${num(pf)} × ${dec(multPF)}`],
+      ["Moltiplicatore danno", `×${dec(multDanno)}`, formulaDanno],
     ];
     if (!dannoVuoto) righe.push(["Danno scalato", num(arrotonda(danno * multDanno)), `${num(danno)} × ${dec(multDanno)}`]);
     righe.push(
-      ["CA", String(ca + bonusCA), `${ca} + (nd × 0,30 = ${segno(bonusCA)})`],
+      ["CA", String(ca + bonusCA), `${ca} + (nd × ${virgola(S.caPerNd.toFixed(2))} = ${segno(bonusCA)})`],
       ["Tiro per Colpire", segno(modTxC + c + b), massiccia ? `migliore fra mod FOR e DES (FOR ≥ 26) ${segno(modTxC)} + Comp ${segno(c)} + Bd ${segno(b)}` : `mod DES ${segno(mDes)} + Comp ${segno(c)} + Bd ${segno(b)}`],
       ["Bonus al danno", segno(mFor), "mod FOR"],
       ["CD (abilità e incantesimi)", String(8 + mCar + c + b), `8 + mod ${segno(mCar)} + Comp ${segno(c)} + Bd ${segno(b)}`],

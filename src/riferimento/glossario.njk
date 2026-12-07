@@ -30,7 +30,7 @@ fonte: src/_data/glossario.json
 {% for v in s.voci %}
 <div class="voce-glossario">
   <h3 id="{{ v.id }}">{{ v.termine }}{% if v.dev %} <span class="etichetta-sviluppo">In sviluppo</span>{% endif %}</h3>
-  <p>{{ v.def | renderMd | safe }}</p>
+  <p>{{ v.def | numeri | renderMd | safe }}</p>
   {% if usi[v.id] %}<p class="dove-si-usa" data-pagefind-ignore><span class="dove-si-usa-titolo">Dove si usa</span> {% for p in usi[v.id] %}<a href="{{ p.url }}">{{ p.titolo }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
 </div>
 {% endfor %}

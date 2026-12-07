@@ -71,7 +71,7 @@ Tutte le tabelle 1d–20d condividono le stesse colonne: Livello Divino (nd) · 
 ## Path razziali e di categoria
 
 {% insviluppo %}
-Questa sezione sarà completata in una sessione dedicata.
+Questa sezione è in lavorazione e arriverà con un prossimo aggiornamento.
 {% endinsviluppo %}
 
 ## Creare il personaggio divino (1d)
@@ -81,7 +81,7 @@ Procedura per il giocatore che ascende:
 1. **Verifica dei requisiti** — livello mortale 15+, primo Credente, monumento sacro (vedi [L'Ascensione Divina](/sistema/ascensione-divina/)).
 2. **Raggiungimento della soglia QP** — **15.000 QP** accumulati (vedi [Soglie QP](/sistema/quintessenza/#soglie-qp-per-rango-divino)).
 3. **Scelta del Divine Path sottoclasse** — obbligatorio e coerente con la classe base (es. Mago della scuola di Necromanzia → Negromante Divino). Gli slot razziale e categoria restano vuoti (in sviluppo).
-4. **Applicazione dei benefici di 1d** — Bd +2, stat cap 21, risorsa del path al valore base, abilità di livello 1d.
+4. **Applicazione dei benefici di 1d** — Bd {{ sistema.testo.bd1 }}, stat cap {{ sistema.testo.capMin }}, risorsa del path al valore base, abilità di livello 1d.
 5. **Ricalcolo dei valori di scaling** — PF, moltiplicatore danno, CA, TxC/CD/TS con le [formule di scaling](/sistema/scaling-divino/).
 6. **Compilazione della Scheda di Ascensione** (sotto).
 
@@ -176,9 +176,9 @@ La Scheda di Ascensione **si affianca** alla scheda D&D 5e classica senza sostit
 
 | Valore | Formula | Risultato |
 |---|---|---|
-| PF divini | PF_base × (2 + nd²/8) | |
-| Moltiplicatore danno | 2 + nd²/16 | |
-| CA divina | CA_base + (nd × 0,30), bonus arrotondato all'intero più vicino | |
+| PF divini | {{ sistema.testo.pf }} | |
+| Moltiplicatore danno | {{ sistema.testo.multDanno }} | |
+| CA divina | {{ sistema.testo.ca }}, bonus arrotondato all'intero più vicino | |
 | TxC | **mod DES** + Comp + Bd | |
 | Bonus danno | **mod FOR** | |
 | CD | 8 + mod + Comp + Bd | |

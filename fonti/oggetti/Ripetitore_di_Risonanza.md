@@ -1,13 +1,6 @@
----
-layout: pagina.njk
-title: Ripetitore di Risonanza
-sezione: Oggetti homebrew
-occhiello: "Oggetto homebrew · Raro"
-sottotitolo: "Oggetto meraviglioso, raro (dispositivo infrastrutturale, non richiede sintonia)"
-stampabile: true
-tags: oggettoManuale
-rarita: Raro
----
+# Ripetitore di Risonanza
+
+*Oggetto meraviglioso, raro (dispositivo infrastrutturale, non richiede sintonia)*
 
 ## Descrizione
 

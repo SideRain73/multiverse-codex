@@ -3,7 +3,7 @@ layout: pagina.njk
 title: In sviluppo
 sezione: Riferimento
 occhiello: Riferimento · Capitolo 15
-sottotitolo: Le parti del sistema non ancora pronte. Ognuna sarà completata in una sessione dedicata.
+sottotitolo: Le parti del sistema ancora in lavorazione, che arriveranno con i prossimi aggiornamenti.
 permalink: /riferimento/in-sviluppo/
 ---
 ## Classi e path

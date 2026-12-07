@@ -109,6 +109,7 @@
     const voce = glossario[a.dataset.gloss];
     if (!voce) return;
     chiudiAnteprima();
+    if (typeof chiudiLink === "function") chiudiLink();
     origine = a;
     anteprima = document.createElement("div");
     anteprima.className = "anteprima-gloss";
@@ -288,6 +289,194 @@
         catch (e) { mostraAvviso("Link nella barra degli indirizzi"); }
       });
       h.appendChild(b);
+    });
+  }
+
+  /* ---------- Anteprima dei link interni (solo con il mouse o la tastiera) ---------- */
+  const pagineCaricate = new Map(); // percorso → Promise<Document>
+  const caricaPagina = (percorso) => {
+    if (percorso === location.pathname) return Promise.resolve(document);
+    if (!pagineCaricate.has(percorso)) {
+      pagineCaricate.set(percorso, fetch(percorso, { credentials: "same-origin" })
+        .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+        .then((t) => new DOMParser().parseFromString(t, "text/html"))
+        .catch(() => { pagineCaricate.delete(percorso); return null; }));
+    }
+    return pagineCaricate.get(percorso);
+  };
+  const pulito = (el) => {
+    if (!el) return "";
+    const c = el.cloneNode(true);
+    c.querySelectorAll(".etichetta-novita, .copia-link, .sticker, .riquadro-titolo").forEach((x) => x.remove());
+    return c.textContent.replace(/\s+/g, " ").trim();
+  };
+  const accorcia = (s, max = 280) => (s.length <= max ? s : s.slice(0, s.lastIndexOf(" ", max)) + "…");
+  // Dal documento di destinazione: { percorso, titolo, testo } oppure null
+  const estrai = (doc, id) => {
+    const pagina = pulito(doc.querySelector("main h1"));
+    if (!id) {
+      const breve = doc.querySelector(".prosa .riquadro-breve");
+      const testo = breve ? pulito(breve) : [pulito(doc.querySelector(".sottotitolo")), pulito(doc.querySelector(".prosa > p"))].filter(Boolean).join(" · ");
+      return testo ? { percorso: pulito(doc.querySelector(".occhiello")), titolo: pagina, testo: accorcia(testo) } : null;
+    }
+    const el = doc.getElementById(id);
+    if (!el || !/^H[23]$/.test(el.tagName)) return null;
+    const abilita = el.closest(".abilita");
+    let testo = "";
+    if (abilita) {
+      testo = [pulito(abilita.querySelector(".abilita-meta")), pulito(abilita.querySelector(".abilita-meta ~ p"))].filter(Boolean).join(" · ");
+    } else {
+      // Primo testo dopo il titolo (anche il riquadro «In breve»), fino al titolo successivo
+      let n = el.nextElementSibling;
+      // Se il testo finisce con «:», prosegue con l'elenco che segue
+      while (n && !/^H[1-3]$/.test(n.tagName) && (!testo || testo.endsWith(":"))) {
+        if (n.matches("p, .riquadro, ul, ol")) testo = (testo + " " + pulito(n)).trim();
+        n = n.nextElementSibling;
+      }
+    }
+    return testo ? { percorso: pagina, titolo: pulito(el), testo: accorcia(testo) } : null;
+  };
+  let schedaLink = null, linkAttivo = null, timerLink = null;
+  const chiudiLink = () => {
+    clearTimeout(timerLink);
+    if (schedaLink) schedaLink.remove();
+    if (linkAttivo) linkAttivo.removeAttribute("aria-describedby");
+    schedaLink = null; linkAttivo = null;
+  };
+  const linkInterno = (a) => {
+    if (!a || !prosa || !prosa.contains(a)) return null;
+    if (a.matches(".gloss, .copia-link, .etichetta-novita") || a.closest(".alfabeto, .vai-al-rango, .indice-alfabetico")) return null;
+    let u;
+    try { u = new URL(a.href); } catch (e) { return null; }
+    if (u.origin !== location.origin || !u.pathname.startsWith(BASE) || !u.pathname.endsWith("/")) return null;
+    if (u.pathname === location.pathname && !u.hash) return null;
+    return u;
+  };
+  const mostraLink = async (a) => {
+    const u = linkInterno(a);
+    if (!u || a === linkAttivo) return;
+    chiudiLink();
+    chiudiAnteprima();
+    linkAttivo = a;
+    const doc = await caricaPagina(u.pathname);
+    if (linkAttivo !== a || !doc) return;
+    const dati = estrai(doc, u.hash ? decodeURIComponent(u.hash.slice(1)) : "");
+    if (!dati) return;
+    schedaLink = document.createElement("div");
+    schedaLink.className = "anteprima-gloss anteprima-link";
+    schedaLink.id = "anteprima-link";
+    schedaLink.setAttribute("role", "tooltip");
+    if (dati.percorso) { const p = document.createElement("span"); p.className = "anteprima-percorso"; p.textContent = dati.percorso; schedaLink.append(p); }
+    const t = document.createElement("strong"); t.textContent = dati.titolo;
+    const d = document.createElement("span"); d.textContent = dati.testo;
+    schedaLink.append(t, d);
+    schedaLink.addEventListener("mouseleave", () => { timerLink = setTimeout(chiudiLink, 200); });
+    schedaLink.addEventListener("mouseenter", () => clearTimeout(timerLink));
+    document.body.appendChild(schedaLink);
+    const r = a.getBoundingClientRect();
+    let x = window.scrollX + r.left;
+    x = Math.min(x, window.scrollX + document.documentElement.clientWidth - schedaLink.offsetWidth - 12);
+    schedaLink.style.left = Math.max(window.scrollX + 12, x) + "px";
+    schedaLink.style.top = (window.scrollY + r.bottom + 8) + "px";
+    a.setAttribute("aria-describedby", "anteprima-link");
+  };
+  if (prosa) {
+    const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+    prosa.addEventListener("mouseover", (e) => {
+      if (!mouse.matches) return;
+      const a = e.target.closest("a");
+      if (!linkInterno(a) || a === linkAttivo) return;
+      clearTimeout(timerLink);
+      timerLink = setTimeout(() => mostraLink(a), 350);
+    });
+    prosa.addEventListener("mouseout", (e) => {
+      const a = e.target.closest("a");
+      if (!a || (e.relatedTarget && a.contains(e.relatedTarget))) return;
+      clearTimeout(timerLink);
+      if (a === linkAttivo) timerLink = setTimeout(chiudiLink, 200);
+    });
+    prosa.addEventListener("focusin", (e) => {
+      const a = e.target.closest && e.target.closest("a");
+      if (a && a.matches(":focus-visible")) mostraLink(a);
+    });
+    prosa.addEventListener("focusout", () => { if (linkAttivo) chiudiLink(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") chiudiLink(); });
+    document.addEventListener("click", () => chiudiLink());
+  }
+
+  /* ---------- Cita con link: seleziona una frase, copia testo e link che la evidenzia ---------- */
+  if (prosa && navigator.clipboard) {
+    const bottone = document.createElement("button");
+    bottone.type = "button";
+    bottone.className = "cita-link";
+    bottone.textContent = "Copia citazione";
+    bottone.hidden = true;
+    bottone.setAttribute("data-pagefind-ignore", "");
+    document.body.appendChild(bottone);
+    let intervallo = null;
+    const lettera = (c) => !!c && /[\p{L}\p{N}]/u.test(c);
+    // Testo selezionato senza le parole tagliate a metà ai bordi (i frammenti di testo vogliono parole intere)
+    const testoSelezione = (r) => {
+      let t = r.toString().replace(/\s+/g, " ").trim();
+      const prima = r.startContainer.nodeType === 3 ? r.startContainer.data[r.startOffset - 1] : "";
+      const dopo = r.endContainer.nodeType === 3 ? r.endContainer.data[r.endOffset] : "";
+      const parole = t.split(" ");
+      if (lettera(prima) && lettera(t[0])) parole.shift();
+      if (lettera(dopo) && lettera(t[t.length - 1])) parole.pop();
+      return parole.join(" ").trim();
+    };
+    const sezioneDi = (nodo) => {
+      const el = nodo.nodeType === 1 ? nodo : nodo.parentElement;
+      let trovato = null;
+      for (const h of prosa.querySelectorAll("h2[id], h3[id]")) {
+        if (h.closest(".vai-al-rango")) continue;
+        if (h === el || h.contains(el) || (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) trovato = h;
+        else break;
+      }
+      return trovato;
+    };
+    const nascondiCita = () => { bottone.hidden = true; intervallo = null; };
+    const posiziona = () => {
+      if (!intervallo) return;
+      const rett = [...intervallo.getClientRects()].filter((x) => x.width > 1); // il triplo clic finisce all'inizio del blocco dopo, con un rettangolo vuoto
+      const r = rett.length ? rett[rett.length - 1] : intervallo.getBoundingClientRect();
+      bottone.hidden = false;
+      const w = bottone.offsetWidth, vw = document.documentElement.clientWidth;
+      bottone.style.left = Math.max(8, Math.min(r.right - w, vw - w - 8)) + "px";
+      bottone.style.top = Math.min(r.bottom + 8, window.innerHeight - bottone.offsetHeight - 8) + "px";
+    };
+    let timerSel = null;
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(timerSel);
+      const s = window.getSelection();
+      if (!s || s.isCollapsed) return nascondiCita();
+      timerSel = setTimeout(() => {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !sel.rangeCount) return nascondiCita();
+        const r = sel.getRangeAt(0);
+        const dentro = (n) => prosa.contains(n.nodeType === 1 ? n : n.parentElement);
+        if (!dentro(r.startContainer) || !dentro(r.endContainer) || testoSelezione(r).length < 3) return nascondiCita();
+        intervallo = r;
+        posiziona();
+      }, 200);
+    });
+    window.addEventListener("scroll", () => { if (!bottone.hidden) posiziona(); }, { passive: true });
+    bottone.addEventListener("mousedown", (e) => e.preventDefault()); // non perdere la selezione
+    bottone.addEventListener("click", async () => {
+      if (!intervallo) return;
+      const testo = testoSelezione(intervallo);
+      const cod = (s) => encodeURIComponent(s).replace(/-/g, "%2D");
+      const parole = testo.split(" ");
+      const frammento = parole.length <= 8 ? cod(testo) : cod(parole.slice(0, 4).join(" ")) + "," + cod(parole.slice(-4).join(" "));
+      const h = sezioneDi(intervallo.startContainer);
+      const url = location.origin + location.pathname + "#" + (h ? h.id : "") + ":~:text=" + frammento;
+      const titoloPagina = pulito(document.querySelector("main h1"));
+      const fonte = titoloPagina + (h ? " › " + testoTitolo(h) : "");
+      try {
+        await navigator.clipboard.writeText(`«${testo}»\n— ${fonte}\n${url}`);
+        mostraAvviso("Citazione copiata");
+      } catch (e) { mostraAvviso("Impossibile copiare"); }
+      nascondiCita();
     });
   }
 

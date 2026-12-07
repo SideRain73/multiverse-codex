@@ -209,7 +209,7 @@ Restano **competenze negli strumenti** della 5e, **fuori dal sistema dei Gradi**
 - Tutte le altre nuove abilità partono dal **Grado 0 (Incompetente)**.
 
 {% insviluppo "In sviluppo — Maestria di classe" %}
-La conversione della **Maestria di classe** (Expertise 5e) su uno strumento convertito sarà definita in una sessione dedicata.
+La conversione della **Maestria di classe** (Expertise 5e) su uno strumento convertito arriverà con un prossimo aggiornamento.
 {% endinsviluppo %}
 
 ## Compagni e Animali Addestrati

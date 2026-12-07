@@ -39,5 +39,5 @@ Un Avatar è soggetto al [profilo cosmologico](/sistema/settori/#profilo-cosmolo
 ## Regole d'uso in gioco
 
 {% insviluppo %}
-Questa sezione sarà completata in una sessione dedicata. Oltre alla struttura (allocazione, stati, pool locale) non esistono ancora regole operative dettagliate: costi di mantenimento, conseguenze della morte dell'Avatar, riassorbimento del pool locale, limiti al numero di Avatar simultanei.
+Questa sezione è in lavorazione e arriverà con un prossimo aggiornamento. Oltre alla struttura (allocazione, stati, pool locale) non esistono ancora regole operative dettagliate: costi di mantenimento, conseguenze della morte dell'Avatar, riassorbimento del pool locale, limiti al numero di Avatar simultanei.
 {% endinsviluppo %}

@@ -531,5 +531,5 @@ Il Compagno d'Élite e lo Specialista non sono più due entità distinte: sono u
 ## Divine Path del Signore delle Bestie
 
 {% insviluppo %}
-I Divine Path del Signore delle Bestie, uno per archetipo, saranno sviluppati in una sessione dedicata.
+I Divine Path del Signore delle Bestie, uno per archetipo, sono in lavorazione e arriveranno con un prossimo aggiornamento.
 {% endinsviluppo %}

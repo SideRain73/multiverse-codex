@@ -109,24 +109,9 @@ Individuo la cui devozione supera la categoria di appartenenza per **natura psic
 
 Le stesse soglie si applicano a entrambi i binari.
 
-<div class="tabella-scroll">
+{% tabellaSistema "qp", "Rango", "QP richiesti" %}
 
-| Rango | QP richiesti | Rango | QP richiesti |
-|---|---|---|---|
-| **1d** | **15.000** | **11d** | **3.541.900** |
-| 2d | 21.000 | 12d | 4.958.700 |
-| 3d | 29.400 | 13d | 6.942.100 |
-| 4d | 41.200 | 14d | 9.719.000 |
-| 5d | 57.600 | 15d | 13.606.500 |
-| **6d** | **230.500** | **16d** | **54.426.200** |
-| 7d | 322.700 | 17d | 76.196.600 |
-| 8d | 451.800 | 18d | 106.675.300 |
-| 9d | 632.500 | 19d | 149.345.400 |
-| 10d | 885.500 | **20d** | **209.083.500** |
-
-</div>
-
-**Come si legge la curva.** Dentro una stessa fascia ogni rango costa il **40% in più** del precedente. Nel passaggio da una fascia all'altra — da 5d a 6d, da 10d a 11d, da 15d a 16d — il costo **quadruplica di colpo**: superare un confine di fascia vale circa **quattro ranghi ordinari** messi insieme. Cambiare Grado di Divinità è un cambio di natura, non il rango successivo.
+**Come si legge la curva.** Dentro una stessa fascia ogni rango costa il **{{ sistema.testo.qpCrescitaPercento }} in più** del precedente. Nel passaggio da una fascia all'altra — da 5d a 6d, da 10d a 11d, da 15d a 16d — il costo **quadruplica di colpo**: superare un confine di fascia vale circa **quattro ranghi ordinari** messi insieme. Cambiare Grado di Divinità è un cambio di natura, non il rango successivo.
 
 <div class="tabella-scroll">
 
@@ -175,19 +160,9 @@ Con slot incantesimo disponibili, il casting **non costa QP**. A **slot esauriti
 
 **Chierici e Paladini mortali.** Attingono ai QP Correnti della propria divinità: il QP si consuma istantaneamente nell'incantesimo. Il costo è fisso e scala ×3 per livello di slot:
 
-<div class="tabella-scroll">
+{% tabellaSistema "overflow-mortali", 2, "QP / lancio" %}
 
-| Slot | QP / lancio | Slot | QP / lancio |
-|---|---|---|---|
-| 1 | 10 | 6 | 2.430 |
-| 2 | 30 | 7 | 7.290 |
-| 3 | 90 | 8 | 21.870 |
-| 4 | 270 | 9 | 65.610 |
-| 5 | 810 | | |
-
-</div>
-
-**Incantatori divini.** Un personaggio con Rango ≥ 1d attinge ai **propri** QP Correnti. Lo slot di 9° costa il **5% della soglia del suo Rango Corrente**; ogni livello di slot inferiore costa un terzo del precedente. I costi si arrotondano alla centinaia. Il costo minimo degli slot bassi, che ai ranghi bassi arrotonderebbero a zero, è in revisione insieme all'Overflow. A ogni rango questo vale circa **5 slot di 9°** prima di scendere al rango inferiore. Costi ai nodi nelle [Tabelle riassuntive](/riferimento/tabelle-riassuntive/#costi-qp-dell-overflow-casting).
+**Incantatori divini.** Un personaggio con Rango ≥ 1d attinge ai **propri** QP Correnti. Lo slot di 9° costa il **{{ sistema.testo.overflowQuotaNono }} della soglia del suo Rango Corrente**; ogni livello di slot inferiore costa un terzo del precedente. I costi si arrotondano alla centinaia. Il costo minimo degli slot bassi, che ai ranghi bassi arrotonderebbero a zero, è in revisione insieme all'Overflow. A ogni rango questo vale circa **5 slot di 9°** prima di scendere al rango inferiore. Costi ai nodi nelle [Tabelle riassuntive](/riferimento/tabelle-riassuntive/#costi-qp-dell-overflow-casting).
 
 Spendere così abbassa i QP Correnti — e quindi, eventualmente, il Rango Corrente (mai il Massimo).
 
@@ -277,7 +252,7 @@ I fedeli sono la fonte principale ma non l'unica.
 ### Assorbimento di Divinità sconfitte
 
 {% insviluppo %}
-Questa sezione sarà completata in una sessione dedicata. Classificato come bonus eccezionale di portata variabile.
+Questa sezione è in lavorazione e arriverà con un prossimo aggiornamento. Classificato come bonus eccezionale di portata variabile.
 {% endinsviluppo %}
 
 ## Donazione di QP tra Divinità
@@ -302,7 +277,7 @@ Una divinità può cedere QP Correnti a un'altra entità. Il tasso di conversion
 Il QP ricevuto (al netto della perdita) alza i QP Correnti del ricevente e, se supera il suo picco storico, anche i QP Massimi — sbloccando nuove abilità di Divine Path nel modo consueto.
 
 {% insviluppo "In sviluppo — Capacità di sostenimento" %}
-Una divinità di rango molto più basso del donatore potrebbe non riuscire a «sostenere» un afflusso sproporzionato (es. una 1d che riceve una donazione pensata per una 20d). Meccanica e conseguenze saranno definite in una sessione dedicata.
+Una divinità di rango molto più basso del donatore potrebbe non riuscire a «sostenere» un afflusso sproporzionato (es. una 1d che riceve una donazione pensata per una 20d). Meccanica e conseguenze arriveranno con un prossimo aggiornamento.
 {% endinsviluppo %}
 
 ## Contratto d'Essenza

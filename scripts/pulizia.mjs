@@ -32,7 +32,8 @@ export function pulisciOggetto(testo) {
     if (salta) continue;
     if (RIGHE_DM_OGGETTI.test(r.trim())) continue;
     // Riga del tipo (prima della prima sezione): diventa il sottotitolo
-    if (primaSezione && !tipo && /(oggetto meraviglioso|bastone|arma|anello)/i.test(r) && /(raro|leggendario|non comune|comune)/i.test(r)) {
+    // È la prima riga in corsivo o grassetto che nomina una rarità (rara/raro, leggendario, comune, artefatto)
+    if (primaSezione && !tipo && /^[*_]{1,2}[^*_«»]/.test(r.trim()) &&/\b(rar[oa]|leggendari[oa]|comune|artefatto)\b/i.test(r)) {
       tipo = r.replace(/[*_]/g, "").trim();
       continue;
     }

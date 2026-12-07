@@ -1,0 +1,273 @@
+{
+  "_nota": "Generato dalla build: ogni pagina con tutti gli indirizzi che ha avuto. In \"rimandi\" puoi indicare a mano dove portare un indirizzo vecchio (null = nessun rimando).",
+  "rimandi": {},
+  "pagine": {
+    "fonti/oggetti/Anelli_della_Gravita_Discordante.md": [
+      "/oggetti/anelli-della-gravita-discordante/"
+    ],
+    "fonti/oggetti/Astrolabio_delle_Possibilita_Spezzate.md": [
+      "/oggetti/astrolabio-delle-possibilita-spezzate/"
+    ],
+    "fonti/oggetti/Bastone_del_Furore_del_Focolare_Divino.md": [
+      "/oggetti/bastone-del-furore-del-focolare-divino/"
+    ],
+    "fonti/oggetti/Lancia_della_Tempesta.md": [
+      "/oggetti/lancia-della-tempesta/"
+    ],
+    "fonti/oggetti/Mantello_dei_Mille_Silenzi.md": [
+      "/oggetti/mantello-dei-mille-silenzi/"
+    ],
+    "fonti/oggetti/Maschera_delle_Identita_Incompiute.md": [
+      "/oggetti/maschera-delle-identita-incompiute/"
+    ],
+    "fonti/oggetti/Pipa_dell_allucinazione_iridescente.md": [
+      "/oggetti/pipa-dell-allucinazione-iridescente/"
+    ],
+    "fonti/oggetti/Ripetitore_di_Risonanza.md": [
+      "/oggetti/ripetitore-di-risonanza/"
+    ],
+    "fonti/oggetti/Sandevistan_Motore_della_Distorsione_Temporale.md": [
+      "/oggetti/sandevistan-motore-della-distorsione-temporale/"
+    ],
+    "fonti/oggetti/Speaker_Magico.md": [
+      "/oggetti/speaker-magico/"
+    ],
+    "fonti/oggetti/Viola_delle_Emozioni_Recise.md": [
+      "/oggetti/viola-delle-emozioni-recise/"
+    ],
+    "incantesimo-1": [
+      "/incantesimi/contrappeso/"
+    ],
+    "incantesimo-10": [
+      "/incantesimi/braci-pazienti/"
+    ],
+    "incantesimo-11": [
+      "/incantesimi/presagio-del-sonno-comune/"
+    ],
+    "incantesimo-12": [
+      "/incantesimi/peso-della-colpa/"
+    ],
+    "incantesimo-13": [
+      "/incantesimi/scambio-d-iniziativa/"
+    ],
+    "incantesimo-14": [
+      "/incantesimi/riserva-di-dolore/"
+    ],
+    "incantesimo-15": [
+      "/incantesimi/sguardo-del-debitore/"
+    ],
+    "incantesimo-16": [
+      "/incantesimi/lame-prese-in-prestito/"
+    ],
+    "incantesimo-17": [
+      "/incantesimi/cucitura-delle-ferite/"
+    ],
+    "incantesimo-18": [
+      "/incantesimi/ferita-rinviata-al-sonno/"
+    ],
+    "incantesimo-19": [
+      "/incantesimi/superficie-traditrice/"
+    ],
+    "incantesimo-2": [
+      "/incantesimi/eco-del-silenzio/"
+    ],
+    "incantesimo-20": [
+      "/incantesimi/passo-fuori-tempo/"
+    ],
+    "incantesimo-21": [
+      "/incantesimi/marchio-dell-equita/"
+    ],
+    "incantesimo-22": [
+      "/incantesimi/traslazione-del-male/"
+    ],
+    "incantesimo-23": [
+      "/incantesimi/il-conto-aperto/"
+    ],
+    "incantesimo-24": [
+      "/incantesimi/preda-condivisa/"
+    ],
+    "incantesimo-25": [
+      "/incantesimi/distanza-piegata/"
+    ],
+    "incantesimo-26": [
+      "/incantesimi/confisca-arcana/"
+    ],
+    "incantesimo-27": [
+      "/incantesimi/il-duello-nel-sonno/"
+    ],
+    "incantesimo-28": [
+      "/incantesimi/clausola-ardente/"
+    ],
+    "incantesimo-29": [
+      "/incantesimi/territorio-marcato/"
+    ],
+    "incantesimo-3": [
+      "/incantesimi/filo-teso/"
+    ],
+    "incantesimo-30": [
+      "/incantesimi/legge-del-contrappasso/"
+    ],
+    "incantesimo-31": [
+      "/incantesimi/furto-di-concentrazione/"
+    ],
+    "incantesimo-32": [
+      "/incantesimi/legge-del-predatore/"
+    ],
+    "incantesimo-33": [
+      "/incantesimi/le-ore-rese/"
+    ],
+    "incantesimo-34": [
+      "/incantesimi/stanza-dei-nomi-perduti/"
+    ],
+    "incantesimo-35": [
+      "/incantesimi/il-nodo-delle-sorti/"
+    ],
+    "incantesimo-36": [
+      "/incantesimi/cripta-d-ambra/"
+    ],
+    "incantesimo-37": [
+      "/incantesimi/editto-dell-unico-male/"
+    ],
+    "incantesimo-38": [
+      "/incantesimi/il-patto-delle-riserve/"
+    ],
+    "incantesimo-39": [
+      "/incantesimi/cerchio-dei-debiti/"
+    ],
+    "incantesimo-4": [
+      "/incantesimi/sabbia-del-torpore/"
+    ],
+    "incantesimo-40": [
+      "/incantesimi/legge-del-silenzio-arcano/"
+    ],
+    "incantesimo-41": [
+      "/incantesimi/il-giudice-silente/"
+    ],
+    "incantesimo-42": [
+      "/incantesimi/confisca-dei-sensi/"
+    ],
+    "incantesimo-43": [
+      "/incantesimi/il-prezzo-dei-chilometri/"
+    ],
+    "incantesimo-44": [
+      "/incantesimi/il-nome-inciso-nel-mondo/"
+    ],
+    "incantesimo-45": [
+      "/incantesimi/requiem-delle-stagioni/"
+    ],
+    "incantesimo-46": [
+      "/incantesimi/confine-invalicabile/"
+    ],
+    "incantesimo-47": [
+      "/incantesimi/il-coro-immobile/"
+    ],
+    "incantesimo-48": [
+      "/incantesimi/il-fuso-delle-sorti/"
+    ],
+    "incantesimo-49": [
+      "/incantesimi/il-peso-delle-voci/"
+    ],
+    "incantesimo-5": [
+      "/incantesimi/ruggine-improvvisa/"
+    ],
+    "incantesimo-50": [
+      "/incantesimi/l-ora-restituita/"
+    ],
+    "incantesimo-6": [
+      "/incantesimi/lingua-prestata/"
+    ],
+    "incantesimo-7": [
+      "/incantesimi/patto-del-primo-sangue/"
+    ],
+    "incantesimo-8": [
+      "/incantesimi/sentiero-riavvolto/"
+    ],
+    "incantesimo-9": [
+      "/incantesimi/voce-delle-ferite/"
+    ],
+    "src/classi-divine/chierico-della-vita-divino.md": [
+      "/classi-divine/chierico-della-vita-divino/"
+    ],
+    "src/classi-divine/maestro-di-battaglia-divino.md": [
+      "/classi-divine/maestro-di-battaglia-divino/"
+    ],
+    "src/classi-divine/negromante-divino.md": [
+      "/classi-divine/negromante-divino/"
+    ],
+    "src/classi-divine/regole-dei-divine-path.md": [
+      "/classi-divine/regole-dei-divine-path/"
+    ],
+    "src/classi/erede-del-vuoto-marino.md": [
+      "/classi/erede-del-vuoto-marino/"
+    ],
+    "src/classi/signore-delle-bestie.md": [
+      "/classi/signore-delle-bestie/"
+    ],
+    "src/incantesimi/index.njk": [
+      "/incantesimi/"
+    ],
+    "src/index.njk": [
+      "/"
+    ],
+    "src/iniziare/il-sistema-in-parole-semplici.md": [
+      "/iniziare/il-sistema-in-parole-semplici/"
+    ],
+    "src/iniziare/introduzione.md": [
+      "/iniziare/introduzione/"
+    ],
+    "src/oggetti/index.njk": [
+      "/oggetti/"
+    ],
+    "src/oggetti/lancia-della-tempesta.md": [
+      "/oggetti/lancia-della-tempesta/"
+    ],
+    "src/oggetti/ripetitore-di-risonanza.md": [
+      "/oggetti/ripetitore-di-risonanza/"
+    ],
+    "src/oggetti/speaker-magico.md": [
+      "/oggetti/speaker-magico/"
+    ],
+    "src/riferimento/calcolatore-di-scaling.njk": [
+      "/riferimento/calcolatore-di-scaling/"
+    ],
+    "src/riferimento/glossario.njk": [
+      "/riferimento/glossario/"
+    ],
+    "src/riferimento/in-sviluppo.md": [
+      "/riferimento/in-sviluppo/"
+    ],
+    "src/riferimento/novita.njk": [
+      "/riferimento/novita/"
+    ],
+    "src/riferimento/tabelle-riassuntive.md": [
+      "/riferimento/tabelle-riassuntive/"
+    ],
+    "src/sistema/ascensione-divina.md": [
+      "/sistema/ascensione-divina/"
+    ],
+    "src/sistema/avatar.md": [
+      "/sistema/avatar/"
+    ],
+    "src/sistema/doppia-progressione.md": [
+      "/sistema/doppia-progressione/"
+    ],
+    "src/sistema/quintessenza.md": [
+      "/sistema/quintessenza/"
+    ],
+    "src/sistema/scaling-divino.md": [
+      "/sistema/scaling-divino/"
+    ],
+    "src/sistema/settori.md": [
+      "/sistema/settori/"
+    ],
+    "src/sistemi/gestione-insediamenti.md": [
+      "/sistemi/gestione-insediamenti/"
+    ],
+    "src/sistemi/gradi-di-maestria.md": [
+      "/sistemi/gradi-di-maestria/"
+    ],
+    "src/sistemi/lealta-dei-png.md": [
+      "/sistemi/lealta-dei-png/"
+    ]
+  }
+}

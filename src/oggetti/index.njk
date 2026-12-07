@@ -4,6 +4,7 @@ title: Oggetti homebrew
 sezione: Oggetti homebrew
 occhiello: Oggetti · HB*
 sottotitolo: Gli oggetti magici e arcano-tecnologici creati per il Multiverso, divisi per rarità.
+scriptExtra: /assets/js/filtri-oggetti.js
 permalink: /oggetti/
 fonte: fonti/oggetti
 ---
@@ -13,25 +14,56 @@ fonte: fonti/oggetti
 
 <p>Ogni scheda riporta descrizione, proprietà, tempi di recupero e limitazioni dell'oggetto. Dove compare un prezzo, è <strong>indicativo e provvisorio</strong>: chiedi al DM prima di contarci.</p>
 
-{% set rarita = ["Non comune", "Raro", "Molto raro", "Leggendario"] %}
-{% for r in rarita %}
-<h2 id="{{ r | slugify }}">{{ r }}</h2>
+<form class="filtri" data-filtri-oggetti aria-label="Filtri degli oggetti" data-pagefind-ignore>
+  <div class="filtro filtro-largo">
+    <label for="o-nome">Nome</label>
+    <input id="o-nome" type="search" placeholder="Es. Lancia, Mantello, Viola…" autocomplete="off" data-f="nome">
+  </div>
+  <div class="filtro">
+    <label for="o-rarita">Rarità</label>
+    <select id="o-rarita" data-f="rarita">
+      <option value="">Tutte</option>
+      {% for g in oggetti | perRarita %}<option value="{{ g.rarita }}">{{ g.rarita }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="filtro">
+    <label for="o-categoria">Categoria</label>
+    <select id="o-categoria" data-f="categoria">
+      <option value="">Tutte</option>
+      {% for c in oggetti | valoriDistinti("categoria") %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="filtro">
+    <label for="o-sintonia">Sintonia</label>
+    <select id="o-sintonia" data-f="sintonia">
+      <option value="">Qualsiasi</option>
+      <option value="Sì">Richiede sintonia</option>
+      <option value="No">Senza sintonia</option>
+    </select>
+  </div>
+  <div class="filtri-fondo">
+    <p class="conteggio" data-conteggio aria-live="polite">{{ oggetti.length }} oggetti</p>
+    <button type="reset" class="pulsante-secondario">Azzera filtri</button>
+  </div>
+</form>
+
+{% for g in oggetti | perRarita %}
+<section class="gruppo-oggetti" data-gruppo>
+<h2 id="{{ g.rarita | slugify }}">{{ g.rarita }}</h2>
 <ul class="lista-incantesimi" data-pagefind-ignore>
-  {% for p in collections.oggettoManuale | sort(false, false, "data.title") %}{% if p.data.rarita == r %}
-  <li class="voce-incantesimo">
-    <a href="{{ p.url }}">
-      <span class="vi-testa"><span class="vi-nome">{{ p.data.title }}</span><span class="vi-livello">{{ r }}</span></span>
-      <span class="vi-dettagli">{{ p.data.sottotitolo }}</span>
-    </a>
-  </li>
-  {% endif %}{% endfor %}
-  {% for o in oggetti %}{% if o.rarita == r %}
-  <li class="voce-incantesimo">
+  {% for o in g.voci %}
+  <li class="voce-incantesimo voce-oggetto"
+      data-nome="{{ o.titolo | lower }}"
+      data-rarita="{{ o.rarita }}"
+      data-categoria="{{ o.categoria }}"
+      data-sintonia="{{ o.sintonia }}">
     <a href="/oggetti/{{ o.slug }}/">
-      <span class="vi-testa"><span class="vi-nome">{{ o.titolo }}</span><span class="vi-livello">{{ r }}</span></span>
-      <span class="vi-dettagli">{{ o.tipo }}</span>
+      <span class="vi-testa"><span class="vi-nome">{{ o.titolo }}</span><span class="vi-livello">{{ o.rarita }}</span></span>
+      <span class="vi-dettagli">{{ o.categoria }} · {% if o.sintonia == "Sì" %}richiede sintonia{% if o.requisito %} ({{ o.requisito }}){% endif %}{% else %}senza sintonia{% endif %}</span>
     </a>
   </li>
-  {% endif %}{% endfor %}
+  {% endfor %}
 </ul>
+</section>
 {% endfor %}
+<p class="ricerca-vuota" data-nessuno hidden>Nessun oggetto corrisponde ai filtri.</p>
