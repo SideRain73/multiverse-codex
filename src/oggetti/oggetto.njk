@@ -11,6 +11,7 @@ eleventyComputed:
   title: "{{ o.titolo }}"
   occhiello: "Oggetto homebrew · {{ o.rarita }}"
   sottotitolo: "{{ o.tipo }}"
+  fonte: "fonti/oggetti/{{ o.file }}"
 ---
 {{ o.corpo | renderMdBlock | safe }}
 

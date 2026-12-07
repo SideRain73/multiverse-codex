@@ -56,6 +56,13 @@
     menu.querySelector("[data-chiudi-menu]").addEventListener("click", chiudiMenu);
   }
 
+  // Testo di un titolo senza etichette (Nuovo/Modificato) e pulsanti aggiunti
+  const testoTitolo = (h) => {
+    const c = h.cloneNode(true);
+    c.querySelectorAll(".etichetta-novita, .copia-link").forEach((x) => x.remove());
+    return c.textContent.trim();
+  };
+
   /* ---------- Indice "In questa pagina" ---------- */
   const indice = document.querySelector("[data-indice]");
   const prosa = document.querySelector(".prosa");
@@ -67,7 +74,7 @@
     titoli.forEach((h) => {
       const a = document.createElement("a");
       a.href = "#" + h.id;
-      a.textContent = h.textContent;
+      a.textContent = testoTitolo(h);
       indice.appendChild(a);
     });
     const box = document.querySelector("[data-indice-box]");
@@ -149,6 +156,7 @@
     pagefind = await import(BASE + "pagefind/pagefind.js");
     await pagefind.options({ excerptLength: 22 });
     pagefind.init();
+    await pagefind.filters(); // carica l'indice dei filtri: senza, i conteggi per sezione arrivano vuoti
     return pagefind;
   };
   const sicuro = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -156,9 +164,15 @@
   document.querySelectorAll(".ricerca").forEach((box) => {
     const input = box.querySelector("[data-cerca]");
     const pannello = box.querySelector("[data-risultati]");
-    let timer = null, giro = 0;
+    let timer = null, giro = 0, filtro = "";
+    const SEZIONI = ["Regole", "Classi", "Incantesimi", "Oggetti", "Glossario"];
 
     const nascondi = () => { pannello.hidden = true; };
+    const risultato = (v) =>
+      `<a class="risultato" href="${v.url}">` +
+      (v.percorso ? `<span class="risultato-percorso">${sicuro(v.percorso)}</span>` : "") +
+      `<span class="risultato-titolo">${sicuro(v.titolo)}</span>` +
+      `<span class="risultato-estratto">${v.estratto}</span></a>`;
     const cerca = async () => {
       const q = input.value.trim();
       const mio = ++giro;
@@ -166,17 +180,30 @@
       let pf;
       try { pf = await caricaPagefind(); }
       catch (e) { pannello.innerHTML = '<p class="ricerca-vuota">La ricerca sarà disponibile sul sito pubblicato.</p>'; pannello.hidden = false; return; }
-      const r = await pf.search(q);
+      const r = await pf.search(q, filtro ? { filters: { sezione: filtro } } : {});
       if (mio !== giro) return;
-      const dati = await Promise.all(r.results.slice(0, 6).map((x) => x.data()));
+      const dati = await Promise.all(r.results.slice(0, filtro ? 8 : 10).map((x) => x.data()));
       if (mio !== giro) return;
-      if (!dati.length) {
+      const totale = r.unfilteredResultCount || 0;
+      if (!totale) {
         pannello.innerHTML = `<div class="ricerca-vuota ricerca-vuota-sticker"><img class="sticker" src="${BASE}assets/sticker/wrech-deluso.png" alt="" width="240" height="240"><p>Nessun risultato per «${sicuro(q)}». Prova con un'altra parola o con un termine del <a href="${BASE}riferimento/glossario/">Glossario</a>.</p></div>`;
         pannello.hidden = false;
         return;
       }
-      const voci = [];
+      // Filtri: «Tutto» più le sezioni che hanno almeno un risultato
+      const conti = (r.totalFilters && r.totalFilters.sezione) || {};
+      const chip = (nome, valore, n) =>
+        `<button type="button" class="filtro-ricerca" data-filtro="${valore}" aria-pressed="${filtro === valore}">${nome} <span class="filtro-conto">${n}</span></button>`;
+      const filtri = `<div class="ricerca-filtri" role="group" aria-label="Filtra per sezione">` +
+        chip("Tutto", "", totale) +
+        SEZIONI.filter((s) => conti[s] || filtro === s).map((s) => chip(s, s, conti[s] || 0)).join("") +
+        `</div>`;
+      // Risultati raggruppati per sezione, nell'ordine in cui compare il primo di ciascuna
+      const gruppi = new Map();
       dati.forEach((d) => {
+        const sez = (d.filters && d.filters.sezione && d.filters.sezione[0]) || "Regole";
+        if (!gruppi.has(sez)) gruppi.set(sez, []);
+        const voci = gruppi.get(sez);
         const titoloPagina = d.meta.title || "";
         const sotto = (d.sub_results || []).filter((s) => s.title && s.title !== titoloPagina).slice(0, 2);
         if (sotto.length) {
@@ -185,14 +212,26 @@
           voci.push({ url: d.url, percorso: "", titolo: titoloPagina, estratto: d.excerpt });
         }
       });
-      pannello.innerHTML = voci.slice(0, 8).map((v) =>
-        `<a class="risultato" href="${v.url}">` +
-        (v.percorso ? `<span class="risultato-percorso">${sicuro(v.percorso)}</span>` : "") +
-        `<span class="risultato-titolo">${sicuro(v.titolo)}</span>` +
-        `<span class="risultato-estratto">${v.estratto}</span></a>`
-      ).join("");
+      let resto = 10;
+      const corpo = [...gruppi].map(([sez, voci]) => {
+        const mostrate = voci.slice(0, Math.max(0, resto));
+        resto -= mostrate.length;
+        if (!mostrate.length) return "";
+        return `<div class="ricerca-gruppo" role="group" aria-label="${sez}">` +
+          (filtro ? "" : `<p class="ricerca-gruppo-titolo">${sez}</p>`) +
+          mostrate.map(risultato).join("") + `</div>`;
+      }).join("");
+      pannello.innerHTML = filtri + (corpo || `<p class="ricerca-vuota">Nessun risultato in ${sicuro(filtro)}.</p>`);
       pannello.hidden = false;
     };
+    pannello.addEventListener("click", async (e) => {
+      const b = e.target.closest(".filtro-ricerca");
+      if (!b) return;
+      filtro = b.dataset.filtro;
+      await cerca();
+      const attivo = pannello.querySelector(`.filtro-ricerca[data-filtro="${filtro}"]`);
+      if (attivo) attivo.focus();
+    });
 
     input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(cerca, 160); });
     input.addEventListener("focus", () => { if (input.value.trim().length >= 2) cerca(); });
@@ -239,7 +278,7 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "copia-link";
-      b.setAttribute("aria-label", "Copia il link a questa sezione: " + h.textContent.trim());
+      b.setAttribute("aria-label", "Copia il link a questa sezione: " + testoTitolo(h));
       b.setAttribute("data-pagefind-ignore", "");
       b.textContent = "#";
       b.addEventListener("click", async () => {

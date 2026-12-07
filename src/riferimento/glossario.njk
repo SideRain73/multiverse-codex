@@ -5,8 +5,25 @@ sezione: Riferimento
 occhiello: Riferimento
 sottotitolo: Le definizioni canoniche dei termini del sistema m+nd.
 permalink: /riferimento/glossario/
+fonte: src/_data/glossario.json
 ---
 <p>In caso di dubbio tra due pagine del wiki, prevale la definizione riportata qui.</p>
+
+{% set alfabeto = glossario | indiceAlfabetico %}
+{% set usi = collections.all | usiGlossario %}
+<nav class="alfabeto" aria-label="Vai alla lettera" data-pagefind-ignore>
+{% for x in alfabeto.lettere %}{% if x.c %}<a href="#lettera-{{ x.l | lower }}">{{ x.l }}</a>{% else %}<span aria-hidden="true">{{ x.l }}</span>{% endif %}{% endfor %}
+</nav>
+
+<h2 id="indice-alfabetico">Indice alfabetico</h2>
+<div class="indice-alfabetico" data-pagefind-ignore>
+{% for g in alfabeto.gruppi %}
+  <div class="indice-lettera" id="lettera-{{ g.lettera | lower }}">
+    <p class="indice-lettera-titolo">{{ g.lettera }}</p>
+    <ul>{% for v in g.voci %}<li><a href="#{{ v.id }}">{{ v.termine }}</a></li>{% endfor %}</ul>
+  </div>
+{% endfor %}
+</div>
 
 {% for s in glossario.sezioni %}
 <h2 id="{{ s.id }}">{{ s.titolo }}</h2>
@@ -14,6 +31,7 @@ permalink: /riferimento/glossario/
 <div class="voce-glossario">
   <h3 id="{{ v.id }}">{{ v.termine }}{% if v.dev %} <span class="etichetta-sviluppo">In sviluppo</span>{% endif %}</h3>
   <p>{{ v.def | renderMd | safe }}</p>
+  {% if usi[v.id] %}<p class="dove-si-usa" data-pagefind-ignore><span class="dove-si-usa-titolo">Dove si usa</span> {% for p in usi[v.id] %}<a href="{{ p.url }}">{{ p.titolo }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
 </div>
 {% endfor %}
 {% endfor %}

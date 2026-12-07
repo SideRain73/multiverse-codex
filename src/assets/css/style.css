@@ -503,9 +503,54 @@ a.ext::after { content: " ↗"; font-size: 0.85em; }
 }
 
 /* ---------- Stampa ---------- */
+/* ---------- Aggiornato il · etichette Nuovo/Modificato ---------- */
+.aggiornato { margin: 0.3rem 0 1.4rem; font-family: var(--f-ui); font-size: 0.78rem; color: var(--testo2); }
+.sottotitolo + .aggiornato { margin-top: -0.9rem; }
+.etichetta-novita {
+  display: inline-block; vertical-align: middle; margin-left: 0.5rem;
+  font-family: var(--f-ui); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.12rem 0.55rem; border-radius: 99px; text-decoration: none; line-height: 1.5;
+}
+.etichetta-nuovo { background: var(--accento); color: var(--su-accento); border: 1px solid var(--accento); }
+.etichetta-modificato { color: var(--accento); border: 1px solid var(--accento); }
+.etichetta-novita:hover { text-decoration: underline; }
+.titolo-riga .etichetta-novita { align-self: center; margin-right: auto; margin-left: 0; }
+
+/* ---------- Ricerca: filtri e gruppi ---------- */
+.ricerca-filtri { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.35rem 0.35rem 0.6rem; border-bottom: 1px solid var(--linea); margin-bottom: 0.3rem; }
+.filtro-ricerca {
+  font-family: var(--f-ui); font-size: 0.75rem; font-weight: 600; cursor: pointer;
+  padding: 0.2rem 0.6rem; border-radius: 99px; border: 1px solid var(--linea); background: transparent; color: var(--testo);
+}
+.filtro-ricerca:hover { border-color: var(--testo2); }
+.filtro-ricerca[aria-pressed="true"] { background: var(--accento); border-color: var(--accento); color: var(--su-accento); }
+.filtro-conto { font-weight: 400; opacity: 0.75; }
+.ricerca-gruppo + .ricerca-gruppo { border-top: 1px solid var(--linea); margin-top: 0.2rem; padding-top: 0.2rem; }
+.ricerca-gruppo-titolo { margin: 0.35rem 0.75rem 0.1rem; font-family: var(--f-ui); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accento); }
+
+/* ---------- Glossario: alfabeto, indice, «Dove si usa» ---------- */
+.alfabeto {
+  display: flex; flex-wrap: wrap; gap: 0.15rem;
+  padding: 0.45rem 0; margin: 1rem 0; background: var(--bg); border-bottom: 1px solid var(--linea);
+  font-family: var(--f-ui); font-size: 0.85rem; font-weight: 600;
+}
+.alfabeto a, .alfabeto span { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; height: 1.9rem; border-radius: var(--raggio); }
+.alfabeto a { color: var(--accento); text-decoration: none; }
+.alfabeto a:hover, .alfabeto a:focus-visible { background: var(--surf2); }
+.alfabeto span { color: var(--linea); }
+.indice-alfabetico { columns: 4 10rem; column-gap: 1.5rem; font-size: 0.98rem; }
+.indice-lettera { break-inside: avoid; margin-bottom: 0.8rem; }
+.indice-lettera-titolo { margin: 0 0 0.2rem !important; font-family: var(--f-titoli); font-weight: 600; color: var(--accento); }
+.indice-lettera ul { list-style: none; margin: 0; padding: 0; }
+.indice-lettera li { margin: 0; }
+.indice-lettera:target .indice-lettera-titolo { background: var(--evidenzia); }
+.dove-si-usa { margin-top: 0.4rem !important; font-family: var(--f-ui); font-size: 0.78rem; color: var(--testo2); }
+.dove-si-usa-titolo { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.68rem; margin-right: 0.3rem; }
+.dove-si-usa a { color: var(--testo2); }
+
 @media print {
   :root { --bg: #fff; --surf: #fff; --surf2: #f2f2f2; --testo: #000; --testo2: #333; --linea: #bbb; --accento: #000; }
-  .testata, .menu, .menu-sfondo, .indice-pagina, .piede, .vai-al-rango, .percorso, [data-stampa], .ricerca, .copia-link, .torna-su, .avviso-breve, .sticker, .pagine-vicine, .mio-rango { display: none !important; }
+  .testata, .menu, .menu-sfondo, .indice-pagina, .piede, .vai-al-rango, .percorso, [data-stampa], .ricerca, .copia-link, .torna-su, .avviso-breve, .sticker, .pagine-vicine, .mio-rango, .etichetta-novita, .alfabeto, .dove-si-usa { display: none !important; }
   .oltre-rango { opacity: 1 !important; }
   .riquadro-sviluppo { padding-right: 1.2rem; min-height: 0; }
   .pagina { display: block; padding: 0; }

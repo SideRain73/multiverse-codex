@@ -1,6 +1,7 @@
 import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
 import markdownItAttrs from "markdown-it-attrs";
 import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const glossario = JSON.parse(readFileSync("src/_data/glossario.json", "utf8"));
 
@@ -130,6 +131,118 @@ export default function (eleventyConfig) {
       out[v.id] = { t: v.termine, d: v.def.replace(/\*\*|\*/g, ""), dev: !!v.dev };
     }
     return out;
+  });
+
+  // «Dove si usa»: per ogni voce del glossario, le pagine che la citano con [[Termine]]
+  eleventyConfig.addFilter("usiGlossario", (tutte) => {
+    const usi = {};
+    for (const p of tutte) {
+      if (!p.inputPath.endsWith(".md") || !p.url || p.data.noIndex) continue;
+      let testo = "";
+      try { testo = readFileSync(p.inputPath, "utf8"); } catch (e) { continue; }
+      const visti = new Set();
+      for (const m of testo.matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)) {
+        const id = indiceTermini.get(m[1].trim().toLowerCase());
+        if (!id || visti.has(id)) continue;
+        visti.add(id);
+        (usi[id] ||= []).push({ titolo: p.data.title, url: p.url });
+      }
+    }
+    for (const l of Object.values(usi)) l.sort((a, b) => a.titolo.localeCompare(b.titolo, "it"));
+    return usi;
+  });
+
+  // Indice alfabetico del glossario: [{ lettera, voci: [{ id, termine }] }]
+  eleventyConfig.addFilter("indiceAlfabetico", (g) => {
+    const lettera = (t) => t.normalize("NFD").replace(/[^A-Za-z]/g, "").charAt(0).toUpperCase() || "#";
+    const voci = g.sezioni.flatMap((s) => s.voci).sort((a, b) => a.termine.localeCompare(b.termine, "it", { sensitivity: "base" }));
+    const gruppi = [];
+    for (const v of voci) {
+      const l = lettera(v.termine);
+      if (!gruppi.length || gruppi.at(-1).lettera !== l) gruppi.push({ lettera: l, voci: [] });
+      gruppi.at(-1).voci.push({ id: v.id, termine: v.termine });
+    }
+    const presenti = new Set(gruppi.map((x) => x.lettera));
+    const lettere = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((l) => ({ l, c: presenti.has(l) }));
+    return { gruppi, lettere };
+  });
+
+  // Area del sito per i filtri della ricerca
+  eleventyConfig.addFilter("areaRicerca", (url) => {
+    const u = String(url || "");
+    if (u.startsWith("/riferimento/glossario/")) return "Glossario";
+    if (u.startsWith("/incantesimi/")) return "Incantesimi";
+    if (u.startsWith("/oggetti/")) return "Oggetti";
+    if (u.startsWith("/classi/") || u.startsWith("/classi-divine/")) return "Classi";
+    return "Regole";
+  });
+
+  // Data dell'ultima modifica di un file, dalla cronologia git (oggi se non ancora committato)
+  // Una sola lettura della cronologia per build: file → data dell'ultimo commit che lo tocca.
+  // Un percorso di cartella prende la data più recente dei file che contiene.
+  let dateGit = null;
+  const oggi = () => new Date().toISOString().slice(0, 10);
+  eleventyConfig.on("eleventy.before", () => { dateGit = null; });
+  const leggiDateGit = () => {
+    const mappa = new Map();
+    try {
+      let data = "";
+      for (const riga of execFileSync("git", ["-c", "core.quotePath=false", "log", "--format=@%cs", "--name-only"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).split("\n")) {
+        const r = riga.trim();
+        if (!r) continue;
+        if (r.startsWith("@")) data = r.slice(1);
+        else if (!mappa.has(r)) mappa.set(r, data); // il log va dal più recente: vince la prima data
+      }
+      // File modificati e non ancora committati: data di oggi
+      for (const riga of execFileSync("git", ["-c", "core.quotePath=false", "status", "--porcelain"], { encoding: "utf8" }).split("\n")) {
+        const f = riga.slice(3).trim().replace(/^"|"$/g, "");
+        if (f) mappa.set(f, oggi());
+      }
+    } catch (e) { /* fuori da git: si usa la data di oggi */ }
+    return mappa;
+  };
+  eleventyConfig.addFilter("dataModifica", (percorso) => {
+    const p = String(percorso || "").replace(/^\.\//, "").replace(/\/$/, "");
+    if (!p) return oggi();
+    if (!dateGit) dateGit = leggiDateGit();
+    if (dateGit.has(p)) return dateGit.get(p);
+    let max = "";
+    for (const [f, d] of dateGit) if (f.startsWith(p + "/") && d > max) max = d;
+    return max || oggi();
+  });
+
+  // Etichette «Nuovo» / «Modificato» dalle voci recenti di Novità (ultimi 30 giorni).
+  // Una voce che comincia con «Nuovo/Nuova» dà «Nuovo», le altre «Modificato».
+  const aggiornamentiRecenti = (novita, url) => {
+    const limite = Date.now() - 30 * 864e5;
+    const out = [];
+    for (const n of novita || []) {
+      if (new Date(n.data).getTime() < limite) continue;
+      for (const g of n.gruppi) for (const v of g.voci) {
+        const tipo = /^\s*Nuov[oaie]\b/i.test(v) ? "Nuovo" : "Modificato";
+        for (const m of v.matchAll(/\]\((\/[^)#\s]*)(?:#([^)\s]+))?\)/g)) {
+          if (m[1] === url) out.push({ ancora: m[2] || "", tipo, data: n.data });
+        }
+      }
+    }
+    return out;
+  };
+  const etichetta = ({ tipo, data }) =>
+    `<a class="etichetta-novita etichetta-${tipo.toLowerCase()}" href="/riferimento/novita/#aggiornamento-${data}" data-pagefind-ignore title="Vedi le Novità del ${data}">${tipo}</a>`;
+  eleventyConfig.addFilter("etichetteSezioni", (html, novita, url) => {
+    let out = String(html);
+    const fatte = new Set();
+    for (const e of aggiornamentiRecenti(novita, url)) {
+      if (!e.ancora || fatte.has(e.ancora)) continue;
+      fatte.add(e.ancora);
+      const re = new RegExp(`(<h([23]) id="${e.ancora}"[^>]*>)([\\s\\S]*?)(</h\\2>)`);
+      out = out.replace(re, (m, apre, liv, testo, chiude) => `${apre}${testo} ${etichetta(e)}${chiude}`);
+    }
+    return out;
+  });
+  eleventyConfig.addFilter("etichettaPagina", (novita, url) => {
+    const e = aggiornamentiRecenti(novita, url).find((x) => !x.ancora);
+    return e ? etichetta(e) : "";
   });
 
   // "2026-12-06" → "6 dicembre 2026"

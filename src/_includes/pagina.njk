@@ -15,19 +15,22 @@ layout: base.njk
     </div>
   </aside>
 
-  <main id="contenuto" class="contenuto"{% if not noIndex %} data-pagefind-body{% endif %}>
+  <main id="contenuto" class="contenuto"{% if not noIndex %} data-pagefind-body data-pagefind-filter="sezione:{{ page.url | areaRicerca }}"{% endif %}>
     <nav class="percorso" aria-label="Percorso" data-pagefind-ignore>
       <a href="/">Home</a>{% if sezione %} › <span>{{ sezione }}</span>{% endif %}
     </nav>
     {% if occhiello %}<p class="occhiello">{{ occhiello }}</p>{% endif %}
     <div class="titolo-riga">
       <h1 data-pagefind-meta="title">{{ title }}</h1>
+      {{ novita | etichettaPagina(page.url) | safe }}
       {% if sticker %}{{ sticker | sticker("sticker-pagina") | safe }}{% endif %}
       {% if stampabile %}<button class="pulsante-secondario" type="button" data-stampa data-pagefind-ignore>Versione stampabile</button>{% endif %}
     </div>
     {% if sottotitolo %}<p class="sottotitolo">{{ sottotitolo }}</p>{% endif %}
+    {% set dataPagina = (fonte or page.inputPath) | dataModifica %}
+    <p class="aggiornato" data-pagefind-ignore>Aggiornato il <time datetime="{{ dataPagina }}">{{ dataPagina | dataEstesa }}</time></p>
     <div class="prosa">
-{{ content | stickerSezioni(stickerSezioni) | safe }}
+{{ content | stickerSezioni(stickerSezioni) | etichetteSezioni(novita, page.url) | safe }}
     </div>
     {% set vicine = nav | pagineVicine(page.url, collections.all) %}
     {% if vicine %}
