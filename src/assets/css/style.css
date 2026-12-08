@@ -565,6 +565,9 @@ a.ext::after { content: " ↗"; font-size: 0.85em; }
 .cita-link:hover, .cita-link:focus-visible { background: var(--accento); color: var(--su-accento); }
 ::target-text { background: var(--evidenzia); color: inherit; }
 
+/* Firma sulle stampe e sui PDF: visibile solo in stampa */
+.firma-stampa { display: none; }
+
 @media print {
   :root { --bg: #fff; --surf: #fff; --surf2: #f2f2f2; --testo: #000; --testo2: #333; --linea: #bbb; --accento: #000; }
   .testata, .menu, .menu-sfondo, .indice-pagina, .piede, .vai-al-rango, .percorso, [data-stampa], .ricerca, .copia-link, .torna-su, .avviso-breve, .sticker, .pagine-vicine, .mio-rango, .etichetta-novita, .alfabeto, .dove-si-usa, .cita-link, .anteprima-gloss { display: none !important; }
@@ -576,4 +579,5 @@ a.ext::after { content: " ↗"; font-size: 0.85em; }
   .progressione table { min-width: 0; }
   .abilita { break-inside: avoid; }
   a.ext::after { content: ""; }
+  .firma-stampa { display: block; margin-top: 2rem; padding-top: 0.5rem; border-top: 1px solid #bbb; font-size: 8.5pt; color: #333; }
 }

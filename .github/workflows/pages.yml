@@ -28,6 +28,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Blocca la pubblicazione se nel sito ci sono residui per il DM, spoiler o link rotti
+      - run: npm run controllo
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
