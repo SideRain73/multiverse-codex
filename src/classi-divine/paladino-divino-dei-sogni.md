@@ -7,6 +7,10 @@ sottotitolo: Il Sogno che si Fa Mondo · Progressione divina 1d–20d
 stampabile: true
 permalink: /classi-divine/paladino-divino-dei-sogni/
 ---
+{% inbreve %}
+Porti il sogno nel mondo. Intorno a te la realtà si fa sottile: ciò che sogni diventa vero, i nemici dormono, temono, dimenticano. Al vertice un'intera regione si sveglia dentro il tuo sogno.
+{% endinbreve %}
+
 <dl class="scheda">
 <div><dt>Base mortale</dt><dd><a href="https://www.dndbeyond.com/classes/paladin">Paladino</a>, qualunque giuramento</dd></div>
 <div><dt>Tipo di path</dt><dd>[[Path di patrono]]</dd></div>

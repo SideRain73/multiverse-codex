@@ -7,6 +7,10 @@ sottotitolo: Sentiero della Furia Primordiale · Progressione divina 1d–20d
 stampabile: true
 permalink: /classi-divine/berserker-divino/
 ---
+{% inbreve %}
+Più sanguini, più diventi pericoloso. La tua furia contagia chi combatte al tuo fianco, travolge eserciti e spacca la terra sotto i tuoi passi. Al vertice è la guerra stessa a obbedire alle tue leggi.
+{% endinbreve %}
+
 <dl class="scheda">
 <div><dt>Base mortale</dt><dd><a href="https://www.dndbeyond.com/classes/barbarian">Barbaro (Cammino del Berserker)</a></dd></div>
 <div><dt>Tipo di path</dt><dd>Sottoclasse</dd></div>

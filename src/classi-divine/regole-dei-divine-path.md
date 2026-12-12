@@ -29,6 +29,10 @@ Le meccaniche core di ogni path sono identiche in tutti i settori; cambia solo i
 
 ### Path di patrono
 
+{% inbreve %}
+Non tutti ascendono lungo la propria strada. Puoi legarti a una divinità con un giuramento, un patto o un contratto, e ricevere da lei la tua via divina: finché il legame regge, quel potere è tuo.
+{% endinbreve %}
+
 Il path di sottoclasse è la via normale: ogni sottoclasse ha il suo Divine Path. Il **[[path di patrono]]** è un'alternativa facoltativa, legata a una **divinità patrona** invece che a una sottoclasse.
 
 <div class="tabella-scroll">
