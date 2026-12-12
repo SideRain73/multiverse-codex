@@ -190,6 +190,14 @@ export default function (eleventyConfig) {
   });
 
   // Glossario ridotto per le anteprime: id → { t: termine, d: definizione in testo semplice }
+  // Dati dei Divine Path per gli strumenti nel browser (scheda e contatore): solo ciò che serve
+  eleventyConfig.addFilter("perScheda", (path) => path.map((p) => ({
+    titolo: p.titolo, url: p.url, chiave: p.chiave, tipo: p.tipo,
+    baseMortale: p.baseMortale, caratteristica: p.caratteristica, gradiFuria: p.gradiFuria,
+    risorse: p.risorse, ranghi: p.ranghi.map(({ nd, bd, risorse, carMax }) => ({ nd, bd, risorse, carMax })),
+    abilita: p.abilita.filter((a) => !a.apc).map(({ nd, nome, id, meta, uso, costo }) => ({ nd, nome, id, meta, uso, costo })),
+  })));
+
   eleventyConfig.addFilter("glossarioMini", (g) => {
     const out = {};
     for (const s of g.sezioni) for (const v of s.voci) {

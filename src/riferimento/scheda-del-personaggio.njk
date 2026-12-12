@@ -1,0 +1,67 @@
+---
+layout: pagina.njk
+title: Scheda del personaggio
+sezione: Riferimento
+occhiello: Appendici · Strumenti
+sottotitolo: La scheda m+nd da stampare, con la pagina del Divine Path già compilata.
+scriptExtra: /assets/js/scheda.js
+stileExtra: /assets/css/scheda-mnd.css
+permalink: /riferimento/scheda-del-personaggio/
+sticker: wrech-esulta
+---
+<p>La scheda m+nd ha una pagina A4 per ogni parte del personaggio: il blocco mortale (pagine 1–6), il blocco divino (7–9) e le pagine di supporto. Scegli il <a href="/classi-divine/confronto-dei-path/">Divine Path</a> e il rango: la pagina 9 si compila da sola con classe base, caratteristica, risorsa, recupero, usi limitati e APC, e in fondo si aggiungono le abilità che hai già, pronte da consultare al tavolo. Tutto il resto si scrive a mano.</p>
+
+<h2 id="prepara-la-scheda">Prepara la scheda</h2>
+
+<script type="application/json" id="dati-path">{{ pathDivini | perScheda | dump | safe }}</script>
+<script type="application/json" id="dati-fasce">{{ sistema.perCalcolatore.fasce | dump | safe }}</script>
+<form class="filtri prepara-scheda" data-prepara-scheda aria-label="Prepara la scheda" data-pagefind-ignore>
+  <div class="filtro">
+    <label for="s-nome">Nome del personaggio</label>
+    <input id="s-nome" type="text" maxlength="40" autocomplete="off" data-s="nome">
+  </div>
+  <div class="filtro">
+    <label for="s-path">Divine Path</label>
+    <select id="s-path" data-s="path">
+      <option value="">Nessuno (scheda vuota)</option>
+      {% for p in pathDivini %}<option value="{{ p.chiave }}">{{ p.titolo }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="filtro">
+    <label for="s-nd">Rango divino</label>
+    <select id="s-nd" data-s="nd">
+      {% for n in range(1, 21) %}<option value="{{ n }}">{{ n }}d</option>{% endfor %}
+    </select>
+  </div>
+  <fieldset class="filtro filtro-largo scelta-pagine">
+    <legend>Pagine da stampare</legend>
+    <div class="scelta-pagine-voci" data-scelta-pagine></div>
+  </fieldset>
+  <div class="filtri-fondo">
+    <p class="nota" data-s-stato role="status"></p>
+    <div class="filtri-azioni">
+      <button class="pulsante-secondario" type="reset">Azzera</button>
+      <button class="pulsante-primario" type="button" data-s-stampa>Stampa la scheda</button>
+    </div>
+  </div>
+</form>
+
+<p class="nota">Per salvarla in PDF scegli «Salva come PDF» nella finestra di stampa, formato A4, senza margini. Le scelte restano salvate in questo browser.</p>
+
+<h2 id="la-scheda">La scheda</h2>
+
+<div class="scheda-mnd" data-scheda data-pagefind-ignore>
+{% include "scheda-mnd.html" %}
+<section class="scheda-foglio scheda-abilita" data-foglio="9-A" data-titolo="Abilità del path" aria-label="Abilità del path" hidden>
+  <div class="pg-flusso">
+    <div class="hd-flusso">
+      <div class="ttl-flusso"><b>9-A</b>Abilità del path</div>
+      <div class="np-flusso"><span>Nome personaggio</span><i data-nome-flusso></i></div>
+      <div class="tag-flusso">Blocco Divino</div>
+    </div>
+    <p class="sottotitolo-flusso" data-abilita-titolo></p>
+    <div class="abilita-flusso" data-abilita-elenco></div>
+    <div class="ft-flusso"><span>Workshop Homebrew Multiverso · Scheda m+nd</span><span>Pagina 9-A</span></div>
+  </div>
+</section>
+</div>

@@ -1,0 +1,73 @@
+---
+layout: pagina.njk
+title: Confronto fra i Divine Path
+sezione: Classi Divine
+occhiello: Classi Divine · Confronto
+sottotitolo: I cinque path completi affiancati, per scegliere quello del tuo personaggio.
+permalink: /classi-divine/confronto-dei-path/
+sticker: wrech-pensieroso
+---
+{% set G = "/riferimento/glossario/#" %}
+<p>Qui trovi i <a class="gloss" href="{{ G }}divine-path" data-gloss="divine-path">Divine Path</a> completi uno accanto all'altro: su cosa si basano, quale caratteristica usano, come funziona la loro risorsa e quali abilità sbloccano in ogni fascia. Le regole comuni a tutti sono in <a href="/classi-divine/regole-dei-divine-path/">Regole dei Divine Path</a>. L'Evocatore Divino è ancora in sviluppo e non compare qui.</p>
+
+<h2 id="a-colpo-d-occhio">A colpo d'occhio</h2>
+
+<div class="tabella-scroll confronto-path">
+<table>
+<thead>
+<tr><th scope="col"><span class="nascosto">Aspetto</span></th>{% for p in pathDivini %}<th scope="col"><a href="{{ p.url }}">{{ p.titolo }}</a></th>{% endfor %}</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Nome della progressione</th>{% for p in pathDivini %}<td><em>{{ p.sottotitolo }}</em></td>{% endfor %}</tr>
+<tr><th scope="row">Tipo di path</th>{% for p in pathDivini %}<td>{% if p.tipo == "Path di patrono" %}<a class="gloss" href="{{ G }}path-di-patrono" data-gloss="path-di-patrono">Path di patrono</a>{% else %}{{ p.tipo }}{% endif %}</td>{% endfor %}</tr>
+<tr><th scope="row">Base mortale</th>{% for p in pathDivini %}<td>{{ p.baseMortale }}</td>{% endfor %}</tr>
+<tr><th scope="row">Caratteristica</th>{% for p in pathDivini %}<td><strong>{{ p.caratteristica }}</strong></td>{% endfor %}</tr>
+<tr><th scope="row">Risorsa</th>{% for p in pathDivini %}<td>{% for r in p.risorse %}{{ r.nome }}{% if not loop.last %} · {% endif %}{% endfor %}</td>{% endfor %}</tr>
+<tr><th scope="row">Risorsa da 1d a 20d</th>{% for p in pathDivini %}<td>{% for r in p.risorse %}{{ p.ranghi[0].risorse[loop.index0] }} → {{ p.ranghi[19].risorse[loop.index0] }}{% if p.risorse | length > 1 %} {{ r.colonna }}{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>{% endfor %}</tr>
+<tr><th scope="row">Recupero</th>{% for p in pathDivini %}<td>{{ p.risorse[0].recupero }}</td>{% endfor %}</tr>
+<tr><th scope="row">In combattimento</th>{% for p in pathDivini %}<td>{{ p.risorse[0].combattimento or "—" }}</td>{% endfor %}</tr>
+<tr><th scope="row">Abilità con usi limitati</th>{% for p in pathDivini %}<td>{{ p.usiLimitati }}</td>{% endfor %}</tr>
+</tbody>
+</table>
+</div>
+
+<p class="nota-tabella">Tutti i path usano la CD 8 + mod della caratteristica + Bonus di Competenza + <a class="gloss" href="{{ G }}bd" data-gloss="bd">Bd</a> e hanno un <a class="gloss" href="{{ G }}apc" data-gloss="apc">APC</a> a 1d, 4d, 8d, 12d, 16d e 20d.</p>
+
+<h2 id="in-breve">In breve</h2>
+
+<div class="griglia-path">
+{% for p in pathDivini %}
+<article class="scheda-path">
+<p class="scheda-path-tipo">{{ p.tipo }} · {{ p.caratteristica }}</p>
+<h3 id="breve-{{ p.chiave }}"><a href="{{ p.url }}">{{ p.titolo }}</a></h3>
+<p>{{ p.inBreve }}</p>
+</article>
+{% endfor %}
+</div>
+
+<h2 id="abilita-per-fascia">Le abilità per fascia</h2>
+
+<p>Le abilità che ogni path sblocca, rango per rango. Gli APC sono esclusi: sono uguali per tutti. Ogni nome porta alla sua scheda completa.</p>
+
+{% for f in pathDivini[0].fasce %}
+{% set iF = loop.index0 %}
+<h3 id="fascia-{{ f.da }}d-{{ f.a }}d">{{ f.da }}d–{{ f.a }}d · {{ f.nome }}</h3>
+<div class="tabella-scroll">
+<table class="confronto-fascia">
+<thead><tr><th scope="col">Path</th><th scope="col">Abilità</th></tr></thead>
+<tbody>
+{% for p in pathDivini %}
+<tr><th scope="row"><a href="{{ p.url }}">{{ p.titolo }}</a></th><td>{% for a in p.fasce[iF].abilita %}<span class="abilita-breve"><span class="abilita-breve-rango">{{ a.nd }}d</span> <a href="{{ p.url }}#{{ a.id }}">{{ a.nome }}</a></span>{% endfor %}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endfor %}
+
+<h2 id="dopo-la-scelta">Dopo la scelta</h2>
+
+<ul>
+<li>Prepara la <a href="/riferimento/scheda-del-personaggio/">Scheda del personaggio</a> con il path e il rango: la pagina del Divine Path si compila da sola.</li>
+<li>Al tavolo tieni il conto di risorsa, usi e round con il <a href="/riferimento/contatore-delle-risorse/">Contatore delle risorse</a>.</li>
+<li>Per PF, danni, CA e CD al tuo rango usa il <a href="/riferimento/calcolatore-di-scaling/">Calcolatore di scaling</a>.</li>
+</ul>

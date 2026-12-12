@@ -1,0 +1,43 @@
+---
+layout: pagina.njk
+title: Contatore delle risorse
+sezione: Riferimento
+occhiello: Appendici · Strumenti
+sottotitolo: Risorsa di path, usi limitati, round e Gradi di Furia su un solo schermo, pensato per il telefono.
+scriptExtra: /assets/js/contatore.js
+permalink: /riferimento/contatore-delle-risorse/
+sticker: scudo
+---
+<p>Scegli il tuo <a href="/classi-divine/confronto-dei-path/">Divine Path</a> e il rango: il contatore prende la risorsa, il massimo, i costi e gli usi limitati dalla pagina del path. Tocca un'abilità per pagarne il costo, usa i riposi per recuperare. Tutto resta salvato in questo browser, anche se chiudi la pagina.</p>
+
+<script type="application/json" id="dati-path">{{ pathDivini | perScheda | dump | safe }}</script>
+<form class="filtri" data-contatore-scelta aria-label="Path e rango" data-pagefind-ignore>
+  <div class="filtro">
+    <label for="k-path">Divine Path</label>
+    <select id="k-path" data-k="path">
+      {% for p in pathDivini %}<option value="{{ p.chiave }}">{{ p.titolo }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="filtro">
+    <label for="k-nd">Rango divino</label>
+    <select id="k-nd" data-k="nd">
+      {% for n in range(1, 21) %}<option value="{{ n }}">{{ n }}d</option>{% endfor %}
+    </select>
+  </div>
+</form>
+
+<div class="contatore" data-contatore data-pagefind-ignore>
+  <noscript><p>Il contatore ha bisogno di JavaScript attivo.</p></noscript>
+</div>
+
+<h2 id="come-funziona">Come funziona</h2>
+
+<ul>
+<li><strong>Spendere.</strong> Tocca il nome di un'abilità per togliere il suo costo dalla risorsa. Se ha usi limitati, ne segna anche uno. Per i costi variabili usa −1 e +1.</li>
+<li><strong>In combattimento.</strong> «+1 in combattimento» segue la regola di ricarica del path. Se la regola dice «al massimo +1 per round», il pulsante si blocca fino al round successivo.</li>
+<li><strong>Nuovo incontro.</strong> Riporta il round a 1, azzera il <a class="gloss" href="/riferimento/glossario/#gradi-di-furia" data-gloss="gradi-di-furia">Grado di Furia</a> e libera gli usi «per incontro».</li>
+<li><strong>Riposi.</strong> Il riposo breve recupera metà del massimo, arrotondata per eccesso, solo se il path lo prevede, e libera gli usi «per riposo breve». Il riposo lungo riporta tutto al massimo. Gli usi «al giorno» o «ogni N giorni» si liberano a mano.</li>
+<li><strong>Annulla.</strong> Torna indietro di un'azione, fino a 30.</li>
+</ul>
+
+<p>Il contatore fa solo i conti: le regole complete sono nella pagina del path.</p>

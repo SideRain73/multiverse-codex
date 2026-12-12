@@ -1,6 +1,20 @@
 [
   {
     "data": "2026-12-12",
+    "titolo": "Strumenti da tavolo",
+    "gruppi": [
+      {
+        "titolo": "Nuovi contenuti",
+        "voci": [
+          "Nuova pagina: [Scheda del personaggio](/riferimento/scheda-del-personaggio/), la scheda m+nd da stampare. Scegli path e rango e la pagina del Divine Path si compila da sola, con le tue abilità in fondo.",
+          "Nuova pagina: [Contatore delle risorse](/riferimento/contatore-delle-risorse/), per tenere il conto di risorsa di path, usi limitati, round e Gradi di Furia dal telefono.",
+          "Nuova pagina: [Confronto fra i Divine Path](/classi-divine/confronto-dei-path/), i cinque path completi affiancati per scegliere quello giusto."
+        ]
+      }
+    ]
+  },
+  {
+    "data": "2026-12-12",
     "titolo": "Berserker Divino e Paladino Divino dei Sogni",
     "gruppi": [
       {

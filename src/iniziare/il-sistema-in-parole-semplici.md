@@ -82,6 +82,8 @@ Approfondisci: [Convivenza con D&D 5e](/sistema/doppia-progressione/#convivenza-
 
 ## Da dove continuare
 
+- Devi scegliere il path? Guarda il [Confronto fra i Divine Path](/classi-divine/confronto-dei-path/).
 - Vuoi i numeri? Prova il [Calcolatore di scaling](/riferimento/calcolatore-di-scaling/).
+- Al tavolo: la [Scheda del personaggio](/riferimento/scheda-del-personaggio/) da stampare e il [Contatore delle risorse](/riferimento/contatore-delle-risorse/) per il telefono.
 - Un termine non ti è chiaro? Cercalo nel [Glossario](/riferimento/glossario/).
 - Come funziona questo wiki: [Come usare il wiki](/iniziare/introduzione/).

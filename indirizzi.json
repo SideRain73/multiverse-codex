@@ -191,6 +191,9 @@
     "src/classi-divine/chierico-della-vita-divino.md": [
       "/classi-divine/chierico-della-vita-divino/"
     ],
+    "src/classi-divine/confronto-dei-path.njk": [
+      "/classi-divine/confronto-dei-path/"
+    ],
     "src/classi-divine/maestro-di-battaglia-divino.md": [
       "/classi-divine/maestro-di-battaglia-divino/"
     ],
@@ -236,6 +239,9 @@
     "src/riferimento/calcolatore-di-scaling.njk": [
       "/riferimento/calcolatore-di-scaling/"
     ],
+    "src/riferimento/contatore-delle-risorse.njk": [
+      "/riferimento/contatore-delle-risorse/"
+    ],
     "src/riferimento/glossario.njk": [
       "/riferimento/glossario/"
     ],
@@ -244,6 +250,9 @@
     ],
     "src/riferimento/novita.njk": [
       "/riferimento/novita/"
+    ],
+    "src/riferimento/scheda-del-personaggio.njk": [
+      "/riferimento/scheda-del-personaggio/"
     ],
     "src/riferimento/tabelle-riassuntive.md": [
       "/riferimento/tabelle-riassuntive/"

@@ -27,6 +27,7 @@
     "desc": "I Divine Path, dal 1d al 20d.",
     "pagine": [
       { "titolo": "Regole dei Divine Path", "url": "/classi-divine/regole-dei-divine-path/" },
+      { "titolo": "Confronto fra i Divine Path", "url": "/classi-divine/confronto-dei-path/" },
       { "titolo": "Berserker Divino", "url": "/classi-divine/berserker-divino/" },
       { "titolo": "Negromante Divino", "url": "/classi-divine/negromante-divino/" },
       { "titolo": "Maestro di Battaglia Divino", "url": "/classi-divine/maestro-di-battaglia-divino/" },
@@ -73,11 +74,13 @@
   {
     "num": "Appendici",
     "titolo": "Riferimento",
-    "desc": "Glossario, tabelle, calcolatore, novità e sezioni in sviluppo.",
+    "desc": "Glossario, tabelle, strumenti da tavolo, novità e sezioni in sviluppo.",
     "pagine": [
       { "titolo": "Glossario", "url": "/riferimento/glossario/" },
       { "titolo": "Tabelle riassuntive", "url": "/riferimento/tabelle-riassuntive/" },
+      { "titolo": "Scheda del personaggio", "url": "/riferimento/scheda-del-personaggio/" },
       { "titolo": "Calcolatore di scaling", "url": "/riferimento/calcolatore-di-scaling/" },
+      { "titolo": "Contatore delle risorse", "url": "/riferimento/contatore-delle-risorse/" },
       { "titolo": "Novità", "url": "/riferimento/novita/" },
       { "titolo": "In sviluppo", "url": "/riferimento/in-sviluppo/" }
     ]
