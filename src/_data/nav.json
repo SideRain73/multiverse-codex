@@ -27,10 +27,11 @@
     "desc": "I Divine Path, dal 1d al 20d.",
     "pagine": [
       { "titolo": "Regole dei Divine Path", "url": "/classi-divine/regole-dei-divine-path/" },
+      { "titolo": "Berserker Divino", "url": "/classi-divine/berserker-divino/" },
       { "titolo": "Negromante Divino", "url": "/classi-divine/negromante-divino/" },
       { "titolo": "Maestro di Battaglia Divino", "url": "/classi-divine/maestro-di-battaglia-divino/" },
       { "titolo": "Chierico della Vita Divino", "url": "/classi-divine/chierico-della-vita-divino/" },
-      { "titolo": "Berserker Divino", "dev": true },
+      { "titolo": "Paladino Divino dei Sogni", "url": "/classi-divine/paladino-divino-dei-sogni/" },
       { "titolo": "Evocatore Divino", "dev": true }
     ]
   },

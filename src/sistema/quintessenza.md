@@ -15,7 +15,7 @@ permalink: /sistema/quintessenza/
 La Quintessenza ([[QP]]) è la risorsa cosmica che alimenta l'ascensione. Viene generata dai fedeli e da fonti secondarie, si accumula in modo **permanente** e determina il [[Rango Divino]] raggiungibile.
 
 {% riquadro "Regola d'Oro" %}
-I QP governano **esclusivamente** il Rango Divino (1d–20d). Slot Evocazioni, Frammenti di Morte, Punti Maestria, PD e qualsiasi altra [[risorsa di path]] sono risorse locali del personaggio: non si sovrappongono mai ai QP e non interagiscono con questo sistema.
+I QP governano **esclusivamente** il Rango Divino (1d–20d). Punti Furia, Slot Evocazioni, Frammenti di Morte, Punti Maestria, Grazia, Lucidità, PD e qualsiasi altra [[risorsa di path]] sono risorse locali del personaggio: non si sovrappongono mai ai QP e non interagiscono con questo sistema.
 {% endriquadro %}
 
 ## Condizioni di accesso

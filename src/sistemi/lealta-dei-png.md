@@ -2,7 +2,7 @@
 layout: pagina.njk
 title: Lealtà dei PNG
 sezione: Abilità e sistemi
-occhiello: Abilità e sistemi · Capitolo 13
+occhiello: Abilità e sistemi · Capitolo 14
 sottotitolo: Versione per i giocatori.
 permalink: /sistemi/lealta-dei-png/
 sticker: orco

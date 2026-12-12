@@ -1,5 +1,27 @@
 [
   {
+    "data": "2026-12-12",
+    "titolo": "Berserker Divino e Paladino Divino dei Sogni",
+    "gruppi": [
+      {
+        "titolo": "Nuovi contenuti",
+        "voci": [
+          "Nuovo Divine Path: [Berserker Divino](/classi-divine/berserker-divino/), dal 1d al 20d, con i [Punti Furia](/classi-divine/berserker-divino/#risorsa-punti-furia) e i [Gradi di Furia](/classi-divine/berserker-divino/#gradi-di-furia): più sei ferito, più diventi pericoloso.",
+          "Nuovo Divine Path: [Paladino Divino dei Sogni](/classi-divine/paladino-divino-dei-sogni/), dal 1d al 20d, con la [Lucidità](/classi-divine/paladino-divino-dei-sogni/#risorsa-lucidita) e la zona di sogno.",
+          "Nuova regola: il [path di patrono](/classi-divine/regole-dei-divine-path/#path-di-patrono), un Divine Path legato a una divinità invece che alla tua sottoclasse, da prendere al suo posto.",
+          "Nuove voci del [Glossario](/riferimento/glossario/): Punti Furia, Gradi di Furia, Lucidità, Path di patrono."
+        ]
+      },
+      {
+        "titolo": "Regole aggiornate",
+        "voci": [
+          "[Regole dei Divine Path](/classi-divine/regole-dei-divine-path/): struttura a tre path, [creazione del personaggio divino](/classi-divine/regole-dei-divine-path/#creare-il-personaggio-divino-1d) e [Scheda di Ascensione](/classi-divine/regole-dei-divine-path/#blocco-5-divine-path-e-risorsa) con il path di patrono.",
+          "[Regola d'Oro](/sistema/quintessenza/#cos-e-la-quintessenza): fra le risorse di path ci sono ora anche Punti Furia, Grazia e Lucidità."
+        ]
+      }
+    ]
+  },
+  {
     "data": "2026-12-07",
     "titolo": "Il sistema raccontato e una lettura più comoda",
     "gruppi": [

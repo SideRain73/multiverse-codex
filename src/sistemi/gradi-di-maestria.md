@@ -2,7 +2,7 @@
 layout: pagina.njk
 title: Gradi di Maestria
 sezione: Abilità e sistemi
-occhiello: Abilità e sistemi · Capitolo 14
+occhiello: Abilità e sistemi · Capitolo 15
 sottotitolo: Le abilità crescono con l'esperienza sul campo, non con il livello.
 permalink: /sistemi/gradi-di-maestria/
 ---

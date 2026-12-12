@@ -19,13 +19,31 @@ Ogni personaggio divino può avere **al massimo 3 [[Divine Path]]**:
 
 | Slot | Tipo | Stato |
 |---|---|---|
-| 1 | **Sottoclasse** — legato alla classe base (obbligatorio) | Path disponibili: [Negromante Divino](/classi-divine/negromante-divino/), [Maestro di Battaglia Divino](/classi-divine/maestro-di-battaglia-divino/), [Chierico della Vita Divino](/classi-divine/chierico-della-vita-divino/) |
+| 1 | **Sottoclasse** — legato alla sottoclasse mortale · oppure **Patrono** — legato a una divinità ([sotto](#path-di-patrono)). Uno dei due è obbligatorio | Path di sottoclasse: [Berserker Divino](/classi-divine/berserker-divino/), [Negromante Divino](/classi-divine/negromante-divino/), [Maestro di Battaglia Divino](/classi-divine/maestro-di-battaglia-divino/), [Chierico della Vita Divino](/classi-divine/chierico-della-vita-divino/) · Path di patrono: [Paladino Divino dei Sogni](/classi-divine/paladino-divino-dei-sogni/) |
 | 2 | **Razziale** | In sviluppo |
 | 3 | **Categoria** | In sviluppo |
 
 </div>
 
 Le meccaniche core di ogni path sono identiche in tutti i settori; cambia solo il [[flavor layer]] (vedi [I Settori](/sistema/settori/)).
+
+### Path di patrono
+
+Il path di sottoclasse è la via normale: ogni sottoclasse ha il suo Divine Path. Il **[[path di patrono]]** è un'alternativa facoltativa, legata a una **divinità patrona** invece che a una sottoclasse.
+
+<div class="tabella-scroll">
+
+| Voce | Regola |
+|---|---|
+| **Patrono** | Un'entità divina di Rango ≥ 1d |
+| **Slot** | Prendi il path di patrono **al posto** del path di sottoclasse, mai insieme. Il limite di tre path non cambia |
+| **Condizioni** | Ogni path di patrono dichiara la classe base e il legame col patrono (giuramento, patto o contratto). Il DM riconosce il legame e giudica se il path è coerente col personaggio |
+| **Legame spezzato** | Le abilità del path restano **sospese**, non perse, finché il legame non si ripristina. Rango e QP non cambiano |
+| **QP** | Il path non dà QP al patrono e non ne riceve ([[Regola d'Oro]]) |
+
+</div>
+
+Primo path di patrono: [Paladino Divino dei Sogni](/classi-divine/paladino-divino-dei-sogni/).
 
 ## La risorsa locale del path
 
@@ -80,7 +98,7 @@ Procedura per il giocatore che ascende:
 
 1. **Verifica dei requisiti** — livello mortale 15+, primo Credente, monumento sacro (vedi [L'Ascensione Divina](/sistema/ascensione-divina/)).
 2. **Raggiungimento della soglia QP** — **15.000 QP** accumulati (vedi [Soglie QP](/sistema/quintessenza/#soglie-qp-per-rango-divino)).
-3. **Scelta del Divine Path sottoclasse** — obbligatorio e coerente con la classe base (es. Mago della scuola di Necromanzia → Negromante Divino). Gli slot razziale e categoria restano vuoti (in sviluppo).
+3. **Scelta del Divine Path sottoclasse o di patrono** — obbligatorio. Il path di sottoclasse è coerente con la sottoclasse mortale (es. Barbaro, Cammino del Berserker → Berserker Divino); in alternativa, se ne rispetti le condizioni, un [path di patrono](#path-di-patrono) (es. un Paladino legato a una divinità del sogno → Paladino Divino dei Sogni). Gli slot razziale e categoria restano vuoti (in sviluppo).
 4. **Applicazione dei benefici di 1d** — Bd {{ sistema.testo.bd1 }}, stat cap {{ sistema.testo.capMin }}, risorsa del path al valore base, abilità di livello 1d.
 5. **Ricalcolo dei valori di scaling** — PF, moltiplicatore danno, CA, TxC/CD/TS con le [formule di scaling](/sistema/scaling-divino/).
 6. **Compilazione della Scheda di Ascensione** (sotto).
@@ -149,7 +167,8 @@ La Scheda di Ascensione **si affianca** alla scheda D&D 5e classica senza sostit
 
 | Campo | Valore |
 |---|---|
-| Path sottoclasse | |
+| Path sottoclasse o di patrono | |
+| Patrono e legame (solo path di patrono) | |
 | Path razziale | In sviluppo |
 | Path categoria | In sviluppo |
 | Risorsa locale (nome) | |

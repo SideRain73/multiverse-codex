@@ -2,7 +2,7 @@
 layout: pagina.njk
 title: In sviluppo
 sezione: Riferimento
-occhiello: Riferimento · Capitolo 15
+occhiello: Riferimento · Capitolo 16
 sottotitolo: Le parti del sistema ancora in lavorazione, che arriveranno con i prossimi aggiornamenti.
 permalink: /riferimento/in-sviluppo/
 ---
@@ -12,9 +12,9 @@ permalink: /riferimento/in-sviluppo/
 
 | Voce | Dove |
 |---|---|
-| Berserker Divino | Classi Divine |
 | Evocatore Divino | Classi Divine |
 | Divine Path aggiuntivi (altre sottoclassi) | [Regole dei Divine Path](/classi-divine/regole-dei-divine-path/) |
+| Path di patrono aggiuntivi (altre divinità) | [Path di patrono](/classi-divine/regole-dei-divine-path/#path-di-patrono) |
 | Path razziali e di categoria | [Regole dei Divine Path](/classi-divine/regole-dei-divine-path/#path-razziali-e-di-categoria) |
 | Razze dei Settori | — |
 | Divine Path del Signore delle Bestie (uno per archetipo) | [Signore delle Bestie](/classi/signore-delle-bestie/#divine-path-del-signore-delle-bestie) |
