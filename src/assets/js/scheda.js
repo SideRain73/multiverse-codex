@@ -6,7 +6,8 @@
 
   const BASE = (document.documentElement.dataset.base || "/").replace(/\/$/, "");
   const PATH = JSON.parse(document.getElementById("dati-path").textContent);
-  const FASCE = JSON.parse(document.getElementById("dati-fasce").textContent);
+  const S = JSON.parse(document.getElementById("dati-sistema").textContent);
+  const FASCE = S.fasce;
   const CHIAVE = "codex-scheda";
   const fogli = [...scheda.querySelectorAll(".scheda-foglio")];
   const foglio = (num) => fogli.find((f) => f.dataset.foglio === num);
@@ -28,18 +29,21 @@
   }
   const caselle = [...boxPagine.querySelectorAll("[data-pagina]")];
 
+  const VALORI = ["lv", "pf", "ca", "for", "des", "car"];
+
   // ---------- Salvataggio nel browser ----------
   const leggi = () => { try { return JSON.parse(localStorage.getItem(CHIAVE)) || null; } catch (e) { return null; } };
   const salva = (v) => { try { localStorage.setItem(CHIAVE, JSON.stringify(v)); } catch (e) {} };
   const predefinite = () => {
     let nd = "1";
     try { nd = localStorage.getItem("codex-rango") || "1"; } catch (e) {}
-    return { nome: "", path: "", nd, pagine: {} };
+    return { nome: "", path: "", nd, pagine: {}, lv: "", pf: "", ca: "", for: "", des: "", car: "" };
   };
   const applicaStato = (s) => {
     campi.nome.value = s.nome || "";
     campi.path.value = PATH.some((p) => p.chiave === s.path) ? s.path : "";
     campi.nd.value = String(Math.min(20, Math.max(1, Number(s.nd) || 1)));
+    for (const k of VALORI) campi[k].value = s[k] == null ? "" : s[k];
     for (const c of caselle) {
       const v = s.pagine ? s.pagine[c.dataset.pagina] : undefined;
       c.checked = v === undefined ? !SPENTE_DI_SOLITO.has(c.dataset.pagina) : v;
@@ -50,6 +54,7 @@
     path: campi.path.value,
     nd: campi.nd.value,
     pagine: Object.fromEntries(caselle.map((c) => [c.dataset.pagina, c.checked])),
+    ...Object.fromEntries(VALORI.map((k) => [k, campi[k].value])),
   });
 
   // ---------- Scrittura sulla scheda ----------
@@ -145,6 +150,7 @@
     }
   };
 
+  const rangoGenerico = (nd) => ({ nd, bd: segno(FASCE.find((x) => nd >= x.da && nd <= x.a).bd), carMax: S.tettoMortale + nd });
   const compilaRango = (rango) => {
     const f = foglio("7");
     if (!f) return;
@@ -170,6 +176,40 @@
     const lb = f1 && [...f1.querySelectorAll(".lb")].find((l) => testo(l) === "Notazione m+nd");
     const linee = lb ? lb.parentElement.querySelectorAll(".ln") : [];
     scrivi(linee[1], String(nd));
+  };
+
+  // ---------- Valori di scaling (formule di /sistema/scaling-divino/, come il Calcolatore) ----------
+  const numero = (v) => (v === "" || v == null || !Number.isFinite(Number(v)) ? null : Number(v));
+  const arrotonda = (x) => Math.floor(Math.round(x * 1e6) / 1e6 + 0.5);
+  const segno = (x) => (x >= 0 ? "+" : "−") + Math.abs(x);
+  const modC = (p) => Math.floor((p - 10) / 2);
+  const migliaia = (x) => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const decimale = (x) => String(Math.round(x * 100) / 100).replace(".", ",");
+  const conLabel = (radice, etichetta) => {
+    const l = radice && [...radice.querySelectorAll(".lb")].find((x) => testo(x) === etichetta);
+    return l ? l.previousElementSibling : null;
+  };
+  const compilaValori = (s, nd) => {
+    const f7 = foglio("7"), f1 = foglio("1");
+    const lv = numero(s.lv), pf = numero(s.pf), ca = numero(s.ca), fo = numero(s.for), de = numero(s.des), car = numero(s.car);
+    const b = FASCE.find((x) => nd >= x.da && nd <= x.a).bd;
+    const metti = (etichetta, t) => scrivi(conLabel(f7, etichetta), String(t), "scritto-medio");
+    metti("Moltiplicatore danno", `×${decimale(S.costante + (nd * nd) / S.divisoreDanno)}`);
+    if (pf) { metti("PF base", migliaia(pf)); metti("PF divini", migliaia(arrotonda(pf * (S.costante + (nd * nd) / S.divisorePF)))); }
+    if (ca != null) { metti("CA base", ca); metti("CA divina", ca + arrotonda(nd * S.caPerNd)); }
+    if (fo) metti("Bonus al danno", segno(modC(fo)));
+    if (lv) {
+      const c = 2 + Math.floor((lv - 1) / 4);
+      if (de) metti("TxC", segno((fo && fo >= 26 ? Math.max(modC(fo), modC(de)) : modC(de)) + c + b));
+      if (car) { metti("CD", 8 + modC(car) + c + b); metti("TS", segno(modC(car) + c + b)); }
+      scrivi(campo(f1, "Livello mortale"), String(lv));
+      const lb = f1 && [...f1.querySelectorAll(".lb")].find((l) => testo(l) === "Notazione m+nd");
+      if (lb) scrivi(lb.parentElement.querySelectorAll(".ln")[0], String(lv));
+      const comp = f1 && [...f1.querySelectorAll(".lb")].find((l) => testo(l).startsWith("Bonus di"));
+      if (comp) scrivi(comp.previousElementSibling, segno(c), "scritto-medio");
+    }
+    // Tetto attivo di ogni caratteristica: le Caratteristiche Massime del rango
+    if (f1) f1.querySelectorAll(".lb").forEach((l) => { if (testo(l) === "Tetto attivo") scrivi(l.nextElementSibling, String(S.tettoMortale + nd)); });
   };
 
   // ---------- Abilità del path (lette dalla pagina del path) ----------
@@ -229,6 +269,14 @@
 
     pulisci();
     compilaNome(s.nome);
+    const conValori = VALORI.some((k) => numero(s[k]) != null);
+    if (p || conValori) {
+      compilaRango(p ? p.ranghi.find((r) => r.nd === nd) : rangoGenerico(nd));
+      compilaNotazione(nd);
+      compilaValori(s, nd);
+    }
+    const lab = form.querySelector("[data-s-etichetta-car]");
+    if (lab) lab.textContent = p ? `Caratteristica di classe (${p.caratteristica})` : "Caratteristica di classe";
     if (p) {
       const rango = p.ranghi.find((r) => r.nd === nd);
       const f9 = foglio(negromante ? "9-N" : "9");
@@ -237,8 +285,6 @@
       else compilaRisorsa(f9, p, rango);
       compilaUsi(f9, p, nd);
       compilaApc(f9, nd);
-      compilaRango(rango);
-      compilaNotazione(nd);
       caricamento = s.pagine["9-A"] ? compilaAbilita(p, nd) : Promise.resolve();
     }
 
@@ -247,6 +293,120 @@
       ? `${p.titolo} a ${nd}d · ${visibili} pagine pronte da stampare.`
       : `Scheda vuota · ${visibili} pagine pronte da stampare.`;
   };
+
+  // ---------- Scrittura libera sul foglio ----------
+  // Ogni riga, riquadro o casella grande diventa un campo di testo; quadratini e cerchi si anneriscono.
+  // Il contenuto si salva per foglio e per posizione nella pagina.
+  const CHIAVE_CAMPI = "codex-scheda-campi";
+  const SEL_TESTO = ".ln, .rl, .vb, .tr > i, .sk > i, .sp > i, .lvs, .sq";
+  const SEL_SEGNO = ".ck, .ci";
+  const larghezza = (el) => {
+    const m = (el.getAttribute("style") || "").match(/(?:^|;)\s*width:\s*([\d.]+)(px|%)/);
+    return m ? (m[2] === "%" ? Infinity : Number(m[1])) : null;
+  };
+  const leggiCampi = () => {
+    try { return JSON.parse(localStorage.getItem(CHIAVE_CAMPI)) || {}; } catch (e) { return {}; }
+  };
+  const datiCampi = Object.assign({ testi: {}, segni: {} }, leggiCampi());
+  const digitati = [];
+  let attesa = null;
+  const salvaCampi = () => {
+    clearTimeout(attesa);
+    attesa = setTimeout(() => {
+      try { localStorage.setItem(CHIAVE_CAMPI, JSON.stringify(datiCampi)); } catch (e) {}
+    }, 250);
+  };
+  const etichettaDi = (el) => {
+    const f = el.closest(".f, .car, .sk, .sp, .tr");
+    const lb = f && f.querySelector(".lb, .nm, span");
+    return (lb && testo(lb)) || "Campo della scheda";
+  };
+
+  for (const f of fogli) {
+    const pg = f.querySelector(".pg");
+    if (!pg) continue;
+    let nt = 0, ns = 0;
+    pg.querySelectorAll(`${SEL_TESTO}, ${SEL_SEGNO}`).forEach((el) => {
+      if (el.closest(".np")) return;
+      const segno = el.matches(SEL_SEGNO) || (el.matches(".sq") && !(larghezza(el) >= 40));
+      if (segno) {
+        const k = `${f.dataset.foglio}:s${ns++}`;
+        el.dataset.segno = k;
+        if (datiCampi.segni[k]) el.classList.add("segnato");
+        return;
+      }
+      const k = `${f.dataset.foglio}:t${nt++}`;
+      const d = document.createElement("span");
+      d.className = "digitato";
+      d.dataset.campo = k;
+      d.setAttribute("contenteditable", "plaintext-only");
+      if (d.contentEditable !== "plaintext-only") d.setAttribute("contenteditable", "true");
+      d.setAttribute("role", "textbox");
+      d.setAttribute("aria-label", etichettaDi(el));
+      d.spellcheck = false;
+      if (datiCampi.testi[k]) d.textContent = datiCampi.testi[k];
+      el.append(d);
+      digitati.push(d);
+    });
+  }
+
+  scheda.addEventListener("click", (e) => {
+    if (e.target.closest(".digitato")) return;
+    const s = e.target.closest("[data-segno]");
+    if (s && !s.classList.contains("spento")) {
+      const on = s.classList.toggle("segnato");
+      if (on) datiCampi.segni[s.dataset.segno] = 1;
+      else delete datiCampi.segni[s.dataset.segno];
+      salvaCampi();
+      return;
+    }
+    const host = e.target.closest(SEL_TESTO);
+    const d = host && host.querySelector(":scope > .digitato");
+    if (d && getComputedStyle(d).display !== "none") {
+      d.focus();
+      const r = document.createRange();
+      r.selectNodeContents(d);
+      r.collapse(false);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+    }
+  });
+  scheda.addEventListener("input", (e) => {
+    const d = e.target.closest(".digitato");
+    if (!d) return;
+    const t = d.textContent.replace(/\s+/g, " ");
+    if (t.trim()) datiCampi.testi[d.dataset.campo] = t;
+    else { delete datiCampi.testi[d.dataset.campo]; if (d.firstChild && !t.trim()) d.textContent = ""; }
+    salvaCampi();
+  });
+  scheda.addEventListener("keydown", (e) => {
+    const d = e.target.closest(".digitato");
+    if (!d || e.key !== "Enter") return;
+    e.preventDefault();
+    const visibili = digitati.filter((x) => x.offsetParent && getComputedStyle(x).display !== "none");
+    const dopo = visibili[visibili.indexOf(d) + (e.shiftKey ? -1 : 1)];
+    if (dopo) dopo.focus();
+    else d.blur();
+  });
+  scheda.addEventListener("paste", (e) => {
+    const d = e.target.closest(".digitato");
+    if (!d) return;
+    e.preventDefault();
+    const t = (e.clipboardData || window.clipboardData).getData("text").replace(/\s+/g, " ");
+    document.execCommand("insertText", false, t);
+  });
+
+  const cancella = form.querySelector("[data-s-cancella]");
+  if (cancella) cancella.addEventListener("click", () => {
+    if (!window.confirm("Cancellare tutto quello che hai scritto e segnato sulla scheda? Le scelte in alto restano.")) return;
+    datiCampi.testi = {};
+    datiCampi.segni = {};
+    digitati.forEach((d) => { d.textContent = ""; });
+    scheda.querySelectorAll(".segnato").forEach((x) => x.classList.remove("segnato"));
+    clearTimeout(attesa);
+    try { localStorage.removeItem(CHIAVE_CAMPI); } catch (e) {}
+  });
 
   // Le pagine A4 si rimpiccioliscono per stare nella colonna del testo
   const scala = () => scheda.style.setProperty("--scala", String(Math.min(1, scheda.clientWidth / 794)));

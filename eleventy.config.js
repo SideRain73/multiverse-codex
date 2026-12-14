@@ -154,6 +154,8 @@ export default function (eleventyConfig) {
       const cella = (nd) => { const si = C.fasciaDi(nd).da === nd || nd === 20; return [grassetto(`${nd}d`, si), grassetto(F.migliaia(C.sogliaQP(nd)), si)]; };
       return tabellaMd([col1, col2, col1, col2], Array.from({ length: 10 }, (_, i) => [...cella(i + 1), ...cella(i + 11)]));
     },
+    "fedeli": () => tabellaMd(["Categoria", "Fascia", "QP / azione"], PS.fedeli.map((f) => [f.categoria, f.fascia, F.migliaia(f.qp)])),
+    "luoghi-sacri": () => tabellaMd(["Tipo luogo", "QP passivi / giorno"], PS.luoghiSacri.map((l) => [l.tipo, F.migliaia(l.qp)])),
     "caratteristiche": () => tabellaMd(["nd", "Cap", "nd", "Cap", "nd", "Cap", "nd", "Cap"],
       Array.from({ length: 5 }, (_, i) => [1, 6, 11, 16].flatMap((inizio) => [`${inizio + i}d`, String(C.caratteristicheMassime(inizio + i))]))),
     "overflow-mortali": (colonne = 3, titolo = "QP") => {
@@ -184,6 +186,53 @@ export default function (eleventyConfig) {
       ]);
     },
   };
+  // ---------- Condizioni della 5e: anteprima al passaggio del mouse ----------
+  // Nelle pagine delle regole la prima occorrenza di ogni condizione, per scheda d'abilità
+  // o per sezione, diventa un link alla sua voce del Glossario (sezione «Condizioni»).
+  const CONDIZIONI = [
+    ["cond-accecato", "accecat[oaie]"], ["cond-affascinato", "affascinat[oaie]"], ["cond-afferrato", "afferrat[oaie]"],
+    ["cond-assordato", "assordat[oaie]"], ["cond-avvelenato", "avvelenat[oaie]"], ["cond-esaurimento", "esaurimento"],
+    ["cond-incapacitato", "incapacitat[oaie]"], ["cond-invisibile", "invisibil[ei]"], ["cond-paralizzato", "paralizzat[oaie]"],
+    ["cond-pietrificato", "pietrificat[oaie]"], ["cond-privo-di-sensi", "priv[oaie] di sensi"], ["cond-prono", "pron[oaie]"],
+    ["cond-spaventato", "spaventat[oaie]"], ["cond-stordito", "stordit[oaie]"], ["cond-trattenuto", "trattenut[oaie]"],
+  ];
+  const reCondizioni = new RegExp(`(?<![\\p{L}\\d-])(${CONDIZIONI.map(([, r]) => `(${r})`).join("|")})(?![\\p{L}\\d-])`, "giu");
+  const AREE_CONDIZIONI = ["/classi-divine/", "/classi/", "/sistema/", "/sistemi/", "/iniziare/"];
+  const SALTA = new Set(["a", "h1", "h2", "h3", "h4", "h5", "h6", "script", "style", "code", "em", "i", "nav", "button", "label", "select", "textarea", "summary", "aside"]);
+  eleventyConfig.addTransform("condizioni", function (html) {
+    const url = this.page.url || "";
+    if (!this.page.outputPath || !String(this.page.outputPath).endsWith(".html")) return html;
+    if (!AREE_CONDIZIONI.some((a) => url.startsWith(a))) return html;
+    const inizio = html.indexOf("<main"), fine = html.indexOf("</main>");
+    if (inizio < 0 || fine < 0) return html;
+    let salta = 0, narrativa = false;
+    let visti = new Set();
+    const pezzi = html.slice(inizio, fine).split(/(<[^>]+>)/);
+    for (let i = 0; i < pezzi.length; i++) {
+      const p = pezzi[i];
+      if (p.startsWith("<")) {
+        const m = p.match(/^<(\/?)([a-zA-Z0-9]+)/);
+        if (!m) continue;
+        const nome = m[2].toLowerCase();
+        if (!m[1] && /^(article|h2|h3|section)$/.test(nome)) visti = new Set();
+        if (SALTA.has(nome) && !p.endsWith("/>")) salta += m[1] ? -1 : 1;
+        // I paragrafi narrativi raccontano, non danno regole: niente link
+        if (nome === "p") narrativa = !m[1] && /class="[^"]*narrativa/.test(p);
+        continue;
+      }
+      if (salta > 0 || narrativa || !p.trim()) continue;
+      pezzi[i] = p.replace(reCondizioni, (parola, ...gruppi) => {
+        const k = gruppi.slice(1, CONDIZIONI.length + 1).findIndex((g) => g !== undefined);
+        const id = CONDIZIONI[k][0];
+        if (visti.has(id)) return parola;
+        visti.add(id);
+        return `<a class="gloss" href="${PREFISSO}/riferimento/glossario/#${id}" data-gloss="${id}">${parola}</a>`;
+      });
+    }
+    return html.slice(0, inizio) + pezzi.join("") + html.slice(fine);
+  });
+
+  eleventyConfig.addFilter("migliaia", (n) => F.migliaia(n));
   eleventyConfig.addShortcode("tabellaSistema", (nome, ...argomenti) => {
     if (!TABELLE[nome]) throw new Error(`[sistema] tabella sconosciuta: ${nome}`);
     return TABELLE[nome](...argomenti.filter((a) => a !== undefined && a !== ""));

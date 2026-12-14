@@ -124,6 +124,27 @@
         { "id": "leva-di-conversione", "termine": "Leva di conversione", "def": "Ciò che può davvero spostare la fede degli abitanti di un insediamento. È dichiarata nella sua scheda e decide quanto è difficile convertirli." },
         { "id": "fedele-senza-qp", "termine": "Fedele senza QP", "def": "Fedele di un personaggio che non soddisfa le condizioni di accesso alla Quintessenza (per esempio il livello mortale 15) e non ha una divinità custode. Conta per i requisiti narrativi del Rango Divino, ma **non produce QP**. Quando il personaggio soddisfa le condizioni, i suoi fedeli generano QP **solo da quel momento, senza recupero retroattivo**." }
       ]
+    },
+    {
+      "titolo": "Condizioni (regole base 5e)",
+      "id": "condizioni",
+      "voci": [
+        { "id": "cond-accecato", "termine": "Accecato", "alias": ["accecata"], "def": "Condizione della 5e. Non vedi e fallisci ogni prova che richiede la vista. I tuoi tiri per colpire hanno **svantaggio** (−1 GV), quelli contro di te **vantaggio** (+1 GV)." },
+        { "id": "cond-affascinato", "termine": "Affascinato", "alias": ["affascinata"], "def": "Condizione della 5e. Non puoi attaccare chi ti ha affascinato né colpirlo con capacità o effetti magici dannosi. Chi ti ha affascinato ha **vantaggio** (+1 GV) alle prove sociali contro di te." },
+        { "id": "cond-afferrato", "termine": "Afferrato", "alias": ["afferrata"], "def": "Condizione della 5e. La tua velocità è **0** e non beneficia di bonus. Finisce se chi ti afferra diventa incapacitato o se un effetto ti porta fuori dalla sua portata." },
+        { "id": "cond-assordato", "termine": "Assordato", "alias": ["assordata"], "def": "Condizione della 5e. Non senti e fallisci ogni prova che richiede l'udito." },
+        { "id": "cond-avvelenato", "termine": "Avvelenato", "alias": ["avvelenata"], "def": "Condizione della 5e. Hai **svantaggio** (−1 GV) ai tiri per colpire e alle prove di caratteristica." },
+        { "id": "cond-esaurimento", "termine": "Esaurimento", "alias": ["livello di esaurimento", "livelli di esaurimento"], "def": "Condizione della 5e a **6 livelli**, che si sommano: 1 svantaggio alle prove di caratteristica · 2 velocità dimezzata · 3 svantaggio a tiri per colpire e TS · 4 PF massimi dimezzati · 5 velocità 0 · 6 morte. Un riposo lungo, mangiando e bevendo, toglie un livello." },
+        { "id": "cond-incapacitato", "termine": "Incapacitato", "alias": ["incapacitata"], "def": "Condizione della 5e. Non puoi compiere azioni né reazioni." },
+        { "id": "cond-invisibile", "termine": "Invisibile", "def": "Condizione della 5e. Nessuno ti vede senza magia o sensi speciali; per nasconderti conti come in un'area pesantemente oscurata, ma rumori e tracce possono tradirti. I tuoi tiri per colpire hanno **vantaggio** (+1 GV), quelli contro di te **svantaggio** (−1 GV)." },
+        { "id": "cond-paralizzato", "termine": "Paralizzato", "alias": ["paralizzata"], "def": "Condizione della 5e. Sei incapacitato e non puoi muoverti né parlare. Fallisci i TS su FOR e DES. Gli attacchi contro di te hanno **vantaggio** (+1 GV) e ogni colpo di un attaccante entro 1,5 m è un **critico**." },
+        { "id": "cond-pietrificato", "termine": "Pietrificato", "alias": ["pietrificata"], "def": "Condizione della 5e. Diventi una sostanza inanimata, di solito pietra: pesi dieci volte tanto e non invecchi. Sei incapacitato, non ti muovi, non parli e non percepisci nulla. Fallisci i TS su FOR e DES, gli attacchi contro di te hanno **vantaggio** (+1 GV), hai **resistenza a tutti i danni** e sei immune a veleni e malattie (quelli già in corso restano sospesi)." },
+        { "id": "cond-privo-di-sensi", "termine": "Privo di sensi", "alias": ["priva di sensi"], "def": "Condizione della 5e. Sei incapacitato, non ti muovi, non parli e non percepisci nulla; lasci cadere ciò che tieni e cadi prono. Fallisci i TS su FOR e DES. Gli attacchi contro di te hanno **vantaggio** (+1 GV) e ogni colpo di un attaccante entro 1,5 m è un **critico**." },
+        { "id": "cond-prono", "termine": "Prono", "alias": ["prona"], "def": "Condizione della 5e. Puoi solo strisciare, finché non ti rialzi spendendo metà della velocità. I tuoi tiri per colpire hanno **svantaggio** (−1 GV). Gli attacchi contro di te hanno **vantaggio** (+1 GV) da entro 1,5 m, **svantaggio** (−1 GV) da più lontano." },
+        { "id": "cond-spaventato", "termine": "Spaventato", "alias": ["spaventata"], "def": "Condizione della 5e. Finché vedi la fonte della tua paura hai **svantaggio** (−1 GV) alle prove di caratteristica e ai tiri per colpire, e non puoi avvicinarti a lei di tua volontà." },
+        { "id": "cond-stordito", "termine": "Stordito", "alias": ["stordita"], "def": "Condizione della 5e. Sei incapacitato, non puoi muoverti e parli a fatica. Fallisci i TS su FOR e DES. Gli attacchi contro di te hanno **vantaggio** (+1 GV)." },
+        { "id": "cond-trattenuto", "termine": "Trattenuto", "alias": ["trattenuta"], "def": "Condizione della 5e. La tua velocità è **0**. I tuoi tiri per colpire e i tuoi TS su DES hanno **svantaggio** (−1 GV), gli attacchi contro di te **vantaggio** (+1 GV)." }
+      ]
     }
   ]
 }

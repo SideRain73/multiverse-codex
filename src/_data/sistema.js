@@ -28,6 +28,28 @@ const PARAMETRI = {
     mortali: { base: 10, fattore: 3 },                               // slot 1 = 10 QP, ×3 per livello
     divini: { quotaNono: 0.05, fattore: 3, arrotonda: 100, ranghiEsempio: [3, 8, 14, 20] },
   },
+  // Fedeli: QP per azione attiva di fede (preghiera, rito, offerta)
+  fedeli: [
+    { categoria: "Fedele comune", fascia: "Mortale", qp: 1 },
+    { categoria: "Vero credente", fascia: "Mortale", qp: 5 },
+    { categoria: "Sacerdote / Suora", fascia: "Mortale", qp: 10 },
+    { categoria: "Chierico / Paladino", fascia: "Mortale", qp: 50 },
+    { categoria: "Arcivescovo", fascia: "Mortale", qp: 100 },
+    { categoria: "Papa", fascia: "Mortale", qp: 1000 },
+    { categoria: "Apostolo", fascia: "1d–5d", qp: 5000 },
+    { categoria: "Divinità Minore", fascia: "6d–10d", qp: 10000 },
+    { categoria: "Divinità Intermedia", fascia: "11d–15d", qp: 50000 },
+    { categoria: "Divinità Maggiore", fascia: "16d–20d", qp: 100000 },
+  ],
+  fanatico: 5, // QP in più per azione, oltre alla categoria
+  // Luoghi sacri attivi: QP passivi al giorno
+  luoghiSacri: [
+    { tipo: "Edicola / altare di strada", qp: 10 },
+    { tipo: "Cappella / santuario minore", qp: 100 },
+    { tipo: "Tempio medio", qp: 500 },
+    { tipo: "Tempio maggiore", qp: 1000 },
+    { tipo: "Cattedrale / complesso sacro", qp: 5000 },
+  ],
   // Ranghi mostrati nella tabella «Moltiplicatori di riferimento»
   ranghiEsempio: [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 20],
 };
@@ -93,6 +115,7 @@ const perCalcolatore = {
   fasce: P.fasce.map(({ da, a, grado, bd }) => ({ da, a, grado, bd })),
   costante: m.costante, divisorePF: m.divisorePF, divisoreDanno: m.divisoreDanno,
   caPerNd: P.ca.perNd, tettoMortale: P.caratteristiche.tettoMortale,
+  soglieQP, fedeli: P.fedeli, fanatico: P.fanatico, luoghiSacri: P.luoghiSacri,
 };
 
 export default {

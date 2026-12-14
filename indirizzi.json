@@ -194,6 +194,9 @@
     "src/classi-divine/confronto-dei-path.njk": [
       "/classi-divine/confronto-dei-path/"
     ],
+    "src/classi-divine/esempi-di-gioco.md": [
+      "/classi-divine/esempi-di-gioco/"
+    ],
     "src/classi-divine/maestro-di-battaglia-divino.md": [
       "/classi-divine/maestro-di-battaglia-divino/"
     ],
@@ -235,6 +238,9 @@
     ],
     "src/oggetti/speaker-magico.md": [
       "/oggetti/speaker-magico/"
+    ],
+    "src/riferimento/calcolatore-dei-fedeli.njk": [
+      "/riferimento/calcolatore-dei-fedeli/"
     ],
     "src/riferimento/calcolatore-di-scaling.njk": [
       "/riferimento/calcolatore-di-scaling/"

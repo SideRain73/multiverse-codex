@@ -1,5 +1,25 @@
 [
   {
+    "data": "2026-12-13",
+    "titolo": "Esempi di gioco, fedeli e condizioni",
+    "gruppi": [
+      {
+        "titolo": "Nuovi contenuti",
+        "voci": [
+          "Nuova pagina: [Esempi di gioco](/classi-divine/esempi-di-gioco/), un turno completo raccontato per ogni Divine Path e i casi che al tavolo fanno nascere dubbi.",
+          "Nuova pagina: [Calcolatore dei fedeli](/riferimento/calcolatore-dei-fedeli/). Inserisci i fedeli per categoria e i luoghi sacri e vedi i QP al giorno e quanto manca ai prossimi ranghi.",
+          "Nuova sezione del Glossario: [Condizioni](/riferimento/glossario/#condizioni) della 5e (regole 2014). Nelle pagine delle regole basta passare sopra a «prono», «spaventato» e simili per leggerne il riassunto."
+        ]
+      },
+      {
+        "titolo": "Modifiche",
+        "voci": [
+          "Modificata: [Scheda del personaggio](/riferimento/scheda-del-personaggio/). Ora puoi scriverci sopra direttamente e segnare caselle e cerchi; con i valori base la pagina 7 calcola da sola PF, moltiplicatore, CA, TxC, CD e TS."
+        ]
+      }
+    ]
+  },
+  {
     "data": "2026-12-12",
     "titolo": "Strumenti da tavolo",
     "gruppi": [

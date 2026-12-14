@@ -64,26 +64,11 @@ La gerarchia è universale per tutte le divinità. I titoli possono essere perso
 
 Il flusso QP avviene **solo tramite azione attiva** — preghiera, rito, offerta. Non è automatico né passivo per i fedeli mortali.
 
-<div class="tabella-scroll">
-
-| Categoria | Fascia | QP / azione |
-|---|---|---|
-| Fedele comune | Mortale | 1 |
-| Vero credente | Mortale | 5 |
-| Sacerdote / Suora | Mortale | 10 |
-| Chierico / Paladino | Mortale | 50 |
-| Arcivescovo | Mortale | 100 |
-| Papa | Mortale | 1.000 |
-| Apostolo | 1d–5d | 5.000 |
-| Divinità Minore | 6d–10d | 10.000 |
-| Divinità Intermedia | 11d–15d | 50.000 |
-| Divinità Maggiore | 16d–20d | 100.000 |
-
-</div>
+{% tabellaSistema "fedeli" %}
 
 ### Fanatico Speciale
 
-Individuo la cui devozione supera la categoria di appartenenza per **natura psicologica**, non per merito o rango. Genera **+5 QP in aggiunta** al valore della propria categoria.
+Individuo la cui devozione supera la categoria di appartenenza per **natura psicologica**, non per merito o rango. Genera **+{{ sistema.parametri.fanatico }} QP in aggiunta** al valore della propria categoria.
 
 <div class="tabella-scroll">
 
@@ -211,17 +196,7 @@ I fedeli sono la fonte principale ma non l'unica.
 
 **Luoghi sacri attivi** (flusso passivo giornaliero a luogo vuoto e inattivo; il moltiplicatore durante i riti è a discrezione del DM):
 
-<div class="tabella-scroll">
-
-| Tipo luogo | QP passivi / giorno |
-|---|---|
-| Edicola / altare di strada | 10 |
-| Cappella / santuario minore | 100 |
-| Tempio medio | 500 |
-| Tempio maggiore | 1.000 |
-| Cattedrale / complesso sacro | 5.000 |
-
-</div>
+{% tabellaSistema "luoghi-sacri" %}
 
 **Vittorie in battaglia** — ottenute esplicitamente in nome della divinità (fede dichiarata, simboli sacri, invocazione): **50.000 QP / evento**.
 

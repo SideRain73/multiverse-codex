@@ -9,12 +9,12 @@ stileExtra: /assets/css/scheda-mnd.css
 permalink: /riferimento/scheda-del-personaggio/
 sticker: wrech-esulta
 ---
-<p>La scheda m+nd ha una pagina A4 per ogni parte del personaggio: il blocco mortale (pagine 1–6), il blocco divino (7–9) e le pagine di supporto. Scegli il <a href="/classi-divine/confronto-dei-path/">Divine Path</a> e il rango: la pagina 9 si compila da sola con classe base, caratteristica, risorsa, recupero, usi limitati e APC, e in fondo si aggiungono le abilità che hai già, pronte da consultare al tavolo. Tutto il resto si scrive a mano.</p>
+<p>La scheda m+nd ha una pagina A4 per ogni parte del personaggio: il blocco mortale (pagine 1–6), il blocco divino (7–9) e le pagine di supporto. Scegli il <a href="/classi-divine/confronto-dei-path/">Divine Path</a> e il rango: la pagina 9 si compila da sola con classe base, caratteristica, risorsa, recupero, usi limitati e APC, e in fondo si aggiungono le abilità che hai già, pronte da consultare al tavolo. Il resto puoi scriverlo direttamente sulla scheda, qui nel browser, oppure a mano dopo averla stampata.</p>
 
 <h2 id="prepara-la-scheda">Prepara la scheda</h2>
 
 <script type="application/json" id="dati-path">{{ pathDivini | perScheda | dump | safe }}</script>
-<script type="application/json" id="dati-fasce">{{ sistema.perCalcolatore.fasce | dump | safe }}</script>
+<script type="application/json" id="dati-sistema">{{ sistema.perCalcolatore | dump | safe }}</script>
 <form class="filtri prepara-scheda" data-prepara-scheda aria-label="Prepara la scheda" data-pagefind-ignore>
   <div class="filtro">
     <label for="s-nome">Nome del personaggio</label>
@@ -33,6 +33,18 @@ sticker: wrech-esulta
       {% for n in range(1, 21) %}<option value="{{ n }}">{{ n }}d</option>{% endfor %}
     </select>
   </div>
+  <fieldset class="filtro filtro-largo valori-base">
+    <legend>Valori base, senza livelli divini (facoltativi)</legend>
+    <p class="nota">Con questi la pagina 7 calcola da sola PF, moltiplicatore, CA, TxC, CD e TS al tuo rango, con le formule di <a href="/sistema/scaling-divino/">Scaling divino</a>.</p>
+    <div class="valori-base-campi">
+      <label>Livello mortale <input type="number" inputmode="numeric" min="1" max="20" data-s="lv" placeholder="Es. 18"></label>
+      <label>PF base <input type="number" inputmode="numeric" min="1" data-s="pf" placeholder="Es. 180"></label>
+      <label>CA base <input type="number" inputmode="numeric" min="0" max="60" data-s="ca" placeholder="Es. 18"></label>
+      <label>Forza <input type="number" inputmode="numeric" min="1" max="40" data-s="for" placeholder="Es. 20"></label>
+      <label>Destrezza <input type="number" inputmode="numeric" min="1" max="40" data-s="des" placeholder="Es. 14"></label>
+      <label><span data-s-etichetta-car>Caratteristica di classe</span> <input type="number" inputmode="numeric" min="1" max="40" data-s="car" placeholder="Es. 20"></label>
+    </div>
+  </fieldset>
   <fieldset class="filtro filtro-largo scelta-pagine">
     <legend>Pagine da stampare</legend>
     <div class="scelta-pagine-voci" data-scelta-pagine></div>
@@ -40,13 +52,14 @@ sticker: wrech-esulta
   <div class="filtri-fondo">
     <p class="nota" data-s-stato role="status"></p>
     <div class="filtri-azioni">
-      <button class="pulsante-secondario" type="reset">Azzera</button>
+      <button class="pulsante-secondario" type="reset">Azzera le scelte</button>
+      <button class="pulsante-secondario" type="button" data-s-cancella>Cancella quanto scritto</button>
       <button class="pulsante-primario" type="button" data-s-stampa>Stampa la scheda</button>
     </div>
   </div>
 </form>
 
-<p class="nota">Per salvarla in PDF scegli «Salva come PDF» nella finestra di stampa, formato A4, senza margini. Le scelte restano salvate in questo browser.</p>
+<p class="nota">Puoi anche scrivere direttamente sulla scheda: tocca una riga o una casella per scriverci, tocca un quadratino o un cerchio per annerirlo. Invio passa alla riga dopo. Tutto resta salvato in questo browser. Per il PDF scegli «Salva come PDF» nella finestra di stampa, formato A4, senza margini.</p>
 
 <h2 id="la-scheda">La scheda</h2>
 

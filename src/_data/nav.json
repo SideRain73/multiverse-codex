@@ -28,6 +28,7 @@
     "pagine": [
       { "titolo": "Regole dei Divine Path", "url": "/classi-divine/regole-dei-divine-path/" },
       { "titolo": "Confronto fra i Divine Path", "url": "/classi-divine/confronto-dei-path/" },
+      { "titolo": "Esempi di gioco", "url": "/classi-divine/esempi-di-gioco/" },
       { "titolo": "Berserker Divino", "url": "/classi-divine/berserker-divino/" },
       { "titolo": "Negromante Divino", "url": "/classi-divine/negromante-divino/" },
       { "titolo": "Maestro di Battaglia Divino", "url": "/classi-divine/maestro-di-battaglia-divino/" },
@@ -81,6 +82,7 @@
       { "titolo": "Scheda del personaggio", "url": "/riferimento/scheda-del-personaggio/" },
       { "titolo": "Calcolatore di scaling", "url": "/riferimento/calcolatore-di-scaling/" },
       { "titolo": "Contatore delle risorse", "url": "/riferimento/contatore-delle-risorse/" },
+      { "titolo": "Calcolatore dei fedeli", "url": "/riferimento/calcolatore-dei-fedeli/" },
       { "titolo": "Novità", "url": "/riferimento/novita/" },
       { "titolo": "In sviluppo", "url": "/riferimento/in-sviluppo/" }
     ]

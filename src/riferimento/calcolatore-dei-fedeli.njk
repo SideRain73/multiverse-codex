@@ -1,0 +1,96 @@
+---
+layout: pagina.njk
+title: Calcolatore dei fedeli
+sezione: Riferimento
+occhiello: Appendici · Strumenti
+sottotitolo: Quanti QP fa il tuo culto ogni giorno, e quanto manca al prossimo rango.
+scriptExtra: /assets/js/calcolatore-fedeli.js
+permalink: /riferimento/calcolatore-dei-fedeli/
+sticker: wrech-pensieroso
+---
+<p>Inserisci i fedeli del tuo culto per categoria, quante azioni di fede compiono al giorno e i luoghi sacri attivi. Il calcolatore somma i <a class="gloss" href="/riferimento/glossario/#qp" data-gloss="qp">QP</a> al giorno con i valori di <a href="/sistema/quintessenza/#generazione-qp-per-categoria">Quintessenza e fedeli</a> e ti dice quanti giorni mancano ai prossimi ranghi. I dati restano salvati in questo browser.</p>
+
+{% riquadro "Prima di contare" %}
+<p>I QP si accumulano solo se hai <strong>livello mortale 15+</strong>, <strong>almeno un credente</strong> che compie azioni attive e un <strong>monumento sacro</strong> (<a href="/sistema/quintessenza/#condizioni-di-accesso">Condizioni di accesso</a>). Ogni fedele genera QP solo quando prega, celebra un rito o porta un'offerta: quante azioni compie in un giorno lo stabilisce il DM. Come metro, una persona devota rende circa <strong>1,2 QP al giorno</strong>.</p>
+{% endriquadro %}
+
+<script type="application/json" id="dati-sistema">{{ sistema.perCalcolatore | dump | safe }}</script>
+
+<form class="calcolo-fedeli" data-fedeli aria-label="Il tuo culto" data-pagefind-ignore>
+
+<h2 id="fedeli">Fedeli</h2>
+
+<div class="tabella-scroll">
+<table class="tabella-input">
+<thead><tr><th scope="col">Categoria</th><th scope="col">QP / azione</th><th scope="col">Quanti</th><th scope="col">Azioni al giorno</th><th scope="col">QP al giorno</th></tr></thead>
+<tbody>
+{% for f in sistema.parametri.fedeli %}
+<tr>
+<th scope="row">{{ f.categoria }} <span class="nota-cella">{{ f.fascia }}</span></th>
+<td>{{ f.qp | migliaia }}</td>
+<td><input type="number" inputmode="numeric" min="0" step="1" value="0" aria-label="{{ f.categoria }}: quanti" data-f="n-{{ loop.index0 }}"></td>
+<td><input type="number" inputmode="decimal" min="0" step="0.1" value="1" aria-label="{{ f.categoria }}: azioni al giorno" data-f="a-{{ loop.index0 }}"></td>
+<td class="cella-risultato" data-f-ris="{{ loop.index0 }}">0</td>
+</tr>
+{% endfor %}
+<tr>
+<th scope="row">Fanatici speciali <span class="nota-cella">+{{ sistema.parametri.fanatico }} per azione</span></th>
+<td>+{{ sistema.parametri.fanatico }}</td>
+<td><input type="number" inputmode="numeric" min="0" step="1" value="0" aria-label="Fanatici speciali: quanti" data-f="n-fanatici"></td>
+<td><input type="number" inputmode="decimal" min="0" step="0.1" value="1" aria-label="Fanatici speciali: azioni al giorno" data-f="a-fanatici"></td>
+<td class="cella-risultato" data-f-ris="fanatici">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="nota-tabella">Il bonus del <a href="/sistema/quintessenza/#fanatico-speciale">fanatico speciale</a> si aggiunge alla sua categoria: contalo anche lì. Va approvato dal DM caso per caso.</p>
+
+<h2 id="luoghi-sacri">Luoghi sacri attivi</h2>
+
+<div class="tabella-scroll">
+<table class="tabella-input">
+<thead><tr><th scope="col">Luogo</th><th scope="col">QP passivi / giorno</th><th scope="col">Quanti</th><th scope="col">QP al giorno</th></tr></thead>
+<tbody>
+{% for l in sistema.parametri.luoghiSacri %}
+<tr>
+<th scope="row">{{ l.tipo }}</th>
+<td>{{ l.qp | migliaia }}</td>
+<td><input type="number" inputmode="numeric" min="0" step="1" value="0" aria-label="{{ l.tipo }}: quanti" data-f="l-{{ loop.index0 }}"></td>
+<td class="cella-risultato" data-f-ris="l-{{ loop.index0 }}">0</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+<div class="filtri calcolatore">
+  <div class="filtro">
+    <label for="f-altro">Altri QP al giorno</label>
+    <input id="f-altro" type="number" inputmode="numeric" min="0" step="1" value="0" data-f="altro">
+  </div>
+  <div class="filtro">
+    <label for="f-qp">QP Massimi Raggiunti oggi</label>
+    <input id="f-qp" type="number" inputmode="numeric" min="0" step="1" value="0" data-f="qp">
+  </div>
+  <div class="filtri-fondo">
+    <p class="nota" data-f-avviso role="status"></p>
+    <button class="pulsante-secondario" type="reset">Azzera</button>
+  </div>
+</div>
+
+</form>
+
+<h2 id="risultati">Risultati</h2>
+
+<div class="risultati-fedeli" aria-live="polite" data-pagefind-ignore>
+  <p class="totale-fedeli"><span data-f-totale>0</span> <small>QP al giorno</small></p>
+  <p data-f-rango></p>
+  <div class="tabella-scroll">
+  <table>
+  <thead><tr><th scope="col">Rango</th><th scope="col">Soglia QP</th><th scope="col">Mancano</th><th scope="col">Tempo, a questo ritmo</th></tr></thead>
+  <tbody data-f-tabella></tbody>
+  </table>
+  </div>
+</div>
+
+<p class="nota">Le soglie sono quelle di <a href="/sistema/quintessenza/#soglie-qp-per-rango-divino">Soglie QP per Rango Divino</a> e valgono per entrambi i binari. Il calcolo segue i <strong>QP Massimi Raggiunti</strong>, che decidono il <a class="gloss" href="/riferimento/glossario/#rango-massimo" data-gloss="rango-massimo">Rango Massimo</a>. Le entrate una tantum (sacrifici, vittorie, conversioni, monumenti) aggiungile ai QP di oggi quando arrivano. La <a href="/sistema/quintessenza/#riserva-latente">Riserva Latente</a> ha tassi suoi e non è compresa.</p>

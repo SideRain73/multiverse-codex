@@ -625,7 +625,23 @@ a.ext::after { content: " ↗"; font-size: 0.85em; }
 .abilita-breve { display: inline-block; margin: 0 0.9rem 0.25rem 0; white-space: nowrap; }
 .abilita-breve-rango { font-family: var(--f-ui); font-size: 0.72rem; font-weight: 700; color: var(--testo2); }
 
+/* ---------- Calcolatore dei fedeli ---------- */
+.tabella-input input { width: 6.5rem; min-height: 40px; padding: 0 0.5rem; border: 1px solid var(--testo2); border-radius: var(--raggio); background: var(--bg); color: var(--testo); font: inherit; }
+.tabella-input td, .tabella-input th { vertical-align: middle !important; }
+.tabella-input th[scope="row"] { font-weight: 600; }
+.nota-cella { display: block; font-size: 0.75rem; font-weight: 400; color: var(--testo2); }
+.cella-risultato { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prosa .totale-fedeli { margin: 0 0 0.4rem; line-height: 1; font-family: var(--f-ui); }
+.totale-fedeli span { font-size: 2.6rem; font-weight: 700; color: var(--accento); font-variant-numeric: tabular-nums; }
+.totale-fedeli small { font-size: 1rem; color: var(--testo2); }
+.calcolo-fedeli .calcolatore { margin-top: 1.4rem; }
+
 /* ---------- Scheda del personaggio ---------- */
+.valori-base { border: 0; padding: 0; margin: 0; }
+.valori-base .nota { margin: 0.2rem 0 0.6rem !important; font-weight: 400 !important; }
+.valori-base-campi { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.6rem 0.9rem; }
+.valori-base-campi label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8rem; font-weight: 600; color: var(--testo2); }
+.valori-base-campi input { min-height: 40px; padding: 0 0.6rem; border: 1px solid var(--testo2); border-radius: var(--raggio); background: var(--bg); color: var(--testo); font: inherit; font-size: 1rem; }
 .scelta-pagine-voci { display: flex; flex-wrap: wrap; gap: 0.1rem 1.2rem; }
 .scelta-pagine-voci label { display: flex; align-items: center; gap: 0.45rem; min-height: 40px; color: var(--testo); font-weight: 500; font-size: 0.85rem; letter-spacing: 0; }
 .scelta-pagine-voci input { width: 1.1rem; height: 1.1rem; accent-color: var(--accento); }
@@ -639,6 +655,21 @@ a.ext::after { content: " ↗"; font-size: 0.85em; }
 .scheda-mnd :is(.ln, .np i, .tr > i):has(> .scritto) { display: flex; align-items: flex-end; padding-bottom: 1px; min-width: 0; }
 .scheda-mnd .vb:has(> .scritto) { display: flex; align-items: center; justify-content: center; }
 .scheda-mnd .scritto-grande { font-size: 17px; }
+.scheda-mnd .scritto-medio { font-size: 14px; } .scheda-mnd .vb > .scritto-medio { font-size: 20px; }
+.scheda-mnd :has(> .scritto-medio):not(.ln, .vb) { display: flex; align-items: center; justify-content: center; }
+.scheda-mnd .digitato { display: block; width: 100%; min-height: 1.1em; font-style: normal; font-family: "Archivo Narrow", "Arial Narrow", Arial, sans-serif; font-size: 12px; font-weight: 600; line-height: 1.1; color: #1F2D4F; letter-spacing: 0; text-transform: none; text-align: left; white-space: nowrap; overflow: hidden; outline: none; cursor: text; caret-color: #1F2D4F; }
+.scheda-mnd :is(.ln, .rl, .tr > i, .sk > i, .sp > i):has(> .digitato) { display: flex; align-items: flex-end; padding-bottom: 1px; min-width: 0; cursor: text; }
+.scheda-mnd :is(.vb, .sq, .lvs):has(> .digitato) { display: flex; align-items: center; min-width: 0; padding: 0 3px; cursor: text; }
+.scheda-mnd :is(.vb, .sq, .lvs) > .digitato { text-align: center; font-size: 14px; }
+.scheda-mnd .sq[style*="height:13px"] > .digitato, .scheda-mnd .sq[style*="height:24px"] > .digitato { font-size: 11px; }
+.scheda-mnd :has(> .scritto) > .digitato, .scheda-mnd .lines:has(> .scritto-righe) .digitato { display: none; }
+.scheda-mnd [data-segno] { cursor: pointer; }
+.scheda-mnd :is(.ck, .sq).segnato { background: #1F2D4F; border-color: #1F2D4F; }
+.scheda-mnd .ci.segnato { background: #1F2D4F; border-color: #1F2D4F; color: #fff; }
+@media screen {
+  .scheda-mnd .digitato:focus { background: rgba(31, 45, 79, 0.1); box-shadow: 0 1px 0 #1F2D4F; }
+  .scheda-mnd :is(.vb, .sq, .lvs, .ln, .rl, .tr > i, .sk > i, .sp > i):hover { background-color: rgba(31, 45, 79, 0.05); }
+}
 .scheda-mnd .lines { position: relative; }
 .scheda-mnd .scritto-righe { position: absolute; inset: 0; padding: 4px 2px 0; white-space: normal; line-height: 21px; font-size: 11.5px; font-weight: 500; }
 .scheda-mnd .sq.spento, .scheda-mnd .uso > span.spento { background: repeating-linear-gradient(45deg, #b9b9b9 0 1.5px, transparent 1.5px 5px); border-color: #b9b9b9; }
